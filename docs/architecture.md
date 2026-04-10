@@ -2,7 +2,7 @@
 
 ## Overview
 
-OpenClaude is a file-based, git-friendly framework. Everything is markdown, YAML, and Python scripts. No database required for the core framework (SQLite is used only by the dashboard).
+Dvelo IA is a file-based, git-friendly framework. Everything is markdown, YAML, and Python scripts. No database required for the core framework (SQLite is used only by the dashboard).
 
 ```
 ┌─────────────────────────────────────────────────┐

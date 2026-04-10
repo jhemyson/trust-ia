@@ -1,0 +1,63 @@
+{
+  "header": {
+    "title": "Log de Auditoria",
+    "entries_one": "{{count}} registro",
+    "entries_other": "{{count}} registros"
+  },
+  "columns": {
+    "when": "Quando",
+    "user": "Usuário",
+    "action": "Ação",
+    "resource": "Recurso",
+    "detail": "Detalhe",
+    "ip": "IP"
+  },
+  "empty": {
+    "loading": "Carregando...",
+    "no_entries": "Nenhum registro de auditoria"
+  },
+  "pagination": {
+    "page_of": "Página {{page}} de {{total}}",
+    "prev": "Anterior",
+    "next": "Próximo"
+  },
+  "time": {
+    "justNow": "Agora mesmo",
+    "minutesAgo_one": "há {{count}} min",
+    "minutesAgo_other": "há {{count}} min",
+    "hoursAgo_one": "há {{count}}h",
+    "hoursAgo_other": "há {{count}}h",
+    "daysAgo_one": "há {{count}}d",
+    "daysAgo_other": "há {{count}}d",
+    "weeksAgo_one": "há {{count}}sem",
+    "weeksAgo_other": "há {{count}}sem"
+  },
+  "actions": {
+    "login": "login",
+    "login_failed": "falha no login",
+    "logout": "logout",
+    "create": "criar",
+    "update": "atualizar",
+    "delete": "excluir",
+    "cancel": "cancelar",
+    "run": "executar",
+    "setup_completed": "setup concluído",
+    "password_changed": "senha alterada",
+    "user_created": "usuário criado",
+    "user_role_changed": "papel alterado",
+    "user_deactivated": "usuário desativado",
+    "role_created": "papel criado",
+    "role_updated": "papel atualizado",
+    "role_deleted": "papel removido",
+    "env_updated": "env atualizado"
+  },
+  "resources": {
+    "config": "configuração",
+    "tasks": "tarefas",
+    "user": "usuário",
+    "role": "papel"
+  },
+  "details": {
+    "Updated .env file": "Arquivo .env atualizado"
+  }
+}

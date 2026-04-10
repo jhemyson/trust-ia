@@ -1,0 +1,57 @@
+{
+  "header": {
+    "title": "Visão geral",
+    "subtitle": "Dashboard do workspace"
+  },
+  "errors": {
+    "failedToLoad": "Falha ao carregar visão geral"
+  },
+  "agents": {
+    "activeAgents": "Agentes ativos",
+    "noAgentsRunning": "Nenhum agente em execução"
+  },
+  "reports": {
+    "title": "Relatórios recentes",
+    "noReports": "Nenhum relatório recente"
+  },
+  "routines": {
+    "title": "Rotinas",
+    "noData": "Nenhum dado de rotinas",
+    "columns": {
+      "routine": "Rotina",
+      "status": "Status",
+      "runs": "Execuções",
+      "lastRun": "Última execução"
+    }
+  },
+  "quickActions": {
+    "title": "Ações rápidas",
+    "runMorningBriefing": "Executar briefing matinal",
+    "runMorningBriefingHint": "Comece seu dia",
+    "openChat": "Abrir chat",
+    "openChatHint": "Fale com os agentes",
+    "viewCosts": "Ver custos",
+    "viewCostsHint": "Visão financeira",
+    "checkGitHub": "Verificar GitHub",
+    "checkGitHubHint": "Status do repositório"
+  },
+  "metrics": {
+    "routinesExecuted": "Rotinas Executadas",
+    "totalCost": "Custo Total",
+    "agents": "Agentes",
+    "activeIntegrations": "Integrações Ativas",
+    "successRate": "Taxa de Sucesso",
+    "deltaSuccess": "{{rate}}% sucesso",
+    "deltaCostPerRun": "{{cost}}/exec.",
+    "deltaSkills": "{{count}} skills"
+  },
+  "common": {
+    "viewAll": "Ver tudo"
+  },
+  "time": {
+    "justNow": "agora mesmo",
+    "minutesAgo": "{{count}}min atrás",
+    "hoursAgo": "{{count}}h atrás",
+    "daysAgo": "{{count}}d atrás"
+  }
+}

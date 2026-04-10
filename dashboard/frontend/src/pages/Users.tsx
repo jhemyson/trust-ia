@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import { api } from '../lib/api'
 import { Users as UsersIcon, Plus, Pencil, Trash2, X } from 'lucide-react'
 
@@ -24,9 +25,9 @@ interface UserForm {
 const emptyForm: UserForm = { username: '', email: '', display_name: '', password: '', role: 'viewer' }
 
 const roleBadge: Record<string, { bg: string; text: string; border: string }> = {
-  admin: { bg: 'rgba(0,255,167,0.10)', text: '#00FFA7', border: 'rgba(0,255,167,0.25)' },
-  operator: { bg: 'rgba(96,165,250,0.10)', text: '#60A5FA', border: 'rgba(96,165,250,0.25)' },
-  viewer: { bg: 'rgba(102,112,133,0.15)', text: '#667085', border: 'rgba(102,112,133,0.30)' },
+  admin: { bg: 'rgba(209, 245, 65,0.10)', text: '#D1F541', border: 'rgba(209, 245, 65,0.25)' },
+  operator: { bg: 'rgba(96,165,250,0.10)', text: '#3498DB', border: 'rgba(96,165,250,0.25)' },
+  viewer: { bg: 'rgba(102,112,133,0.15)', text: '#888888', border: 'rgba(102,112,133,0.30)' },
 }
 
 function getRoleBadge(role: string) {
@@ -41,23 +42,8 @@ function getInitials(name: string) {
     .join('')
 }
 
-function timeAgo(dateStr: string | null): string {
-  if (!dateStr) return 'Never'
-  const now = Date.now()
-  const then = new Date(dateStr).getTime()
-  const diff = now - then
-  const mins = Math.floor(diff / 60000)
-  if (mins < 1) return 'Just now'
-  if (mins < 60) return `${mins}m ago`
-  const hours = Math.floor(mins / 60)
-  if (hours < 24) return `${hours}h ago`
-  const days = Math.floor(hours / 24)
-  if (days < 7) return `${days}d ago`
-  if (days < 30) return `${Math.floor(days / 7)}w ago`
-  return new Date(dateStr).toLocaleDateString()
-}
-
 export default function UsersPage() {
+  const { t } = useTranslation('users')
   const [users, setUsers] = useState<User[]>([])
   const [loading, setLoading] = useState(true)
   const [modalOpen, setModalOpen] = useState(false)
@@ -100,10 +86,26 @@ export default function UsersPage() {
     setModalOpen(true)
   }
 
+  const timeAgo = (dateStr: string | null): string => {
+    if (!dateStr) return t('status.never')
+    const now = Date.now()
+    const then = new Date(dateStr).getTime()
+    const diff = now - then
+    const mins = Math.floor(diff / 60000)
+    if (mins < 1) return t('status.justNow')
+    if (mins < 60) return t('status.minutesAgo', { count: mins })
+    const hours = Math.floor(mins / 60)
+    if (hours < 24) return t('status.hoursAgo', { count: hours })
+    const days = Math.floor(hours / 24)
+    if (days < 7) return t('status.daysAgo', { count: days })
+    if (days < 30) return t('status.weeksAgo', { count: Math.floor(days / 7) })
+    return new Date(dateStr).toLocaleDateString()
+  }
+
   const handleSubmit = async () => {
     setError('')
-    if (!form.username.trim()) { setError('Username is required'); return }
-    if (!editingId && form.password.length < 6) { setError('Password must be at least 6 characters'); return }
+    if (!form.username.trim()) { setError(t('errors.usernameRequired')); return }
+    if (!editingId && form.password.length < 6) { setError(t('errors.passwordMinLength')); return }
 
     setSubmitting(true)
     try {
@@ -128,14 +130,14 @@ export default function UsersPage() {
       setModalOpen(false)
       fetchUsers()
     } catch (ex: unknown) {
-      setError(ex instanceof Error ? ex.message : 'Failed')
+      setError(ex instanceof Error ? ex.message : t('errors.failed'))
     } finally {
       setSubmitting(false)
     }
   }
 
   const handleDeactivate = async (u: User) => {
-    if (!confirm(`Deactivate user "${u.username}"?`)) return
+    if (!confirm(t('confirms.deactivate', { username: u.username }))) return
     try {
       await api.delete(`/users/${u.id}`)
       fetchUsers()
@@ -148,19 +150,19 @@ export default function UsersPage() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#161b22] border border-[#21262d] flex items-center justify-center">
-            <UsersIcon size={20} className="text-[#00FFA7]" />
+          <div className="w-10 h-10 rounded-xl bg-[#1A1A1A] border border-[#2a2a2a] flex items-center justify-center">
+            <UsersIcon size={20} className="text-[#D1F541]" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-[#e6edf3]">User Management</h1>
-            <p className="text-sm text-[#667085]">{users.length} user{users.length !== 1 ? 's' : ''}</p>
+            <h1 className="text-xl font-bold text-[#D0D0D0]">{t('header.title')}</h1>
+            <p className="text-sm text-[#888888]">{t('header.count', { count: users.length })}</p>
           </div>
         </div>
         <button
           onClick={openCreate}
-          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00FFA7] text-[#0d1117] font-semibold text-sm hover:bg-[#00FFA7]/90 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D1F541] text-[#111111] font-semibold text-sm hover:bg-[#D1F541]/90 transition-colors"
         >
-          <Plus size={16} /> Add User
+          <Plus size={16} /> {t('actions.addUser')}
         </button>
       </div>
 
@@ -169,23 +171,23 @@ export default function UsersPage() {
           {[...Array(3)].map((_, i) => <div key={i} className="skeleton h-16 rounded-xl" />)}
         </div>
       ) : (
-        <div className="bg-[#161b22] rounded-xl border border-[#21262d] overflow-hidden">
+        <div className="bg-[#1A1A1A] rounded-xl border border-[#2a2a2a] overflow-hidden">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-[#21262d] text-[#667085]">
-                <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wider">User</th>
-                <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wider">Email</th>
-                <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wider">Role</th>
-                <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wider">Status</th>
-                <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wider">Last Login</th>
-                <th className="text-right px-4 py-3 font-medium text-xs uppercase tracking-wider">Actions</th>
+              <tr className="border-b border-[#2a2a2a] text-[#888888]">
+                <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wider">{t('columns.user')}</th>
+                <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wider">{t('columns.email')}</th>
+                <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wider">{t('columns.role')}</th>
+                <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wider">{t('columns.status')}</th>
+                <th className="text-left px-4 py-3 font-medium text-xs uppercase tracking-wider">{t('columns.lastLogin')}</th>
+                <th className="text-right px-4 py-3 font-medium text-xs uppercase tracking-wider">{t('columns.actions')}</th>
               </tr>
             </thead>
             <tbody>
               {users.map((u) => {
                 const rb = getRoleBadge(u.role)
                 return (
-                  <tr key={u.id} className="border-b border-[#21262d]/50 hover:bg-white/[0.02] transition-colors">
+                  <tr key={u.id} className="border-b border-[#2a2a2a]/50 hover:bg-white/[0.02] transition-colors">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         <div
@@ -195,41 +197,41 @@ export default function UsersPage() {
                           {getInitials(u.display_name || u.username)}
                         </div>
                         <div>
-                          <div className="text-[#e6edf3] font-medium">{u.display_name || u.username}</div>
-                          <div className="text-[#667085] text-xs">@{u.username}</div>
+                          <div className="text-[#D0D0D0] font-medium">{u.display_name || u.username}</div>
+                          <div className="text-[#888888] text-xs">@{u.username}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-[#667085]">{u.email || '--'}</td>
+                    <td className="px-4 py-3 text-[#888888]">{u.email || '--'}</td>
                     <td className="px-4 py-3">
                       <span
                         className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium border"
                         style={{ background: rb.bg, color: rb.text, borderColor: rb.border }}
                       >
-                        {u.role}
+                        {t(`roles.${u.role}`, { defaultValue: u.role })}
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`inline-flex items-center gap-1.5 text-xs ${u.is_active ? 'text-[#00FFA7]' : 'text-red-400'}`}>
-                        <span className={`w-1.5 h-1.5 rounded-full ${u.is_active ? 'bg-[#00FFA7]' : 'bg-red-400'}`} />
-                        {u.is_active ? 'Active' : 'Inactive'}
+                      <span className={`inline-flex items-center gap-1.5 text-xs ${u.is_active ? 'text-[#D1F541]' : 'text-red-400'}`}>
+                        <span className={`w-1.5 h-1.5 rounded-full ${u.is_active ? 'bg-[#D1F541]' : 'bg-red-400'}`} />
+                        {u.is_active ? t('status.active') : t('status.inactive')}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-[#667085] text-xs">{timeAgo(u.last_login)}</td>
+                    <td className="px-4 py-3 text-[#888888] text-xs">{timeAgo(u.last_login)}</td>
                     <td className="px-4 py-3 text-right">
                       <div className="flex items-center justify-end gap-1">
                         <button
                           onClick={() => openEdit(u)}
-                          className="p-1.5 rounded-lg text-[#667085] hover:text-[#e6edf3] hover:bg-white/5 transition-colors"
-                          title="Edit"
+                          className="p-1.5 rounded-lg text-[#888888] hover:text-[#D0D0D0] hover:bg-white/5 transition-colors"
+                          title={t('actions.edit')}
                         >
                           <Pencil size={14} />
                         </button>
                         {u.is_active && (
                           <button
                             onClick={() => handleDeactivate(u)}
-                            className="p-1.5 rounded-lg text-[#667085] hover:text-red-400 hover:bg-red-500/10 transition-colors"
-                            title="Deactivate"
+                            className="p-1.5 rounded-lg text-[#888888] hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                            title={t('actions.deactivate')}
                           >
                             <Trash2 size={14} />
                           </button>
@@ -241,7 +243,7 @@ export default function UsersPage() {
               })}
               {users.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-12 text-center text-[#667085]">No users found</td>
+                  <td colSpan={6} className="px-4 py-12 text-center text-[#888888]">{t('empty')}</td>
                 </tr>
               )}
             </tbody>
@@ -252,10 +254,10 @@ export default function UsersPage() {
       {/* Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4">
-          <div className="bg-[#161b22] rounded-2xl border border-[#21262d] p-6 w-full max-w-md shadow-2xl">
+          <div className="bg-[#1A1A1A] rounded-2xl border border-[#2a2a2a] p-6 w-full max-w-md shadow-2xl">
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg font-bold text-[#e6edf3]">{editingId ? 'Edit User' : 'Create User'}</h2>
-              <button onClick={() => setModalOpen(false)} className="text-[#667085] hover:text-[#e6edf3] transition-colors"><X size={18} /></button>
+              <h2 className="text-lg font-bold text-[#D0D0D0]">{editingId ? t('modal.editTitle') : t('modal.createTitle')}</h2>
+              <button onClick={() => setModalOpen(false)} className="text-[#888888] hover:text-[#D0D0D0] transition-colors"><X size={18} /></button>
             </div>
 
             {error && (
@@ -266,52 +268,52 @@ export default function UsersPage() {
 
             <div className="space-y-3">
               <div>
-                <label className="block text-sm font-medium text-[#e6edf3] mb-1">Username</label>
+                <label className="block text-sm font-medium text-[#D0D0D0] mb-1">{t('form.username')}</label>
                 <input
                   type="text"
                   value={form.username}
                   onChange={(e) => setForm({ ...form, username: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0d1117] border border-[#21262d] text-[#e6edf3] text-sm focus:outline-none focus:border-[#00FFA7] transition-colors"
+                  className="w-full px-3 py-2 rounded-lg bg-[#111111] border border-[#2a2a2a] text-[#D0D0D0] text-sm focus:outline-none focus:border-[#D1F541] transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#e6edf3] mb-1">Email</label>
+                <label className="block text-sm font-medium text-[#D0D0D0] mb-1">{t('form.email')}</label>
                 <input
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0d1117] border border-[#21262d] text-[#e6edf3] text-sm focus:outline-none focus:border-[#00FFA7] transition-colors"
+                  className="w-full px-3 py-2 rounded-lg bg-[#111111] border border-[#2a2a2a] text-[#D0D0D0] text-sm focus:outline-none focus:border-[#D1F541] transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#e6edf3] mb-1">Display Name</label>
+                <label className="block text-sm font-medium text-[#D0D0D0] mb-1">{t('form.displayName')}</label>
                 <input
                   type="text"
                   value={form.display_name}
                   onChange={(e) => setForm({ ...form, display_name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0d1117] border border-[#21262d] text-[#e6edf3] text-sm focus:outline-none focus:border-[#00FFA7] transition-colors"
+                  className="w-full px-3 py-2 rounded-lg bg-[#111111] border border-[#2a2a2a] text-[#D0D0D0] text-sm focus:outline-none focus:border-[#D1F541] transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#e6edf3] mb-1">
-                  Password {editingId && <span className="text-[#667085]">(leave blank to keep current)</span>}
+                <label className="block text-sm font-medium text-[#D0D0D0] mb-1">
+                  {t('form.password')} {editingId && <span className="text-[#888888]">{t('form.passwordHint')}</span>}
                 </label>
                 <input
                   type="password"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0d1117] border border-[#21262d] text-[#e6edf3] text-sm focus:outline-none focus:border-[#00FFA7] transition-colors"
+                  className="w-full px-3 py-2 rounded-lg bg-[#111111] border border-[#2a2a2a] text-[#D0D0D0] text-sm focus:outline-none focus:border-[#D1F541] transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#e6edf3] mb-1">Role</label>
+                <label className="block text-sm font-medium text-[#D0D0D0] mb-1">{t('form.role')}</label>
                 <select
                   value={form.role}
                   onChange={(e) => setForm({ ...form, role: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0d1117] border border-[#21262d] text-[#e6edf3] text-sm focus:outline-none focus:border-[#00FFA7] transition-colors"
+                  className="w-full px-3 py-2 rounded-lg bg-[#111111] border border-[#2a2a2a] text-[#D0D0D0] text-sm focus:outline-none focus:border-[#D1F541] transition-colors"
                 >
                   {availableRoles.map(r => (
-                    <option key={r} value={r}>{r.charAt(0).toUpperCase() + r.slice(1)}</option>
+                    <option key={r} value={r}>{t(`roles.${r}`, { defaultValue: r.charAt(0).toUpperCase() + r.slice(1) })}</option>
                   ))}
                 </select>
               </div>
@@ -320,16 +322,16 @@ export default function UsersPage() {
             <div className="flex justify-end gap-3 mt-6">
               <button
                 onClick={() => setModalOpen(false)}
-                className="px-4 py-2 rounded-lg text-[#667085] text-sm hover:text-[#e6edf3] hover:bg-white/5 transition-colors"
+                className="px-4 py-2 rounded-lg text-[#888888] text-sm hover:text-[#D0D0D0] hover:bg-white/5 transition-colors"
               >
-                Cancel
+                {t('actions.cancel')}
               </button>
               <button
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="px-4 py-2 rounded-lg bg-[#00FFA7] text-[#0d1117] font-semibold text-sm hover:bg-[#00FFA7]/90 transition-colors disabled:opacity-50"
+                className="px-4 py-2 rounded-lg bg-[#D1F541] text-[#111111] font-semibold text-sm hover:bg-[#D1F541]/90 transition-colors disabled:opacity-50"
               >
-                {submitting ? 'Saving...' : editingId ? 'Save Changes' : 'Create User'}
+                {submitting ? t('actions.saving') : editingId ? t('actions.saveChanges') : t('actions.createUser')}
               </button>
             </div>
           </div>

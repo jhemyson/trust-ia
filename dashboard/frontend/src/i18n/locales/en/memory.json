@@ -1,0 +1,38 @@
+{
+  "header": {
+    "title": "Memory",
+    "subtitle": "Persistent workspace memory"
+  },
+  "stats": {
+    "totalEntries": "total entries",
+    "globalFiles": "global files",
+    "agentsWithMemory": "agents with memory"
+  },
+  "sections": {
+    "globalMemory": "Global Memory",
+    "agentMemory": "Agent Memory"
+  },
+  "file": {
+    "files_one": "{{count}} file",
+    "files_other": "{{count}} files"
+  },
+  "loading": {
+    "files": "Loading files..."
+  },
+  "content": {
+    "loading": "Loading...",
+    "failedToLoad": "Failed to load"
+  },
+  "agentLabels": {
+    "projects": "Projects",
+    "operations": "Operations",
+    "finance": "Finance",
+    "personal": "Personal",
+    "courses": "Courses",
+    "sales": "Sales",
+    "socialMedia": "Social Media",
+    "community": "Community",
+    "strategy": "Strategy",
+    "agent": "Agent"
+  }
+}

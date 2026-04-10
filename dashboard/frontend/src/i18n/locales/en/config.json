@@ -1,0 +1,38 @@
+{
+  "header": {
+    "title": "Config",
+    "subtitle": "Workspace configuration files"
+  },
+  "tabs": {
+    "env": ".env",
+    "claude-md": "CLAUDE.md",
+    "routines": "ROUTINES.md",
+    "makefile": "Makefile",
+    "commands": "Commands"
+  },
+  "actions": {
+    "save": "Save .env",
+    "saving": "Saving...",
+    "saved": "Saved!"
+  },
+  "status": {
+    "loading": "Loading...",
+    "failedToLoad": "Failed to load content",
+    "failedToSave": "Failed to save"
+  },
+  "form": {
+    "emptyPlaceholder": "(empty)"
+  },
+  "sections": {
+    "visualMode": "Visual",
+    "rawMode": "Raw"
+  },
+  "fields": {
+    "footer": "Changes are saved to .env and reloaded immediately — no restart needed. Secrets (TOKEN, SECRET, PASSWORD) are masked in visual mode."
+  },
+  "table": {
+    "command": "Command",
+    "description": "Description",
+    "content": "Content"
+  }
+}

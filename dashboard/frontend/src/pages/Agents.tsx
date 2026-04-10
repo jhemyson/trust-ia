@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import {
   Bot,
@@ -40,159 +41,159 @@ interface AgentMeta {
   label: string
 }
 
-const AGENT_META: Record<string, AgentMeta> = {
+const AGENT_META_KEYS: Record<string, Omit<AgentMeta, 'label'> & { labelKey: string }> = {
   'atlas-project': {
     icon: FolderKanban,
-    color: '#60A5FA',
+    color: '#3498DB',
     colorMuted: 'rgba(96,165,250,0.12)',
     glowColor: 'rgba(96,165,250,0.15)',
     command: '/atlas',
-    label: 'Projects',
+    labelKey: 'labels.projects',
   },
   'clawdia-assistant': {
     icon: Brain,
-    color: '#22D3EE',
+    color: '#3498DB',
     colorMuted: 'rgba(34,211,238,0.12)',
     glowColor: 'rgba(34,211,238,0.15)',
     command: '/clawdia',
-    label: 'Operations',
+    labelKey: 'labels.operations',
   },
   'flux-finance': {
     icon: DollarSign,
-    color: '#34D399',
+    color: '#2ECC71',
     colorMuted: 'rgba(52,211,153,0.12)',
     glowColor: 'rgba(52,211,153,0.15)',
     command: '/flux',
-    label: 'Finance',
+    labelKey: 'labels.finance',
   },
   'kai-personal-assistant': {
     icon: Heart,
-    color: '#F472B6',
+    color: '#E74C3C',
     colorMuted: 'rgba(244,114,182,0.12)',
     glowColor: 'rgba(244,114,182,0.15)',
     command: '/kai',
-    label: 'Personal',
+    labelKey: 'labels.personal',
   },
   'mentor-courses': {
     icon: GraduationCap,
-    color: '#FBBF24',
+    color: '#E67E22',
     colorMuted: 'rgba(251,191,36,0.12)',
     glowColor: 'rgba(251,191,36,0.15)',
     command: '/mentor',
-    label: 'Courses',
+    labelKey: 'labels.courses',
   },
   'nex-sales': {
     icon: Target,
-    color: '#FB923C',
+    color: '#E67E22',
     colorMuted: 'rgba(251,146,60,0.12)',
     glowColor: 'rgba(251,146,60,0.15)',
     command: '/nex',
-    label: 'Sales',
+    labelKey: 'labels.sales',
   },
   'pixel-social-media': {
     icon: Camera,
-    color: '#A78BFA',
+    color: '#D1F541',
     colorMuted: 'rgba(167,139,250,0.12)',
     glowColor: 'rgba(167,139,250,0.15)',
     command: '/pixel',
-    label: 'Social Media',
+    labelKey: 'labels.socialMedia',
   },
   'pulse-community': {
     icon: Users,
-    color: '#2DD4BF',
+    color: '#2ECC71',
     colorMuted: 'rgba(45,212,191,0.12)',
     glowColor: 'rgba(45,212,191,0.15)',
     command: '/pulse',
-    label: 'Community',
+    labelKey: 'labels.community',
   },
   'sage-strategy': {
     icon: Compass,
-    color: '#818CF8',
+    color: '#D1F541',
     colorMuted: 'rgba(129,140,248,0.12)',
     glowColor: 'rgba(129,140,248,0.15)',
     command: '/sage',
-    label: 'Strategy',
+    labelKey: 'labels.strategy',
   },
   'oracle': {
     icon: BookOpen,
-    color: '#F59E0B',
+    color: '#E67E22',
     colorMuted: 'rgba(245,158,11,0.12)',
     glowColor: 'rgba(245,158,11,0.15)',
     command: '/oracle',
-    label: 'Knowledge',
+    labelKey: 'labels.knowledge',
   },
   'mako-marketing': {
     icon: Megaphone,
-    color: '#FB923C',
+    color: '#E67E22',
     colorMuted: 'rgba(251,146,60,0.12)',
     glowColor: 'rgba(251,146,60,0.15)',
     command: '/mako',
-    label: 'Marketing',
+    labelKey: 'labels.marketing',
   },
   'aria-hr': {
     icon: UserCheck,
-    color: '#F472B6',
+    color: '#E74C3C',
     colorMuted: 'rgba(244,114,182,0.12)',
     glowColor: 'rgba(244,114,182,0.15)',
     command: '/aria',
-    label: 'HR / People',
+    labelKey: 'labels.hrPeople',
   },
   'zara-cs': {
     icon: Headphones,
-    color: '#22D3EE',
+    color: '#3498DB',
     colorMuted: 'rgba(34,211,238,0.12)',
     glowColor: 'rgba(34,211,238,0.15)',
     command: '/zara',
-    label: 'Customer Success',
+    labelKey: 'labels.customerSuccess',
   },
   'lex-legal': {
     icon: Scale,
-    color: '#C084FC',
+    color: '#D1F541',
     colorMuted: 'rgba(192,132,252,0.12)',
     glowColor: 'rgba(192,132,252,0.15)',
     command: '/lex',
-    label: 'Legal',
+    labelKey: 'labels.legal',
   },
   'nova-product': {
     icon: Lightbulb,
-    color: '#60A5FA',
+    color: '#3498DB',
     colorMuted: 'rgba(96,165,250,0.12)',
     glowColor: 'rgba(96,165,250,0.15)',
     command: '/nova',
-    label: 'Product',
+    labelKey: 'labels.product',
   },
   'dex-data': {
     icon: BarChart3,
-    color: '#FBBF24',
+    color: '#E67E22',
     colorMuted: 'rgba(251,191,36,0.12)',
     glowColor: 'rgba(251,191,36,0.15)',
     command: '/dex',
-    label: 'Data / BI',
+    labelKey: 'labels.dataBi',
   },
 }
 
-const DEFAULT_META: AgentMeta = {
+const DEFAULT_META_KEYS = {
   icon: Bot,
-  color: '#00FFA7',
-  colorMuted: 'rgba(0,255,167,0.12)',
-  glowColor: 'rgba(0,255,167,0.15)',
+  color: '#D1F541',
+  colorMuted: 'rgba(209, 245, 65,0.12)',
+  glowColor: 'rgba(209, 245, 65,0.15)',
   command: '',
-  label: 'Agent',
+  labelKey: 'labels.agent',
 }
 
-function getMeta(name: string, agent?: Agent): AgentMeta {
-  if (AGENT_META[name]) return AGENT_META[name]
+function getMeta(name: string, agent?: Agent): Omit<AgentMeta, 'label'> & { labelKey: string } {
+  if (AGENT_META_KEYS[name]) return AGENT_META_KEYS[name]
   if (agent?.color) {
     const c = agent.color
     return {
-      ...DEFAULT_META,
+      ...DEFAULT_META_KEYS,
       color: c,
       colorMuted: `${c}1F`,
       glowColor: `${c}26`,
       command: agent.custom ? `/custom-${name.replace('custom-', '')}` : '',
     }
   }
-  return DEFAULT_META
+  return DEFAULT_META_KEYS
 }
 
 function formatAgentName(name: string): string {
@@ -203,6 +204,7 @@ function formatAgentName(name: string): string {
 }
 
 function AgentCard({ agent, isRunning }: { agent: Agent; isRunning: boolean }) {
+  const { t } = useTranslation('agents')
   const meta = getMeta(agent.name, agent)
   const Icon = meta.icon
   const isActive = agent.memory_count > 0
@@ -210,7 +212,7 @@ function AgentCard({ agent, isRunning }: { agent: Agent; isRunning: boolean }) {
   return (
     <Link
       to={`/agents/${agent.name}`}
-      className="group relative block rounded-xl border border-[#21262d] bg-[#161b22] p-3.5 transition-all duration-300 hover:border-transparent"
+      className="group relative block rounded-xl border border-[#2a2a2a] bg-[#1A1A1A] p-3.5 transition-all duration-300 hover:border-transparent"
       style={{
         ['--agent-color' as string]: meta.color,
         ['--agent-glow' as string]: meta.glowColor,
@@ -237,18 +239,18 @@ function AgentCard({ agent, isRunning }: { agent: Agent; isRunning: boolean }) {
         {/* Status dot + running badge */}
         <div className="flex items-center gap-2">
           {isRunning && (
-            <span className="flex items-center gap-1 rounded-full bg-[#00FFA7]/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#00FFA7] border border-[#00FFA7]/20">
+            <span className="flex items-center gap-1 rounded-full bg-[#D1F541]/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#D1F541] border border-[#D1F541]/20">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00FFA7] opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#00FFA7]" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D1F541] opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#D1F541]" />
               </span>
-              Running
+              {t('badges.running')}
             </span>
           )}
           <span
             className="inline-block h-2 w-2 rounded-full"
             style={{
-              backgroundColor: isActive ? '#22C55E' : '#3F3F46',
+              backgroundColor: isActive ? '#2ECC71' : '#555555',
               boxShadow: isActive ? '0 0 6px rgba(34,197,94,0.5)' : 'none',
             }}
           />
@@ -257,7 +259,7 @@ function AgentCard({ agent, isRunning }: { agent: Agent; isRunning: boolean }) {
 
       {/* Name + domain label */}
       <div className="relative mb-1.5">
-        <h3 className="text-[13px] font-semibold text-[#e6edf3] transition-colors duration-200 group-hover:text-white">
+        <h3 className="text-[13px] font-semibold text-[#D0D0D0] transition-colors duration-200 group-hover:text-white">
           {formatAgentName(agent.name)}
         </h3>
         <div className="mt-1 flex items-center gap-2">
@@ -265,38 +267,38 @@ function AgentCard({ agent, isRunning }: { agent: Agent; isRunning: boolean }) {
             className="inline-block text-[10px] font-medium uppercase tracking-wider"
             style={{ color: meta.color, opacity: 0.8 }}
           >
-            {meta.label}
+            {t(meta.labelKey)}
           </span>
           {agent.custom ? (
-            <span className="rounded-full bg-[#6B7280]/10 px-1.5 py-0.5 text-[9px] font-medium text-[#6B7280] border border-[#6B7280]/20">
-              custom
+            <span className="rounded-full bg-[#888888]/10 px-1.5 py-0.5 text-[9px] font-medium text-[#888888] border border-[#888888]/20">
+              {t('badges.custom')}
             </span>
           ) : (
-            <span className="rounded-full bg-[#22C55E]/10 px-1.5 py-0.5 text-[9px] font-medium text-[#22C55E] border border-[#22C55E]/20">
-              core
+            <span className="rounded-full bg-[#2ECC71]/10 px-1.5 py-0.5 text-[9px] font-medium text-[#2ECC71] border border-[#2ECC71]/20">
+              {t('badges.core')}
             </span>
           )}
         </div>
       </div>
 
       {/* Description */}
-      <p className="relative mb-3 text-[11px] leading-relaxed text-[#667085] line-clamp-2">
-        {agent.description || 'No description available.'}
+      <p className="relative mb-3 text-[11px] leading-relaxed text-[#888888] line-clamp-2">
+        {agent.description || t('card.noDescription')}
       </p>
 
       {/* Bottom row: command badge + memory badge */}
       <div className="relative flex items-center justify-between">
         {meta.command ? (
-          <code className="rounded-md bg-[#0d1117] px-1.5 py-0.5 font-mono text-[10px] text-[#8b949e] border border-[#21262d]">
+          <code className="rounded-md bg-[#111111] px-1.5 py-0.5 font-mono text-[10px] text-[#888888] border border-[#2a2a2a]">
             {meta.command}
           </code>
         ) : (
           <span />
         )}
 
-        <div className="flex items-center gap-1 rounded-full bg-[#0d1117] px-2 py-0.5 border border-[#21262d]">
-          <Brain size={10} className="text-[#667085]" />
-          <span className="text-[10px] font-medium text-[#8b949e]">
+        <div className="flex items-center gap-1 rounded-full bg-[#111111] px-2 py-0.5 border border-[#2a2a2a]">
+          <Brain size={10} className="text-[#888888]" />
+          <span className="text-[10px] font-medium text-[#888888]">
             {agent.memory_count}
           </span>
         </div>
@@ -307,26 +309,27 @@ function AgentCard({ agent, isRunning }: { agent: Agent; isRunning: boolean }) {
 
 function SkeletonCard() {
   return (
-    <div className="rounded-xl border border-[#21262d] bg-[#161b22] p-5">
+    <div className="rounded-xl border border-[#2a2a2a] bg-[#1A1A1A] p-5">
       <div className="flex items-start justify-between mb-4">
-        <div className="h-10 w-10 rounded-lg bg-[#21262d] animate-pulse" />
-        <div className="h-2 w-2 rounded-full bg-[#21262d] animate-pulse" />
+        <div className="h-10 w-10 rounded-lg bg-[#2a2a2a] animate-pulse" />
+        <div className="h-2 w-2 rounded-full bg-[#2a2a2a] animate-pulse" />
       </div>
-      <div className="h-4 w-32 rounded bg-[#21262d] animate-pulse mb-2" />
-      <div className="h-3 w-16 rounded bg-[#21262d] animate-pulse mb-3" />
+      <div className="h-4 w-32 rounded bg-[#2a2a2a] animate-pulse mb-2" />
+      <div className="h-3 w-16 rounded bg-[#2a2a2a] animate-pulse mb-3" />
       <div className="space-y-1.5 mb-4">
-        <div className="h-3 w-full rounded bg-[#21262d] animate-pulse" />
-        <div className="h-3 w-2/3 rounded bg-[#21262d] animate-pulse" />
+        <div className="h-3 w-full rounded bg-[#2a2a2a] animate-pulse" />
+        <div className="h-3 w-2/3 rounded bg-[#2a2a2a] animate-pulse" />
       </div>
       <div className="flex items-center justify-between">
-        <div className="h-6 w-16 rounded-md bg-[#21262d] animate-pulse" />
-        <div className="h-6 w-12 rounded-full bg-[#21262d] animate-pulse" />
+        <div className="h-6 w-16 rounded-md bg-[#2a2a2a] animate-pulse" />
+        <div className="h-6 w-12 rounded-full bg-[#2a2a2a] animate-pulse" />
       </div>
     </div>
   )
 }
 
 export default function Agents() {
+  const { t } = useTranslation('agents')
   const [agents, setAgents] = useState<Agent[]>([])
   const [loading, setLoading] = useState(true)
   const [runningAgents, setRunningAgents] = useState<string[]>([])
@@ -363,37 +366,37 @@ export default function Agents() {
     <div>
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-[#e6edf3]">Agents</h1>
-        <p className="text-[#667085] mt-1">
-          AI agents managing your workspace
+        <h1 className="text-2xl font-bold text-[#D0D0D0]">{t('header.title')}</h1>
+        <p className="text-[#888888] mt-1">
+          {t('header.subtitle')}
         </p>
 
         {/* Stats bar */}
         {!loading && agents.length > 0 && (
           <div className="mt-4 flex items-center gap-6 text-sm">
             <div className="flex items-center gap-2">
-              <span className="inline-block h-2 w-2 rounded-full bg-[#22C55E]" style={{ boxShadow: '0 0 6px rgba(34,197,94,0.5)' }} />
-              <span className="text-[#8b949e]">
-                <span className="font-medium text-[#e6edf3]">{activeCount}</span> active
+              <span className="inline-block h-2 w-2 rounded-full bg-[#2ECC71]" style={{ boxShadow: '0 0 6px rgba(34,197,94,0.5)' }} />
+              <span className="text-[#888888]">
+                <span className="font-medium text-[#D0D0D0]">{activeCount}</span> {t('stats.active')}
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <Brain size={14} className="text-[#667085]" />
-              <span className="text-[#8b949e]">
-                <span className="font-medium text-[#e6edf3]">{totalMemories}</span> total memories
+              <Brain size={14} className="text-[#888888]" />
+              <span className="text-[#888888]">
+                <span className="font-medium text-[#D0D0D0]">{totalMemories}</span> {t('stats.totalMemories')}
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <Bot size={14} className="text-[#667085]" />
-              <span className="text-[#8b949e]">
-                <span className="font-medium text-[#e6edf3]">{coreCount}</span> core
+              <Bot size={14} className="text-[#888888]" />
+              <span className="text-[#888888]">
+                <span className="font-medium text-[#D0D0D0]">{coreCount}</span> {t('stats.core')}
               </span>
             </div>
             {customCount > 0 && (
               <div className="flex items-center gap-2">
-                <Bot size={14} className="text-[#6B7280]" />
-                <span className="text-[#8b949e]">
-                  <span className="font-medium text-[#e6edf3]">{customCount}</span> custom
+                <Bot size={14} className="text-[#888888]" />
+                <span className="text-[#888888]">
+                  <span className="font-medium text-[#D0D0D0]">{customCount}</span> {t('stats.custom')}
                 </span>
               </div>
             )}
@@ -409,12 +412,12 @@ export default function Agents() {
         </div>
       ) : agents.length === 0 ? (
         <div className="text-center py-16">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#161b22] border border-[#21262d]">
-            <Bot size={32} className="text-[#3F3F46]" />
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1A1A1A] border border-[#2a2a2a]">
+            <Bot size={32} className="text-[#555555]" />
           </div>
-          <p className="text-[#667085] text-lg">No agents found</p>
-          <p className="text-[#3F3F46] text-sm mt-1">
-            Add agent files to .claude/agents/ to get started
+          <p className="text-[#888888] text-lg">{t('empty.title')}</p>
+          <p className="text-[#555555] text-sm mt-1">
+            {t('empty.hint')}
           </p>
         </div>
       ) : (

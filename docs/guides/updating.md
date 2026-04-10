@@ -1,4 +1,4 @@
-# Updating OpenClaude
+# Updating Dvelo IA
 
 ## Check your current version
 
@@ -37,7 +37,7 @@ python app.py &
 
 ## Update via Docker
 
-If you're running OpenClaude with Docker Compose:
+If you're running Dvelo IA with Docker Compose:
 
 ```bash
 cd /path/to/your/workspace
@@ -86,7 +86,7 @@ Returns:
   "current": "0.3.2",
   "latest": "0.4.0",
   "update_available": true,
-  "release_url": "https://github.com/EvolutionAPI/open-claude/releases/tag/v0.4.0",
+  "release_url": "https://github.com/dvelo/dvelo-ia/releases/tag/v0.4.0",
   "release_notes": "..."
 }
 ```
@@ -94,4 +94,4 @@ Returns:
 ## Changelog
 
 See all releases and changelogs on GitHub:
-https://github.com/EvolutionAPI/open-claude/releases
+https://github.com/dvelo/dvelo-ia/releases

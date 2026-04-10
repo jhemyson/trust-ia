@@ -1,0 +1,28 @@
+{
+  "header": {
+    "title": "Workspace",
+    "subtitle": "Browse your workspace files and reports"
+  },
+  "viewer": {
+    "back": "Back"
+  },
+  "search": {
+    "placeholder": "Filter files..."
+  },
+  "empty": {
+    "noMatches": "No matches found",
+    "emptyDir": "Empty directory"
+  },
+  "item": {
+    "items": "{{count}} items"
+  },
+  "breadcrumb": {
+    "workspace": "Workspace"
+  },
+  "time": {
+    "justNow": "just now",
+    "minutesAgo": "{{count}}m ago",
+    "hoursAgo": "{{count}}h ago",
+    "daysAgo": "{{count}}d ago"
+  }
+}

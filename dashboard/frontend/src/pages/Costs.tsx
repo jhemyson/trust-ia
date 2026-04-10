@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { DollarSign, Zap, Activity, Calculator, type LucideIcon } from 'lucide-react'
 import { api } from '../lib/api'
 import {
@@ -46,7 +47,7 @@ function normalizeCostData(raw: any): CostData {
   }
 }
 
-const COLORS = ['#00FFA7', '#3B82F6', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899', '#14B8A6', '#F97316']
+const COLORS = ['#D1F541', '#3498DB', '#E67E22', '#E74C3C', '#D1F541', '#E74C3C', '#2ECC71', '#E67E22']
 
 // --- Stat Card (matches Overview.tsx) ---
 function StatCard({
@@ -61,19 +62,19 @@ function StatCard({
   icon: LucideIcon
 }) {
   return (
-    <div className="group relative bg-[#161b22] border border-[#21262d] rounded-2xl p-5 transition-all duration-300 hover:border-[#00FFA7]/40 hover:shadow-[0_0_24px_rgba(0,255,167,0.06)]">
+    <div className="group relative bg-[#1A1A1A] border border-[#2a2a2a] rounded-2xl p-5 transition-all duration-300 hover:border-[#D1F541]/40 hover:shadow-[0_0_24px_rgba(209, 245, 65,0.06)]">
       {/* Subtle top gradient accent */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00FFA7]/20 to-transparent rounded-t-2xl" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D1F541]/20 to-transparent rounded-t-2xl" />
 
       <div className="flex items-start justify-between mb-3">
-        <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-[#00FFA7]/8 border border-[#00FFA7]/15">
-          <Icon size={18} className="text-[#00FFA7]" />
+        <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-[#D1F541]/8 border border-[#D1F541]/15">
+          <Icon size={18} className="text-[#D1F541]" />
         </div>
       </div>
 
-      <p className="text-3xl font-bold text-[#e6edf3] tracking-tight">{value}</p>
-      <p className="text-sm text-[#667085] mt-1">{label}</p>
-      {subtitle && <p className="text-xs text-[#667085]/60 mt-0.5">{subtitle}</p>}
+      <p className="text-3xl font-bold text-[#D0D0D0] tracking-tight">{value}</p>
+      <p className="text-sm text-[#888888] mt-1">{label}</p>
+      {subtitle && <p className="text-xs text-[#888888]/60 mt-0.5">{subtitle}</p>}
     </div>
   )
 }
@@ -81,17 +82,18 @@ function StatCard({
 // --- Skeleton ---
 function SkeletonCard() {
   return (
-    <div className="rounded-2xl border border-[#21262d] bg-[#161b22] p-5">
+    <div className="rounded-2xl border border-[#2a2a2a] bg-[#1A1A1A] p-5">
       <div className="flex items-start justify-between mb-3">
-        <div className="h-9 w-9 rounded-xl bg-[#21262d] animate-pulse" />
+        <div className="h-9 w-9 rounded-xl bg-[#2a2a2a] animate-pulse" />
       </div>
-      <div className="h-8 w-24 rounded bg-[#21262d] animate-pulse mb-2" />
-      <div className="h-4 w-20 rounded bg-[#21262d] animate-pulse" />
+      <div className="h-8 w-24 rounded bg-[#2a2a2a] animate-pulse mb-2" />
+      <div className="h-4 w-20 rounded bg-[#2a2a2a] animate-pulse" />
     </div>
   )
 }
 
 export default function Costs() {
+  const { t } = useTranslation('costs')
   const [data, setData] = useState<CostData | null>(null)
   const [loading, setLoading] = useState(true)
 
@@ -106,8 +108,8 @@ export default function Costs() {
     return (
       <div className="max-w-[1400px] mx-auto">
         <div className="mb-8">
-          <h1 className="text-2xl font-bold text-[#e6edf3] tracking-tight">Costs</h1>
-          <p className="text-[#667085] text-sm mt-1">AI usage cost analysis</p>
+          <h1 className="text-2xl font-bold text-[#D0D0D0] tracking-tight">{t('header.title')}</h1>
+          <p className="text-[#888888] text-sm mt-1">{t('header.subtitle')}</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <SkeletonCard />
@@ -126,11 +128,11 @@ export default function Costs() {
   if (!data) {
     return (
       <div className="text-center py-16">
-        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#161b22] border border-[#21262d]">
-          <DollarSign size={32} className="text-[#3F3F46]" />
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1A1A1A] border border-[#2a2a2a]">
+          <DollarSign size={32} className="text-[#555555]" />
         </div>
-        <p className="text-[#667085] text-lg">No cost data available</p>
-        <p className="text-[#3F3F46] text-sm mt-1">Cost data will appear after routines run</p>
+        <p className="text-[#888888] text-lg">{t('empty.message')}</p>
+        <p className="text-[#555555] text-sm mt-1">{t('empty.hint')}</p>
       </div>
     )
   }
@@ -142,34 +144,34 @@ export default function Costs() {
     <div className="max-w-[1400px] mx-auto">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-[#e6edf3] tracking-tight">Costs</h1>
-        <p className="text-[#667085] text-sm mt-1">AI usage cost analysis</p>
+        <h1 className="text-2xl font-bold text-[#D0D0D0] tracking-tight">{t('header.title')}</h1>
+        <p className="text-[#888888] text-sm mt-1">{t('header.subtitle')}</p>
       </div>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <StatCard
-          label="Today"
+          label={t('stats.today.label')}
           value={`$${Number(data.today || 0).toFixed(2)}`}
-          subtitle="Current day spend"
+          subtitle={t('stats.today.subtitle')}
           icon={DollarSign}
         />
         <StatCard
-          label="This Week"
+          label={t('stats.week.label')}
           value={`$${Number(data.week || 0).toFixed(2)}`}
-          subtitle="Rolling 7 days"
+          subtitle={t('stats.week.subtitle')}
           icon={Activity}
         />
         <StatCard
-          label="Month Estimate"
+          label={t('stats.monthEstimate.label')}
           value={`$${Number(data.month_estimate || data.total_cost || 0).toFixed(2)}`}
-          subtitle="Projected total"
+          subtitle={t('stats.monthEstimate.subtitle')}
           icon={Zap}
         />
         <StatCard
-          label="Avg Cost / Run"
+          label={t('stats.avgCostPerRun.label')}
           value={`$${avgCostPerRun.toFixed(4)}`}
-          subtitle={`${totalRuns} total runs`}
+          subtitle={t('stats.avgCostPerRun.subtitle', { count: totalRuns })}
           icon={Calculator}
         />
       </div>
@@ -177,34 +179,34 @@ export default function Costs() {
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         {/* Line Chart: Cost per day */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-2xl p-6 transition-all duration-300 hover:shadow-[0_0_32px_rgba(0,255,167,0.04)]">
-          <h2 className="text-base font-semibold text-[#e6edf3] mb-4 flex items-center gap-2.5">
-            <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#00FFA7]/8 border border-[#00FFA7]/15">
-              <Activity size={14} className="text-[#00FFA7]" />
+        <div className="bg-[#1A1A1A] border border-[#2a2a2a] rounded-2xl p-6 transition-all duration-300 hover:shadow-[0_0_32px_rgba(209, 245, 65,0.04)]">
+          <h2 className="text-base font-semibold text-[#D0D0D0] mb-4 flex items-center gap-2.5">
+            <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#D1F541]/8 border border-[#D1F541]/15">
+              <Activity size={14} className="text-[#D1F541]" />
             </div>
-            Cost per Day
+            {t('chart.costPerDay')}
           </h2>
           <ResponsiveContainer width="100%" height={250}>
             <LineChart data={data.daily}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#21262d" />
-              <XAxis dataKey="date" tick={{ fill: '#667085', fontSize: 11 }} />
-              <YAxis tick={{ fill: '#667085', fontSize: 11 }} tickFormatter={(v) => `$${v.toFixed(2)}`} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" />
+              <XAxis dataKey="date" tick={{ fill: '#888888', fontSize: 11 }} />
+              <YAxis tick={{ fill: '#888888', fontSize: 11 }} tickFormatter={(v) => `$${v.toFixed(2)}`} />
               <Tooltip
-                contentStyle={{ background: '#161b22', border: '1px solid #21262d', borderRadius: '12px', color: '#e6edf3' }}
-                formatter={(value: unknown) => [`$${Number(value).toFixed(4)}`, 'Cost']}
+                contentStyle={{ background: '#1A1A1A', border: '1px solid #2a2a2a', borderRadius: '12px', color: '#D0D0D0' }}
+                formatter={(value: unknown) => [`$${Number(value).toFixed(4)}`, t('chart.tooltipLabel')]}
               />
-              <Line type="monotone" dataKey="cost" stroke="#00FFA7" strokeWidth={2} dot={{ fill: '#00FFA7', r: 3 }} />
+              <Line type="monotone" dataKey="cost" stroke="#D1F541" strokeWidth={2} dot={{ fill: '#D1F541', r: 3 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>
 
         {/* Pie Chart: Cost per agent */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-2xl p-6 transition-all duration-300 hover:shadow-[0_0_32px_rgba(0,255,167,0.04)]">
-          <h2 className="text-base font-semibold text-[#e6edf3] mb-4 flex items-center gap-2.5">
-            <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#00FFA7]/8 border border-[#00FFA7]/15">
-              <DollarSign size={14} className="text-[#00FFA7]" />
+        <div className="bg-[#1A1A1A] border border-[#2a2a2a] rounded-2xl p-6 transition-all duration-300 hover:shadow-[0_0_32px_rgba(209, 245, 65,0.04)]">
+          <h2 className="text-base font-semibold text-[#D0D0D0] mb-4 flex items-center gap-2.5">
+            <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#D1F541]/8 border border-[#D1F541]/15">
+              <DollarSign size={14} className="text-[#D1F541]" />
             </div>
-            Cost per Agent
+            {t('chart.costPerAgent')}
           </h2>
           <ResponsiveContainer width="100%" height={250}>
             <PieChart>
@@ -223,47 +225,47 @@ export default function Costs() {
                 ))}
               </Pie>
               <Tooltip
-                contentStyle={{ background: '#161b22', border: '1px solid #21262d', borderRadius: '12px', color: '#e6edf3' }}
-                formatter={(value: unknown) => [`$${Number(value).toFixed(4)}`, 'Cost']}
+                contentStyle={{ background: '#1A1A1A', border: '1px solid #2a2a2a', borderRadius: '12px', color: '#D0D0D0' }}
+                formatter={(value: unknown) => [`$${Number(value).toFixed(4)}`, t('chart.tooltipLabel')]}
               />
-              <Legend wrapperStyle={{ color: '#8b949e', fontSize: '12px' }} />
+              <Legend wrapperStyle={{ color: '#888888', fontSize: '12px' }} />
             </PieChart>
           </ResponsiveContainer>
         </div>
       </div>
 
       {/* Per Routine Table */}
-      <div className="bg-[#161b22] border border-[#21262d] rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_32px_rgba(0,255,167,0.04)]">
-        <div className="p-5 border-b border-[#21262d]">
-          <h2 className="text-base font-semibold text-[#e6edf3] flex items-center gap-2.5">
-            <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#00FFA7]/8 border border-[#00FFA7]/15">
-              <Calculator size={14} className="text-[#00FFA7]" />
+      <div className="bg-[#1A1A1A] border border-[#2a2a2a] rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_32px_rgba(209, 245, 65,0.04)]">
+        <div className="p-5 border-b border-[#2a2a2a]">
+          <h2 className="text-base font-semibold text-[#D0D0D0] flex items-center gap-2.5">
+            <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#D1F541]/8 border border-[#D1F541]/15">
+              <Calculator size={14} className="text-[#D1F541]" />
             </div>
-            Per Routine Breakdown
+            {t('table.title')}
           </h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-[#667085] text-[11px] uppercase tracking-wider font-medium">
-                <th className="text-left p-4 pb-3">Routine</th>
-                <th className="text-right p-4 pb-3">Runs</th>
-                <th className="text-right p-4 pb-3">Total Cost</th>
-                <th className="text-right p-4 pb-3">Avg Cost</th>
+              <tr className="text-[#888888] text-[11px] uppercase tracking-wider font-medium">
+                <th className="text-left p-4 pb-3">{t('table.columns.routine')}</th>
+                <th className="text-right p-4 pb-3">{t('table.columns.runs')}</th>
+                <th className="text-right p-4 pb-3">{t('table.columns.totalCost')}</th>
+                <th className="text-right p-4 pb-3">{t('table.columns.avgCost')}</th>
               </tr>
             </thead>
             <tbody>
               {(data.by_routine || []).map((r, i) => (
                 <tr
                   key={i}
-                  className="border-t border-[#21262d]/60 hover:bg-white/[0.02] transition-colors group"
+                  className="border-t border-[#2a2a2a]/60 hover:bg-white/[0.02] transition-colors group"
                 >
-                  <td className="p-4 text-[#e6edf3] text-[13px] font-medium group-hover:text-white transition-colors">{r.name}</td>
-                  <td className="p-4 text-right text-[#8b949e] tabular-nums text-[13px]">{Number(r.runs || 0)}</td>
-                  <td className="p-4 text-right text-[#8b949e] tabular-nums text-[13px]">
-                    <span className="text-[#e6edf3]">${Number(r.total_cost || 0).toFixed(4)}</span>
+                  <td className="p-4 text-[#D0D0D0] text-[13px] font-medium group-hover:text-white transition-colors">{r.name}</td>
+                  <td className="p-4 text-right text-[#888888] tabular-nums text-[13px]">{Number(r.runs || 0)}</td>
+                  <td className="p-4 text-right text-[#888888] tabular-nums text-[13px]">
+                    <span className="text-[#D0D0D0]">${Number(r.total_cost || 0).toFixed(4)}</span>
                   </td>
-                  <td className="p-4 text-right text-[#667085] tabular-nums text-[13px]">${Number(r.avg_cost || 0).toFixed(4)}</td>
+                  <td className="p-4 text-right text-[#888888] tabular-nums text-[13px]">${Number(r.avg_cost || 0).toFixed(4)}</td>
                 </tr>
               ))}
             </tbody>

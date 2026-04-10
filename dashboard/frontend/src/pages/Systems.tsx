@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ExternalLink, Play, Square, RefreshCw, Plus, Pencil, Trash2, X, Monitor, Container, Globe, AppWindow } from 'lucide-react'
 import { api } from '../lib/api'
 
@@ -27,10 +28,10 @@ const emptyForm: SystemForm = { name: '', description: '', url: '', container: '
 
 const ICONS = ['📦', '🌐', '🚀', '🏥', '🎤', '📊', '🔧', '💬', '🤖', '📱', '🎮', '🛒']
 
-const TYPE_CONFIG: Record<string, { icon: typeof Container; label: string; bg: string; text: string; border: string }> = {
-  docker: { icon: Container, label: 'Docker', bg: 'rgba(96,165,250,0.10)', text: '#60A5FA', border: 'rgba(96,165,250,0.25)' },
-  external: { icon: Globe, label: 'External', bg: 'rgba(168,85,247,0.10)', text: '#A855F7', border: 'rgba(168,85,247,0.25)' },
-  iframe: { icon: AppWindow, label: 'Embedded', bg: 'rgba(251,191,36,0.10)', text: '#FBBF24', border: 'rgba(251,191,36,0.25)' },
+const TYPE_CONFIG: Record<string, { icon: typeof Container; labelKey: string; bg: string; text: string; border: string }> = {
+  docker: { icon: Container, labelKey: 'types.docker', bg: 'rgba(96,165,250,0.10)', text: '#3498DB', border: 'rgba(96,165,250,0.25)' },
+  external: { icon: Globe, labelKey: 'types.external', bg: 'rgba(168,85,247,0.10)', text: '#D1F541', border: 'rgba(168,85,247,0.25)' },
+  iframe: { icon: AppWindow, labelKey: 'types.iframe', bg: 'rgba(251,191,36,0.10)', text: '#E67E22', border: 'rgba(251,191,36,0.25)' },
 }
 
 function getTypeConfig(type: string) {
@@ -38,6 +39,7 @@ function getTypeConfig(type: string) {
 }
 
 export default function Systems() {
+  const { t } = useTranslation('systems')
   const [apps, setApps] = useState<SystemApp[]>([])
   const [loading, setLoading] = useState(true)
   const [actionLoading, setActionLoading] = useState<number | null>(null)
@@ -80,7 +82,7 @@ export default function Systems() {
 
   const handleSubmit = async () => {
     setError('')
-    if (!form.name.trim()) { setError('Name is required'); return }
+    if (!form.name.trim()) { setError(t('errors.nameRequired')); return }
     setSubmitting(true)
     try {
       if (editingId) {
@@ -91,14 +93,14 @@ export default function Systems() {
       setModalOpen(false)
       fetchApps()
     } catch (ex: unknown) {
-      setError(ex instanceof Error ? ex.message : 'Failed')
+      setError(ex instanceof Error ? ex.message : t('errors.failed'))
     } finally {
       setSubmitting(false)
     }
   }
 
   const handleDelete = async (app: SystemApp) => {
-    if (!confirm(`Delete "${app.name}"?`)) return
+    if (!confirm(t('confirm.delete', { name: app.name }))) return
     try {
       await api.delete(`/systems/${app.id}`)
       fetchApps()
@@ -120,21 +122,21 @@ export default function Systems() {
       <div className="flex flex-col" style={{ height: 'calc(100vh - 64px)' }}>
         <div className="flex items-center justify-between mb-4 flex-shrink-0">
           <div className="flex items-center gap-3">
-            <button onClick={() => setViewApp(null)} className="text-[#00FFA7] text-sm hover:underline">
-              &larr; Back
+            <button onClick={() => setViewApp(null)} className="text-[#D1F541] text-sm hover:underline">
+              &larr; {t('actions.back')}
             </button>
-            <h1 className="text-xl font-bold text-[#e6edf3]">{viewApp.name}</h1>
+            <h1 className="text-xl font-bold text-[#D0D0D0]">{viewApp.name}</h1>
             {viewApp.running !== null && (
-              <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${viewApp.running ? 'bg-[#00FFA7]/10 text-[#00FFA7]' : 'bg-red-500/10 text-red-400'}`}>
-                {viewApp.running ? 'Running' : 'Stopped'}
+              <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${viewApp.running ? 'bg-[#D1F541]/10 text-[#D1F541]' : 'bg-red-500/10 text-red-400'}`}>
+                {viewApp.running ? t('status.running') : t('status.stopped')}
               </span>
             )}
           </div>
-          <a href={viewApp.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs text-[#667085] hover:text-[#00FFA7] transition-colors">
-            Open in new tab <ExternalLink size={12} />
+          <a href={viewApp.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs text-[#888888] hover:text-[#D1F541] transition-colors">
+            {t('actions.openInNewTab')} <ExternalLink size={12} />
           </a>
         </div>
-        <div className="flex-1 bg-[#161b22] border border-[#21262d] rounded-xl overflow-hidden">
+        <div className="flex-1 bg-[#1A1A1A] border border-[#2a2a2a] rounded-xl overflow-hidden">
           <iframe src={viewApp.url} className="w-full h-full border-0" title={viewApp.name} />
         </div>
       </div>
@@ -145,21 +147,21 @@ export default function Systems() {
     <div>
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-[#e6edf3]">Systems</h1>
-          <p className="text-[#667085] mt-1">Registered applications and services</p>
+          <h1 className="text-2xl font-bold text-[#D0D0D0]">{t('header.title')}</h1>
+          <p className="text-[#888888] mt-1">{t('header.subtitle')}</p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => { setLoading(true); fetchApps() }}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#21262d] bg-[#161b22] text-[#667085] hover:text-[#00FFA7] hover:border-[#00FFA7]/30 transition-colors"
+            className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#2a2a2a] bg-[#1A1A1A] text-[#888888] hover:text-[#D1F541] hover:border-[#D1F541]/30 transition-colors"
           >
-            <RefreshCw size={16} /> Refresh
+            <RefreshCw size={16} /> {t('actions.refresh')}
           </button>
           <button
             onClick={openCreate}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00FFA7] text-[#0d1117] font-semibold text-sm hover:bg-[#00FFA7]/90 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D1F541] text-[#111111] font-semibold text-sm hover:bg-[#D1F541]/90 transition-colors"
           >
-            <Plus size={16} /> Add System
+            <Plus size={16} /> {t('actions.addSystem')}
           </button>
         </div>
       </div>
@@ -170,12 +172,12 @@ export default function Systems() {
         </div>
       ) : apps.length === 0 ? (
         <div className="text-center py-16">
-          <div className="w-16 h-16 rounded-2xl bg-[#161b22] border border-[#21262d] flex items-center justify-center mx-auto mb-4">
-            <Monitor size={28} className="text-[#667085]" />
+          <div className="w-16 h-16 rounded-2xl bg-[#1A1A1A] border border-[#2a2a2a] flex items-center justify-center mx-auto mb-4">
+            <Monitor size={28} className="text-[#888888]" />
           </div>
-          <p className="text-[#667085] mb-4">No systems registered yet.</p>
-          <button onClick={openCreate} className="text-[#00FFA7] text-sm hover:underline">
-            Add your first system
+          <p className="text-[#888888] mb-4">{t('empty.message')}</p>
+          <button onClick={openCreate} className="text-[#D1F541] text-sm hover:underline">
+            {t('empty.addFirst')}
           </button>
         </div>
       ) : (
@@ -184,7 +186,7 @@ export default function Systems() {
             const tc = getTypeConfig(app.type)
             const TypeIcon = tc.icon
             return (
-              <div key={app.id} className="bg-[#161b22] border border-[#21262d] rounded-xl p-5 hover:border-[#00FFA7]/30 transition-all group">
+              <div key={app.id} className="bg-[#1A1A1A] border border-[#2a2a2a] rounded-xl p-5 hover:border-[#D1F541]/30 transition-all group">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <div className="w-11 h-11 rounded-xl flex items-center justify-center text-2xl" style={{ background: tc.bg, border: `1px solid ${tc.border}` }}>
@@ -192,16 +194,16 @@ export default function Systems() {
                     </div>
                     <div>
                       <div className="flex items-center gap-2.5">
-                        <h3 className="text-[15px] font-semibold text-[#e6edf3]">{app.name}</h3>
+                        <h3 className="text-[15px] font-semibold text-[#D0D0D0]">{app.name}</h3>
                         <span
                           className="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full border"
                           style={{ background: tc.bg, color: tc.text, borderColor: tc.border }}
                         >
                           <TypeIcon size={10} />
-                          {tc.label}
+                          {t(tc.labelKey)}
                         </span>
                       </div>
-                      <p className="text-sm text-[#667085] mt-0.5">{app.description}</p>
+                      <p className="text-sm text-[#888888] mt-0.5">{app.description}</p>
                     </div>
                   </div>
 
@@ -209,10 +211,10 @@ export default function Systems() {
                     {/* Status */}
                     {app.running !== null && (
                       <span className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full ${
-                        app.running ? 'bg-[#00FFA7]/10 text-[#00FFA7]' : 'bg-red-500/10 text-red-400'
+                        app.running ? 'bg-[#D1F541]/10 text-[#D1F541]' : 'bg-red-500/10 text-red-400'
                       }`}>
-                        <span className={`w-1.5 h-1.5 rounded-full ${app.running ? 'bg-[#00FFA7] animate-pulse' : 'bg-red-400'}`} />
-                        {app.running ? 'Running' : 'Stopped'}
+                        <span className={`w-1.5 h-1.5 rounded-full ${app.running ? 'bg-[#D1F541] animate-pulse' : 'bg-red-400'}`} />
+                        {t(`status.${app.running ? 'running' : 'stopped'}`, { defaultValue: app.running ? 'Running' : 'Stopped' })}
                       </span>
                     )}
 
@@ -220,9 +222,9 @@ export default function Systems() {
                     {app.url && (
                       <button
                         onClick={() => setViewApp(app)}
-                        className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg bg-[#00FFA7]/10 text-[#00FFA7] hover:bg-[#00FFA7]/20 border border-[#00FFA7]/20 transition-colors font-medium"
+                        className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg bg-[#D1F541]/10 text-[#D1F541] hover:bg-[#D1F541]/20 border border-[#D1F541]/20 transition-colors font-medium"
                       >
-                        <ExternalLink size={13} /> Open
+                        <ExternalLink size={13} /> {t('actions.open')}
                       </button>
                     )}
 
@@ -232,9 +234,9 @@ export default function Systems() {
                         <button
                           onClick={() => handleAction(app, 'update')}
                           disabled={actionLoading === app.id}
-                          className="flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 transition-colors disabled:opacity-50"
+                          className="flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg bg-[#3498DB]/10 text-[#3498DB] hover:bg-[#3498DB]/20 border border-[#3498DB]/20 transition-colors disabled:opacity-50"
                         >
-                          {actionLoading === app.id ? <RefreshCw size={13} className="animate-spin" /> : <RefreshCw size={13} />} Update
+                          {actionLoading === app.id ? <RefreshCw size={13} className="animate-spin" /> : <RefreshCw size={13} />} {t('actions.update')}
                         </button>
 
                         <button
@@ -243,31 +245,33 @@ export default function Systems() {
                           className={`flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg transition-colors disabled:opacity-50 border ${
                             app.running
                               ? 'bg-red-500/10 text-red-400 hover:bg-red-500/20 border-red-500/20'
-                              : 'bg-[#00FFA7]/10 text-[#00FFA7] hover:bg-[#00FFA7]/20 border-[#00FFA7]/20'
+                              : 'bg-[#D1F541]/10 text-[#D1F541] hover:bg-[#D1F541]/20 border-[#D1F541]/20'
                           }`}
                         >
-                          {app.running ? <><Square size={13} /> Stop</> : <><Play size={13} /> Start</>}
+                          {app.running
+                            ? <><Square size={13} /> {t('actions.stop')}</>
+                            : <><Play size={13} /> {t('actions.start')}</>}
                         </button>
                       </>
                     )}
 
                     {/* Edit / Delete */}
-                    <button onClick={() => openEdit(app)} className="p-1.5 rounded-lg text-[#667085] hover:text-[#e6edf3] hover:bg-white/5 transition-colors" title="Edit">
+                    <button onClick={() => openEdit(app)} className="p-1.5 rounded-lg text-[#888888] hover:text-[#D0D0D0] hover:bg-white/5 transition-colors" title={t('actions.edit')}>
                       <Pencil size={14} />
                     </button>
-                    <button onClick={() => handleDelete(app)} className="p-1.5 rounded-lg text-[#667085] hover:text-red-400 hover:bg-red-500/10 transition-colors" title="Delete">
+                    <button onClick={() => handleDelete(app)} className="p-1.5 rounded-lg text-[#888888] hover:text-red-400 hover:bg-red-500/10 transition-colors" title={t('actions.delete')}>
                       <Trash2 size={14} />
                     </button>
                   </div>
                 </div>
 
                 {/* Details */}
-                <div className="mt-4 pt-3 border-t border-[#21262d]/60 flex items-center gap-4 text-xs text-[#667085]">
+                <div className="mt-4 pt-3 border-t border-[#2a2a2a]/60 flex items-center gap-4 text-xs text-[#888888]">
                   {app.container && (
-                    <span>Container: <code className="text-[#e6edf3] bg-black/30 px-1.5 py-0.5 rounded font-mono">{app.container}</code></span>
+                    <span>{t('details.container')}: <code className="text-[#D0D0D0] bg-black/30 px-1.5 py-0.5 rounded font-mono">{app.container}</code></span>
                   )}
                   {app.url && (
-                    <span>URL: <a href={app.url} target="_blank" rel="noopener noreferrer" className="text-[#00FFA7] hover:underline">{app.url}</a></span>
+                    <span>{t('details.url')}: <a href={app.url} target="_blank" rel="noopener noreferrer" className="text-[#D1F541] hover:underline">{app.url}</a></span>
                   )}
                 </div>
               </div>
@@ -279,10 +283,10 @@ export default function Systems() {
       {/* Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4">
-          <div className="bg-[#161b22] rounded-2xl border border-[#21262d] p-6 w-full max-w-md shadow-2xl">
+          <div className="bg-[#1A1A1A] rounded-2xl border border-[#2a2a2a] p-6 w-full max-w-md shadow-2xl">
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg font-bold text-[#e6edf3]">{editingId ? 'Edit System' : 'Add System'}</h2>
-              <button onClick={() => setModalOpen(false)} className="text-[#667085] hover:text-[#e6edf3] transition-colors"><X size={18} /></button>
+              <h2 className="text-lg font-bold text-[#D0D0D0]">{editingId ? t('modal.titleEdit') : t('modal.titleAdd')}</h2>
+              <button onClick={() => setModalOpen(false)} className="text-[#888888] hover:text-[#D0D0D0] transition-colors"><X size={18} /></button>
             </div>
 
             {error && (
@@ -292,16 +296,16 @@ export default function Systems() {
             <div className="space-y-3">
               <div className="flex gap-3">
                 <div className="flex-1">
-                  <label className="block text-sm font-medium text-[#e6edf3] mb-1">Name *</label>
+                  <label className="block text-sm font-medium text-[#D0D0D0] mb-1">{t('modal.fields.name')}</label>
                   <input type="text" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0d1117] border border-[#21262d] text-[#e6edf3] text-sm focus:outline-none focus:border-[#00FFA7] transition-colors"
-                    placeholder="My App" />
+                    className="w-full px-3 py-2 rounded-lg bg-[#111111] border border-[#2a2a2a] text-[#D0D0D0] text-sm focus:outline-none focus:border-[#D1F541] transition-colors"
+                    placeholder={t('modal.fields.namePlaceholder')} />
                 </div>
                 <div className="w-20">
-                  <label className="block text-sm font-medium text-[#e6edf3] mb-1">Icon</label>
+                  <label className="block text-sm font-medium text-[#D0D0D0] mb-1">{t('modal.fields.icon')}</label>
                   <div className="relative">
                     <select value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })}
-                      className="w-full px-2 py-2 rounded-lg bg-[#0d1117] border border-[#21262d] text-white text-lg text-center focus:outline-none focus:border-[#00FFA7] appearance-none transition-colors">
+                      className="w-full px-2 py-2 rounded-lg bg-[#111111] border border-[#2a2a2a] text-white text-lg text-center focus:outline-none focus:border-[#D1F541] appearance-none transition-colors">
                       {ICONS.map(i => <option key={i} value={i}>{i}</option>)}
                     </select>
                   </div>
@@ -309,33 +313,33 @@ export default function Systems() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#e6edf3] mb-1">Description</label>
+                <label className="block text-sm font-medium text-[#D0D0D0] mb-1">{t('modal.fields.description')}</label>
                 <input type="text" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0d1117] border border-[#21262d] text-[#e6edf3] text-sm focus:outline-none focus:border-[#00FFA7] transition-colors"
-                  placeholder="What this system does" />
+                  className="w-full px-3 py-2 rounded-lg bg-[#111111] border border-[#2a2a2a] text-[#D0D0D0] text-sm focus:outline-none focus:border-[#D1F541] transition-colors"
+                  placeholder={t('modal.fields.descriptionPlaceholder')} />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#e6edf3] mb-1">URL</label>
+                <label className="block text-sm font-medium text-[#D0D0D0] mb-1">{t('modal.fields.url')}</label>
                 <input type="text" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0d1117] border border-[#21262d] text-[#e6edf3] text-sm focus:outline-none focus:border-[#00FFA7] transition-colors"
-                  placeholder="http://localhost:3000" />
+                  className="w-full px-3 py-2 rounded-lg bg-[#111111] border border-[#2a2a2a] text-[#D0D0D0] text-sm focus:outline-none focus:border-[#D1F541] transition-colors"
+                  placeholder={t('modal.fields.urlPlaceholder')} />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-medium text-[#e6edf3] mb-1">Docker Container</label>
+                  <label className="block text-sm font-medium text-[#D0D0D0] mb-1">{t('modal.fields.dockerContainer')}</label>
                   <input type="text" value={form.container} onChange={(e) => setForm({ ...form, container: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0d1117] border border-[#21262d] text-[#e6edf3] text-sm focus:outline-none focus:border-[#00FFA7] transition-colors"
-                    placeholder="my-container" />
+                    className="w-full px-3 py-2 rounded-lg bg-[#111111] border border-[#2a2a2a] text-[#D0D0D0] text-sm focus:outline-none focus:border-[#D1F541] transition-colors"
+                    placeholder={t('modal.fields.dockerContainerPlaceholder')} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#e6edf3] mb-1">Type</label>
+                  <label className="block text-sm font-medium text-[#D0D0D0] mb-1">{t('modal.fields.type')}</label>
                   <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0d1117] border border-[#21262d] text-[#e6edf3] text-sm focus:outline-none focus:border-[#00FFA7] transition-colors">
-                    <option value="docker">Docker</option>
-                    <option value="external">External URL</option>
-                    <option value="iframe">Embedded (iframe)</option>
+                    className="w-full px-3 py-2 rounded-lg bg-[#111111] border border-[#2a2a2a] text-[#D0D0D0] text-sm focus:outline-none focus:border-[#D1F541] transition-colors">
+                    <option value="docker">{t('types.docker')}</option>
+                    <option value="external">{t('types.external')}</option>
+                    <option value="iframe">{t('types.iframe')}</option>
                   </select>
                 </div>
               </div>
@@ -343,12 +347,12 @@ export default function Systems() {
 
             <div className="flex justify-end gap-3 mt-6">
               <button onClick={() => setModalOpen(false)}
-                className="px-4 py-2 rounded-lg text-[#667085] text-sm hover:text-[#e6edf3] hover:bg-white/5 transition-colors">
-                Cancel
+                className="px-4 py-2 rounded-lg text-[#888888] text-sm hover:text-[#D0D0D0] hover:bg-white/5 transition-colors">
+                {t('actions.cancel')}
               </button>
               <button onClick={handleSubmit} disabled={submitting}
-                className="px-4 py-2 rounded-lg bg-[#00FFA7] text-[#0d1117] font-semibold text-sm hover:bg-[#00FFA7]/90 transition-colors disabled:opacity-50">
-                {submitting ? 'Saving...' : editingId ? 'Save' : 'Add System'}
+                className="px-4 py-2 rounded-lg bg-[#D1F541] text-[#111111] font-semibold text-sm hover:bg-[#D1F541]/90 transition-colors disabled:opacity-50">
+                {submitting ? t('actions.saving') : editingId ? t('actions.save') : t('actions.addSystemSubmit')}
               </button>
             </div>
           </div>

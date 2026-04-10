@@ -1,0 +1,28 @@
+{
+  "header": {
+    "title": "Templates",
+    "subtitle": "Reusable templates"
+  },
+  "detail": {
+    "back": "← Back to templates"
+  },
+  "empty": {
+    "message": "No templates found"
+  },
+  "badge": {
+    "custom": "custom",
+    "core": "core"
+  },
+  "type": {
+    "html": "HTML Template",
+    "markdown": "Markdown"
+  },
+  "names": {
+    "morning-briefing.html": "Morning Briefing",
+    "weekly-review.html": "Weekly Review",
+    "end-of-day-log.md": "End of Day Log",
+    "memory-sync-report.md": "Memory Sync Report",
+    "morning-briefing.md": "Morning Briefing",
+    "weekly-review.md": "Weekly Review"
+  }
+}

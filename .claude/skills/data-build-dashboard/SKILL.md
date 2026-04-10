@@ -1,6 +1,6 @@
 ---
 name: data-build-dashboard
-description: Constrói um dashboard HTML interativo com gráficos, filtros e tabelas no tema Evolution (fundo escuro, acento #00FFA7, fonte Inter). Use quando precisar de uma visão executiva com cards de KPI, transformar resultados de query em relatório compartilhável, construir um snapshot de monitoramento de time, ou precisar de múltiplos gráficos com filtros em um arquivo HTML abrível no browser. Fontes: Stripe (`int-stripe`), Omie (`int-omie`), Licensing (`int-licensing`), Evo CRM (`int-evo-crm`).
+description: Constrói um dashboard HTML interativo com gráficos, filtros e tabelas no tema Evolution (fundo escuro, acento #D1F541, fonte Inter). Use quando precisar de uma visão executiva com cards de KPI, transformar resultados de query em relatório compartilhável, construir um snapshot de monitoramento de time, ou precisar de múltiplos gráficos com filtros em um arquivo HTML abrível no browser. Fontes: Stripe (`int-stripe`), Omie (`int-omie`), Licensing (`int-licensing`), Evo CRM (`int-evo-crm`).
 argument-hint: "<descrição do dashboard> [fonte de dados]"
 ---
 
@@ -83,7 +83,7 @@ Gerar um único arquivo HTML auto-contido seguindo o template base abaixo. O arq
 
 **Estilo (CSS) — Tema Evolution:**
 - Fundo escuro com camadas (#0A0A0A, #111111, #1A1A1A)
-- Acento Evolution verde (#00FFA7) para destaques, bordas ativas e valores positivos
+- Acento Evolution verde (#D1F541) para destaques, bordas ativas e valores positivos
 - Fonte Inter (Google Fonts CDN)
 - Cards com bordas sutis e sombras escuras
 - Design responsivo para diferentes tamanhos de tela
@@ -223,19 +223,19 @@ Todo dashboard segue esta estrutura:
     --text-muted: #555555;
 
     /* Acento Evolution */
-    --accent: #00FFA7;
-    --accent-dim: rgba(0, 255, 167, 0.15);
-    --accent-border: rgba(0, 255, 167, 0.3);
+    --accent: #D1F541;
+    --accent-dim: rgba(209, 245, 65, 0.15);
+    --accent-border: rgba(209, 245, 65, 0.3);
 
     /* Status */
-    --positive: #00FFA7;
+    --positive: #D1F541;
     --negative: #FF4D4D;
     --warning: #FFB547;
     --neutral: #888888;
 
     /* Bordas */
     --border: rgba(255, 255, 255, 0.08);
-    --border-accent: rgba(0, 255, 167, 0.3);
+    --border-accent: rgba(209, 245, 65, 0.3);
 
     /* Tipografia */
     --font: 'Inter', -apple-system, sans-serif;
@@ -407,13 +407,13 @@ function formatValue(value, format) {
 
 ```javascript
 const COLORS = [
-    '#00FFA7',  // Acento principal Evolution
+    '#D1F541',  // Acento principal Evolution
     '#4C9FE8',  // Azul
     '#FFB547',  // Âmbar
     '#FF6B6B',  // Vermelho
-    '#A78BFA',  // Roxo
-    '#34D399',  // Verde esmeralda
-    '#FB923C',  // Laranja
+    '#D1F541',  // Roxo
+    '#2ECC71',  // Verde esmeralda
+    '#E67E22',  // Laranja
 ];
 
 // Configuração global Chart.js para tema escuro
@@ -459,7 +459,7 @@ function createLineChart(canvasId, labels, datasets) {
                 },
                 tooltip: {
                     backgroundColor: '#1A1A1A',
-                    borderColor: 'rgba(0,255,167,0.3)',
+                    borderColor: 'rgba(209, 245, 65,0.3)',
                     borderWidth: 1,
                     titleColor: '#F0F0F0',
                     bodyColor: '#888888',
@@ -519,7 +519,7 @@ function createBarChart(canvasId, labels, data, options = {}) {
                 legend: { display: false },
                 tooltip: {
                     backgroundColor: '#1A1A1A',
-                    borderColor: 'rgba(0,255,167,0.3)',
+                    borderColor: 'rgba(209, 245, 65,0.3)',
                     borderWidth: 1,
                     titleColor: '#F0F0F0',
                     bodyColor: '#888888',
@@ -561,7 +561,7 @@ function createDoughnutChart(canvasId, labels, data) {
                 backgroundColor: COLORS.map(c => c + 'CC'),
                 borderColor: '#111111',
                 borderWidth: 3,
-                hoverBorderColor: '#00FFA7',
+                hoverBorderColor: '#D1F541',
             }]
         },
         options: {
@@ -575,7 +575,7 @@ function createDoughnutChart(canvasId, labels, data) {
                 },
                 tooltip: {
                     backgroundColor: '#1A1A1A',
-                    borderColor: 'rgba(0,255,167,0.3)',
+                    borderColor: 'rgba(209, 245, 65,0.3)',
                     borderWidth: 1,
                     titleColor: '#F0F0F0',
                     bodyColor: '#888888',
@@ -760,7 +760,7 @@ function renderTable(containerId, data, columns) {
 
 .data-table thead th:hover { color: var(--accent); }
 .data-table tbody td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.04); }
-.data-table tbody tr:hover { background: rgba(0, 255, 167, 0.03); }
+.data-table tbody tr:hover { background: rgba(209, 245, 65, 0.03); }
 .data-table tbody tr:last-child td { border-bottom: none; }
 ```
 

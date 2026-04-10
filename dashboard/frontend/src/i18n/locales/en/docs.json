@@ -1,0 +1,19 @@
+{
+  "header": {
+    "brand_name": "Dvelo",
+    "brand_docs": "Docs"
+  },
+  "search": {
+    "placeholder": "Search docs..."
+  },
+  "nav": {
+    "back_to_dashboard": "Back to Dashboard"
+  },
+  "loading": {
+    "content": "Loading..."
+  },
+  "error": {
+    "not_found_md": "# Page not found\n\nThe requested documentation page was not found.",
+    "load_error_md": "# Error\n\nCould not load this page."
+  }
+}

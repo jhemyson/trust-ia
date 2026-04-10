@@ -123,10 +123,10 @@ def callback():
 
 def _missing(keys):
     return f"""
-    <html><body style="background:#0C111D;color:#F9FAFB;font-family:Inter,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;">
-    <div style="background:#182230;border:1px solid #344054;border-radius:12px;padding:40px;max-width:500px;">
-        <h2 style="color:#F04438;">Configuration required</h2>
-        <p style="color:#D0D5DD;">Configure <code>{keys}</code> in <code>.env</code></p>
-        <a href="/" style="color:#00FFA7;">Back</a>
+    <html><body style="background:#111111;color:#FFFFFF;font-family:Inter,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;">
+    <div style="background:#1A1A1A;border:1px solid #2a2a2a;border-radius:12px;padding:40px;max-width:500px;">
+        <h2 style="color:#E74C3C;">Configuration required</h2>
+        <p style="color:#D0D0D0;">Configure <code>{keys}</code> in <code>.env</code></p>
+        <a href="/" style="color:#D1F541;">Back</a>
     </div></body></html>
     """

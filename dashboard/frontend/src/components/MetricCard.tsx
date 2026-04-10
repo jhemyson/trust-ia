@@ -9,9 +9,9 @@ interface MetricCardProps {
 
 export default function MetricCard({ label, value, delta, deltaType = 'neutral' }: MetricCardProps) {
   const deltaColor = {
-    up: 'text-[#00FFA7]',
+    up: 'text-[#D1F541]',
     down: 'text-red-400',
-    neutral: 'text-[#667085]',
+    neutral: 'text-[#888888]',
   }[deltaType]
 
   const DeltaIcon = {
@@ -21,9 +21,9 @@ export default function MetricCard({ label, value, delta, deltaType = 'neutral' 
   }[deltaType]
 
   return (
-    <div className="bg-[#182230] border border-[#344054] rounded-xl p-5 hover:border-[#00FFA7] transition-colors">
-      <p className="text-sm text-[#667085] mb-1">{label}</p>
-      <p className="text-2xl font-bold text-[#F9FAFB]">{value}</p>
+    <div className="bg-[#1A1A1A] border border-[#2a2a2a] rounded-xl p-5 hover:border-[#D1F541] transition-colors">
+      <p className="text-sm text-[#888888] mb-1">{label}</p>
+      <p className="text-2xl font-bold text-[#FFFFFF]">{value}</p>
       {delta && (
         <div className={`flex items-center gap-1 mt-2 text-xs ${deltaColor}`}>
           <DeltaIcon size={14} />

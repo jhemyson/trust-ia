@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   Brain,
   ChevronDown,
@@ -39,22 +40,30 @@ interface AgentMeta {
   label: string
 }
 
-const AGENT_META: Record<string, AgentMeta> = {
-  'atlas-project': { icon: FolderKanban, color: '#60A5FA', colorMuted: 'rgba(96,165,250,0.12)', glowColor: 'rgba(96,165,250,0.15)', label: 'Projects' },
-  'clawdia-assistant': { icon: Brain, color: '#22D3EE', colorMuted: 'rgba(34,211,238,0.12)', glowColor: 'rgba(34,211,238,0.15)', label: 'Operations' },
-  'flux-finance': { icon: DollarSign, color: '#34D399', colorMuted: 'rgba(52,211,153,0.12)', glowColor: 'rgba(52,211,153,0.15)', label: 'Finance' },
-  'kai-personal-assistant': { icon: Heart, color: '#F472B6', colorMuted: 'rgba(244,114,182,0.12)', glowColor: 'rgba(244,114,182,0.15)', label: 'Personal' },
-  'mentor-courses': { icon: GraduationCap, color: '#FBBF24', colorMuted: 'rgba(251,191,36,0.12)', glowColor: 'rgba(251,191,36,0.15)', label: 'Courses' },
-  'nex-sales': { icon: Target, color: '#FB923C', colorMuted: 'rgba(251,146,60,0.12)', glowColor: 'rgba(251,146,60,0.15)', label: 'Sales' },
-  'pixel-social-media': { icon: Camera, color: '#A78BFA', colorMuted: 'rgba(167,139,250,0.12)', glowColor: 'rgba(167,139,250,0.15)', label: 'Social Media' },
-  'pulse-community': { icon: Users, color: '#2DD4BF', colorMuted: 'rgba(45,212,191,0.12)', glowColor: 'rgba(45,212,191,0.15)', label: 'Community' },
-  'sage-strategy': { icon: Compass, color: '#818CF8', colorMuted: 'rgba(129,140,248,0.12)', glowColor: 'rgba(129,140,248,0.15)', label: 'Strategy' },
+type AgentMetaBase = Omit<AgentMeta, 'label'>
+
+const AGENT_META_BASE: Record<string, AgentMetaBase & { labelKey: string }> = {
+  'atlas-project': { icon: FolderKanban, color: '#3498DB', colorMuted: 'rgba(96,165,250,0.12)', glowColor: 'rgba(96,165,250,0.15)', labelKey: 'agentLabels.projects' },
+  'clawdia-assistant': { icon: Brain, color: '#3498DB', colorMuted: 'rgba(34,211,238,0.12)', glowColor: 'rgba(34,211,238,0.15)', labelKey: 'agentLabels.operations' },
+  'flux-finance': { icon: DollarSign, color: '#2ECC71', colorMuted: 'rgba(52,211,153,0.12)', glowColor: 'rgba(52,211,153,0.15)', labelKey: 'agentLabels.finance' },
+  'kai-personal-assistant': { icon: Heart, color: '#E74C3C', colorMuted: 'rgba(244,114,182,0.12)', glowColor: 'rgba(244,114,182,0.15)', labelKey: 'agentLabels.personal' },
+  'mentor-courses': { icon: GraduationCap, color: '#E67E22', colorMuted: 'rgba(251,191,36,0.12)', glowColor: 'rgba(251,191,36,0.15)', labelKey: 'agentLabels.courses' },
+  'nex-sales': { icon: Target, color: '#E67E22', colorMuted: 'rgba(251,146,60,0.12)', glowColor: 'rgba(251,146,60,0.15)', labelKey: 'agentLabels.sales' },
+  'pixel-social-media': { icon: Camera, color: '#D1F541', colorMuted: 'rgba(167,139,250,0.12)', glowColor: 'rgba(167,139,250,0.15)', labelKey: 'agentLabels.socialMedia' },
+  'pulse-community': { icon: Users, color: '#2ECC71', colorMuted: 'rgba(45,212,191,0.12)', glowColor: 'rgba(45,212,191,0.15)', labelKey: 'agentLabels.community' },
+  'sage-strategy': { icon: Compass, color: '#D1F541', colorMuted: 'rgba(129,140,248,0.12)', glowColor: 'rgba(129,140,248,0.15)', labelKey: 'agentLabels.strategy' },
 }
 
-const DEFAULT_META: AgentMeta = { icon: Bot, color: '#00FFA7', colorMuted: 'rgba(0,255,167,0.12)', glowColor: 'rgba(0,255,167,0.15)', label: 'Agent' }
+const DEFAULT_META_BASE = { icon: Bot, color: '#D1F541', colorMuted: 'rgba(209, 245, 65,0.12)', glowColor: 'rgba(209, 245, 65,0.15)', labelKey: 'agentLabels.agent' }
 
-function getMeta(name: string): AgentMeta {
-  return AGENT_META[name] || DEFAULT_META
+function getAgentMeta(t: (key: string) => string): Record<string, AgentMeta> {
+  return Object.fromEntries(
+    Object.entries(AGENT_META_BASE).map(([k, v]) => [k, { ...v, label: t(v.labelKey) }])
+  )
+}
+
+function getDefaultMeta(t: (key: string) => string): AgentMeta {
+  return { ...DEFAULT_META_BASE, label: t(DEFAULT_META_BASE.labelKey) }
 }
 
 function formatAgentName(name: string): string {
@@ -68,6 +77,14 @@ function formatSize(bytes: number): string {
 }
 
 export default function Memory() {
+  const { t } = useTranslation('memory')
+  const AGENT_META = getAgentMeta(t)
+  const DEFAULT_META = getDefaultMeta(t)
+
+  function getMeta(name: string): AgentMeta {
+    return AGENT_META[name] || DEFAULT_META
+  }
+
   const [data, setData] = useState<MemoryData | null>(null)
   const [loading, setLoading] = useState(true)
   const [expandedGlobal, setExpandedGlobal] = useState<string | null>(null)
@@ -89,7 +106,7 @@ export default function Memory() {
       const text = await api.getRaw(`/memory/${path}`)
       setFileContents(prev => ({ ...prev, [path]: text }))
     } catch {
-      setFileContents(prev => ({ ...prev, [path]: 'Failed to load' }))
+      setFileContents(prev => ({ ...prev, [path]: t('content.failedToLoad') }))
     }
   }
 
@@ -130,34 +147,34 @@ export default function Memory() {
     <div className="max-w-[1400px] mx-auto">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-[#e6edf3] tracking-tight">Memory</h1>
-        <p className="text-[#667085] text-sm mt-1">Persistent workspace memory</p>
+        <h1 className="text-2xl font-bold text-[#D0D0D0] tracking-tight">{t('header.title')}</h1>
+        <p className="text-[#888888] text-sm mt-1">{t('header.subtitle')}</p>
 
         {/* Stats bar */}
         {!loading && data && (
           <div className="mt-4 flex items-center gap-6 text-sm">
             <div className="flex items-center gap-2">
-              <div className="flex items-center justify-center w-5 h-5 rounded bg-[#00FFA7]/10">
-                <Database size={12} className="text-[#00FFA7]" />
+              <div className="flex items-center justify-center w-5 h-5 rounded bg-[#D1F541]/10">
+                <Database size={12} className="text-[#D1F541]" />
               </div>
-              <span className="text-[#8b949e]">
-                <span className="font-medium text-[#e6edf3]">{totalEntries}</span> total entries
+              <span className="text-[#888888]">
+                <span className="font-medium text-[#D0D0D0]">{totalEntries}</span> {t('stats.totalEntries')}
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="flex items-center justify-center w-5 h-5 rounded bg-[#00FFA7]/10">
-                <Brain size={12} className="text-[#00FFA7]" />
+              <div className="flex items-center justify-center w-5 h-5 rounded bg-[#D1F541]/10">
+                <Brain size={12} className="text-[#D1F541]" />
               </div>
-              <span className="text-[#8b949e]">
-                <span className="font-medium text-[#e6edf3]">{globalFiles.length}</span> global files
+              <span className="text-[#888888]">
+                <span className="font-medium text-[#D0D0D0]">{globalFiles.length}</span> {t('stats.globalFiles')}
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="flex items-center justify-center w-5 h-5 rounded bg-[#00FFA7]/10">
-                <Bot size={12} className="text-[#00FFA7]" />
+              <div className="flex items-center justify-center w-5 h-5 rounded bg-[#D1F541]/10">
+                <Bot size={12} className="text-[#D1F541]" />
               </div>
-              <span className="text-[#8b949e]">
-                <span className="font-medium text-[#e6edf3]">{agentCount}</span> agents with memory
+              <span className="text-[#888888]">
+                <span className="font-medium text-[#D0D0D0]">{agentCount}</span> {t('stats.agentsWithMemory')}
               </span>
             </div>
           </div>
@@ -167,10 +184,10 @@ export default function Memory() {
       {loading ? (
         <div className="space-y-3">
           {[...Array(5)].map((_, i) => (
-            <div key={i} className="rounded-2xl border border-[#21262d] bg-[#161b22] p-5">
+            <div key={i} className="rounded-2xl border border-[#2a2a2a] bg-[#1A1A1A] p-5">
               <div className="flex items-center gap-3">
-                <div className="h-8 w-8 rounded-lg bg-[#21262d] animate-pulse" />
-                <div className="h-4 w-48 rounded bg-[#21262d] animate-pulse" />
+                <div className="h-8 w-8 rounded-lg bg-[#2a2a2a] animate-pulse" />
+                <div className="h-4 w-48 rounded bg-[#2a2a2a] animate-pulse" />
               </div>
             </div>
           ))}
@@ -180,12 +197,12 @@ export default function Memory() {
           {/* Global Memory */}
           {globalFiles.length > 0 && (
             <div>
-              <h2 className="text-xs font-medium text-[#667085] uppercase tracking-wider mb-3 flex items-center gap-2">
-                <div className="flex items-center justify-center w-6 h-6 rounded-lg bg-[#00FFA7]/8 border border-[#00FFA7]/15">
-                  <Brain size={12} className="text-[#00FFA7]" />
+              <h2 className="text-xs font-medium text-[#888888] uppercase tracking-wider mb-3 flex items-center gap-2">
+                <div className="flex items-center justify-center w-6 h-6 rounded-lg bg-[#D1F541]/8 border border-[#D1F541]/15">
+                  <Brain size={12} className="text-[#D1F541]" />
                 </div>
-                Global Memory
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#00FFA7]/10 text-[#00FFA7] border border-[#00FFA7]/20 normal-case">
+                {t('sections.globalMemory')}
+                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#D1F541]/10 text-[#D1F541] border border-[#D1F541]/20 normal-case">
                   {globalFiles.length}
                 </span>
               </h2>
@@ -193,32 +210,32 @@ export default function Memory() {
                 {globalFiles.map((file) => (
                   <div
                     key={file.path}
-                    className="group bg-[#161b22] border border-[#21262d] rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#00FFA7]/40 hover:shadow-[0_0_24px_rgba(0,255,167,0.06)]"
+                    className="group bg-[#1A1A1A] border border-[#2a2a2a] rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#D1F541]/40 hover:shadow-[0_0_24px_rgba(209, 245, 65,0.06)]"
                   >
                     <button onClick={() => toggleGlobal(file)} className="w-full flex items-center justify-between p-4 text-left">
                       <div className="flex items-center gap-3">
                         <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/[0.04]">
-                          <FileText size={14} className="text-[#667085] group-hover:text-[#e6edf3] transition-colors" />
+                          <FileText size={14} className="text-[#888888] group-hover:text-[#D0D0D0] transition-colors" />
                         </div>
                         <div>
-                          <span className="text-sm font-medium text-[#e6edf3]">{file.name}</span>
+                          <span className="text-sm font-medium text-[#D0D0D0]">{file.name}</span>
                           <div className="flex items-center gap-2 mt-0.5">
-                            <span className="text-xs text-[#667085]">{file.path}</span>
+                            <span className="text-xs text-[#888888]">{file.path}</span>
                             {file.size > 0 && (
-                              <span className="text-[10px] text-[#667085]/60">{formatSize(file.size)}</span>
+                              <span className="text-[10px] text-[#888888]/60">{formatSize(file.size)}</span>
                             )}
                           </div>
                         </div>
                       </div>
                       {expandedGlobal === file.path
-                        ? <ChevronDown size={16} className="text-[#667085]" />
-                        : <ChevronRight size={16} className="text-[#667085]" />
+                        ? <ChevronDown size={16} className="text-[#888888]" />
+                        : <ChevronRight size={16} className="text-[#888888]" />
                       }
                     </button>
                     {expandedGlobal === file.path && (
-                      <div className="px-4 pb-4 border-t border-[#21262d]">
+                      <div className="px-4 pb-4 border-t border-[#2a2a2a]">
                         <div className="mt-3">
-                          <Markdown>{fileContents[file.path] || 'Loading...'}</Markdown>
+                          <Markdown>{fileContents[file.path] || t('content.loading')}</Markdown>
                         </div>
                       </div>
                     )}
@@ -230,12 +247,12 @@ export default function Memory() {
 
           {/* Agent Memory */}
           <div>
-            <h2 className="text-xs font-medium text-[#667085] uppercase tracking-wider mb-3 flex items-center gap-2">
-              <div className="flex items-center justify-center w-6 h-6 rounded-lg bg-[#00FFA7]/8 border border-[#00FFA7]/15">
-                <Bot size={12} className="text-[#00FFA7]" />
+            <h2 className="text-xs font-medium text-[#888888] uppercase tracking-wider mb-3 flex items-center gap-2">
+              <div className="flex items-center justify-center w-6 h-6 rounded-lg bg-[#D1F541]/8 border border-[#D1F541]/15">
+                <Bot size={12} className="text-[#D1F541]" />
               </div>
-              Agent Memory
-              <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#00FFA7]/10 text-[#00FFA7] border border-[#00FFA7]/20 normal-case">
+              {t('sections.agentMemory')}
+              <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#D1F541]/10 text-[#D1F541] border border-[#D1F541]/20 normal-case">
                 {agentCount}
               </span>
             </h2>
@@ -246,7 +263,7 @@ export default function Memory() {
                 return (
                   <div
                     key={agent}
-                    className="group bg-[#161b22] border border-[#21262d] rounded-2xl overflow-hidden transition-all duration-300 hover:border-transparent"
+                    className="group bg-[#1A1A1A] border border-[#2a2a2a] rounded-2xl overflow-hidden transition-all duration-300 hover:border-transparent"
                   >
                     {/* Hover glow */}
                     <div
@@ -266,7 +283,7 @@ export default function Memory() {
                           <Icon size={16} style={{ color: meta.color }} />
                         </div>
                         <div>
-                          <span className="text-sm font-semibold text-[#e6edf3]">{formatAgentName(agent)}</span>
+                          <span className="text-sm font-semibold text-[#D0D0D0]">{formatAgentName(agent)}</span>
                           <div className="flex items-center gap-2 mt-0.5">
                             <span
                               className="text-[10px] font-medium uppercase tracking-wider"
@@ -274,22 +291,22 @@ export default function Memory() {
                             >
                               {meta.label}
                             </span>
-                            <span className="flex items-center gap-1 rounded-full bg-[#0d1117] px-2 py-0.5 border border-[#21262d]">
-                              <FileText size={10} className="text-[#667085]" />
-                              <span className="text-[10px] font-medium text-[#8b949e]">{count} files</span>
+                            <span className="flex items-center gap-1 rounded-full bg-[#111111] px-2 py-0.5 border border-[#2a2a2a]">
+                              <FileText size={10} className="text-[#888888]" />
+                              <span className="text-[10px] font-medium text-[#888888]">{t('file.files', { count })}</span>
                             </span>
                           </div>
                         </div>
                       </div>
                       {expandedAgent === agent
-                        ? <ChevronDown size={16} className="text-[#667085]" />
-                        : <ChevronRight size={16} className="text-[#667085]" />
+                        ? <ChevronDown size={16} className="text-[#888888]" />
+                        : <ChevronRight size={16} className="text-[#888888]" />
                       }
                     </button>
                     {expandedAgent === agent && (
-                      <div className="border-t border-[#21262d] relative z-10">
+                      <div className="border-t border-[#2a2a2a] relative z-10">
                         {(agentFiles[agent] || []).length === 0 ? (
-                          <div className="p-4 text-sm text-[#667085]">Loading files...</div>
+                          <div className="p-4 text-sm text-[#888888]">{t('loading.files')}</div>
                         ) : (
                           (agentFiles[agent] || []).map((file) => {
                             const fileKey = `${agent}/${file.name}`
@@ -301,21 +318,21 @@ export default function Memory() {
                                   className="w-full flex items-center justify-between px-6 py-3 text-left hover:bg-white/[0.03] transition-colors"
                                 >
                                   <div className="flex items-center gap-2">
-                                    <FileText size={12} className="text-[#667085]" />
-                                    <span className="text-sm text-[#8b949e]">{file.name}</span>
+                                    <FileText size={12} className="text-[#888888]" />
+                                    <span className="text-sm text-[#888888]">{file.name}</span>
                                     {file.size > 0 && (
-                                      <span className="text-[10px] text-[#667085]/60">{formatSize(file.size)}</span>
+                                      <span className="text-[10px] text-[#888888]/60">{formatSize(file.size)}</span>
                                     )}
                                   </div>
                                   {expandedFile === fileKey
-                                    ? <ChevronDown size={14} className="text-[#667085]" />
-                                    : <ChevronRight size={14} className="text-[#667085]" />
+                                    ? <ChevronDown size={14} className="text-[#888888]" />
+                                    : <ChevronRight size={14} className="text-[#888888]" />
                                   }
                                 </button>
                                 {expandedFile === fileKey && (
-                                  <div className="px-6 pb-4 border-t border-[#21262d]/50">
+                                  <div className="px-6 pb-4 border-t border-[#2a2a2a]/50">
                                     <div className="mt-3">
-                                      <Markdown>{fileContents[contentKey] || 'Loading...'}</Markdown>
+                                      <Markdown>{fileContents[contentKey] || t('content.loading')}</Markdown>
                                     </div>
                                   </div>
                                 )}

@@ -1,0 +1,43 @@
+{
+  "header": {
+    "title": "Costs",
+    "subtitle": "AI usage cost analysis"
+  },
+  "empty": {
+    "message": "No cost data available",
+    "hint": "Cost data will appear after routines run"
+  },
+  "stats": {
+    "today": {
+      "label": "Today",
+      "subtitle": "Current day spend"
+    },
+    "week": {
+      "label": "This Week",
+      "subtitle": "Rolling 7 days"
+    },
+    "monthEstimate": {
+      "label": "Month Estimate",
+      "subtitle": "Projected total"
+    },
+    "avgCostPerRun": {
+      "label": "Avg Cost / Run",
+      "subtitle_one": "{{count}} total run",
+      "subtitle_other": "{{count}} total runs"
+    }
+  },
+  "chart": {
+    "costPerDay": "Cost per Day",
+    "costPerAgent": "Cost per Agent",
+    "tooltipLabel": "Cost"
+  },
+  "table": {
+    "title": "Per Routine Breakdown",
+    "columns": {
+      "routine": "Routine",
+      "runs": "Runs",
+      "totalCost": "Total Cost",
+      "avgCost": "Avg Cost"
+    }
+  }
+}

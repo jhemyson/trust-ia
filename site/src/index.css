@@ -359,7 +359,7 @@
 
 /* Docs content — dark theme styling for marked output */
 .docs-content {
-  color: #8b949e;
+  color: #888888;
   line-height: 1.7;
 }
 
@@ -374,17 +374,17 @@
 .docs-content h2 {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #e6edf3;
+  color: #D0D0D0;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid #21262d;
+  border-bottom: 1px solid #2a2a2a;
 }
 
 .docs-content h3 {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #e6edf3;
+  color: #D0D0D0;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
 }
@@ -392,7 +392,7 @@
 .docs-content h4 {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #e6edf3;
+  color: #D0D0D0;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
 }
@@ -402,12 +402,12 @@
 }
 
 .docs-content strong {
-  color: #e6edf3;
+  color: #D0D0D0;
   font-weight: 600;
 }
 
 .docs-content a {
-  color: #00FFA7;
+  color: #D1F541;
 }
 
 .docs-content a:hover {
@@ -415,8 +415,8 @@
 }
 
 .docs-content code {
-  background: #161b22;
-  color: #00FFA7;
+  background: #1A1A1A;
+  color: #D1F541;
   padding: 0.125rem 0.375rem;
   border-radius: 0.25rem;
   font-size: 0.875rem;
@@ -424,7 +424,7 @@
 }
 
 .docs-content pre {
-  background: #0d1117;
+  background: #111111;
   border: 1px solid #30363d;
   border-radius: 0.5rem;
   padding: 1rem;
@@ -434,16 +434,16 @@
 
 .docs-content pre code {
   background: none;
-  color: #e6edf3;
+  color: #D0D0D0;
   padding: 0;
 }
 
 .docs-content blockquote {
-  border-left: 4px solid #00FFA7;
+  border-left: 4px solid #D1F541;
   padding: 0.5rem 1rem;
   margin: 1rem 0;
-  color: #8b949e;
-  background: #161b22;
+  color: #888888;
+  background: #1A1A1A;
   border-radius: 0 0.25rem 0.25rem 0;
 }
 
@@ -476,7 +476,7 @@
 }
 
 .docs-content hr {
-  border-color: #21262d;
+  border-color: #2a2a2a;
   margin: 2rem 0;
 }
 
@@ -491,19 +491,19 @@
   text-align: left;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #e6edf3;
+  color: #D0D0D0;
   border-bottom: 1px solid #30363d;
 }
 
 .docs-content tbody td {
   padding: 0.5rem 1rem;
   font-size: 0.875rem;
-  color: #8b949e;
-  border-bottom: 1px solid #21262d;
+  color: #888888;
+  border-bottom: 1px solid #2a2a2a;
 }
 
 .docs-content tbody tr:hover {
-  background: #161b22;
+  background: #1A1A1A;
 }
 
 .docs-content img {

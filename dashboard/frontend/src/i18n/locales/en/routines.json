@@ -1,0 +1,54 @@
+{
+  "header": {
+    "title": "Routines",
+    "subtitle": "Automated routine performance"
+  },
+  "stats": {
+    "totalRoutines": "Total Routines",
+    "totalRuns": "Total Runs",
+    "avgSuccessRate": "Avg Success Rate",
+    "totalCost": "Total Cost"
+  },
+  "empty": {
+    "noData": "No routines data",
+    "hint": "Run some routines to see metrics here"
+  },
+  "chart": {
+    "title": "Cost per Routine",
+    "costLabel": "Cost"
+  },
+  "columns": {
+    "status": "Status",
+    "name": "Name",
+    "agent": "Agent",
+    "runs": "Runs",
+    "successPct": "Success %",
+    "avgTime": "Avg Time",
+    "totalTokens": "Total Tokens",
+    "totalCost": "Total Cost",
+    "avgCost": "Avg Cost",
+    "lastRun": "Last Run",
+    "actions": "Actions"
+  },
+  "status": {
+    "healthy": "healthy",
+    "warning": "warning",
+    "critical": "critical"
+  },
+  "actions": {
+    "run": "Run",
+    "runTitle": "Run {{name}}",
+    "running": "Running",
+    "started": "Started",
+    "failed": "Failed"
+  },
+  "totalsRow": {
+    "label": "TOTAL"
+  },
+  "time": {
+    "justNow": "just now",
+    "minutesAgo": "{{count}}m ago",
+    "hoursAgo": "{{count}}h ago",
+    "daysAgo": "{{count}}d ago"
+  }
+}

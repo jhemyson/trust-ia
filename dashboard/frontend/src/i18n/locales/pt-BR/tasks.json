@@ -1,0 +1,81 @@
+{
+  "header": {
+    "title": "Tarefas agendadas",
+    "subtitle": "Ações pontuais programadas"
+  },
+  "filters": {
+    "all": "Todas",
+    "pending": "Pendente",
+    "running": "Em execução",
+    "completed": "Concluída",
+    "failed": "Falhou",
+    "taskCount": "{{count}} tarefas"
+  },
+  "columns": {
+    "task": "Tarefa",
+    "type": "Tipo",
+    "agent": "Agente",
+    "scheduled": "Agendado",
+    "status": "Status",
+    "actions": "Ações"
+  },
+  "status": {
+    "pending": "pendente",
+    "running": "em execução",
+    "completed": "concluída",
+    "failed": "falhou",
+    "cancelled": "cancelada"
+  },
+  "empty": {
+    "noTasks": "Nenhuma tarefa agendada ainda",
+    "createFirst": "Crie sua primeira tarefa"
+  },
+  "actions": {
+    "refresh": "Atualizar",
+    "newTask": "Nova tarefa",
+    "runNow": "Executar agora",
+    "edit": "Editar",
+    "cancel": "Cancelar",
+    "viewResult": "Ver resultado",
+    "delete": "Excluir",
+    "retry": "Tentar novamente",
+    "saving": "Salvando...",
+    "update": "Atualizar",
+    "schedule": "Agendar"
+  },
+  "confirms": {
+    "cancelTask": "Cancelar esta tarefa?",
+    "deleteTask": "Excluir esta tarefa permanentemente?"
+  },
+  "modal": {
+    "titleCreate": "Nova tarefa agendada",
+    "titleEdit": "Editar tarefa"
+  },
+  "form": {
+    "name": "Nome",
+    "namePlaceholder": "ex: Publicar no LinkedIn sobre o Summit",
+    "description": "Descrição",
+    "descriptionPlaceholder": "Contexto opcional",
+    "type": "Tipo",
+    "agent": "Agente",
+    "noAgent": "Nenhum",
+    "payloadLabelSkill": "Nome da skill + argumentos",
+    "payloadLabelPrompt": "Texto do prompt",
+    "payloadLabelScript": "Caminho do script (relativo a ADWs/routines/)",
+    "payloadPlaceholderSkill": "social-post-writer LinkedIn post about...",
+    "payloadPlaceholderPrompt": "Gere um resumo de...",
+    "payloadPlaceholderScript": "custom/my_script.py",
+    "scheduledAt": "Agendado para"
+  },
+  "typeOptions": {
+    "skill": "Skill",
+    "prompt": "Prompt",
+    "script": "Script"
+  },
+  "result": {
+    "payload": "Payload",
+    "result": "Resultado",
+    "error": "Erro",
+    "completedAt": "{{status}} às {{date}}"
+  }
+}

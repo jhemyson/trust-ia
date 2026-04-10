@@ -1,6 +1,6 @@
 # Evo CRM Integration
 
-Evo CRM integration connects OpenClaude to the AI-powered CRM platform for managing contacts, conversations, pipelines, and labels.
+Evo CRM integration connects Dvelo IA to the AI-powered CRM platform for managing contacts, conversations, pipelines, and labels.
 
 ## Setup
 

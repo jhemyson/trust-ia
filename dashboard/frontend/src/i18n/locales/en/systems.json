@@ -1,0 +1,62 @@
+{
+  "header": {
+    "title": "Systems",
+    "subtitle": "Registered applications and services"
+  },
+  "actions": {
+    "refresh": "Refresh",
+    "addSystem": "Add System",
+    "open": "Open",
+    "update": "Update",
+    "stop": "Stop",
+    "start": "Start",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "openInNewTab": "Open in new tab",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving...",
+    "addSystemSubmit": "Add System"
+  },
+  "status": {
+    "running": "Running",
+    "stopped": "Stopped"
+  },
+  "empty": {
+    "message": "No systems registered yet.",
+    "addFirst": "Add your first system"
+  },
+  "details": {
+    "container": "Container",
+    "url": "URL"
+  },
+  "modal": {
+    "titleAdd": "Add System",
+    "titleEdit": "Edit System",
+    "fields": {
+      "name": "Name *",
+      "namePlaceholder": "My App",
+      "icon": "Icon",
+      "description": "Description",
+      "descriptionPlaceholder": "What this system does",
+      "url": "URL",
+      "urlPlaceholder": "http://localhost:3000",
+      "dockerContainer": "Docker Container",
+      "dockerContainerPlaceholder": "my-container",
+      "type": "Type"
+    }
+  },
+  "types": {
+    "docker": "Docker",
+    "external": "External URL",
+    "iframe": "Embedded (iframe)"
+  },
+  "confirm": {
+    "delete": "Delete \"{{name}}\"?"
+  },
+  "errors": {
+    "nameRequired": "Name is required",
+    "failed": "Failed"
+  }
+}

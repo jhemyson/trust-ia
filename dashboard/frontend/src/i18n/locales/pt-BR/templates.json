@@ -1,0 +1,28 @@
+{
+  "header": {
+    "title": "Templates",
+    "subtitle": "Templates reutilizáveis"
+  },
+  "detail": {
+    "back": "← Voltar para templates"
+  },
+  "empty": {
+    "message": "Nenhum template encontrado"
+  },
+  "badge": {
+    "custom": "personalizado",
+    "core": "nativo"
+  },
+  "type": {
+    "html": "Template HTML",
+    "markdown": "Markdown"
+  },
+  "names": {
+    "morning-briefing.html": "Briefing Matinal",
+    "weekly-review.html": "Revisão Semanal",
+    "end-of-day-log.md": "Log de Fim de Dia",
+    "memory-sync-report.md": "Relatório de Sincronização de Memória",
+    "morning-briefing.md": "Briefing Matinal",
+    "weekly-review.md": "Revisão Semanal"
+  }
+}

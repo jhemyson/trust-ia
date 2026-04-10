@@ -1,0 +1,37 @@
+{
+  "header": {
+    "title": "Skills",
+    "subtitle": "Specialized capabilities and domain knowledge"
+  },
+  "stats": {
+    "totalSkills": "Total Skills",
+    "categories": "Categories"
+  },
+  "search": {
+    "placeholder": "Search skills..."
+  },
+  "filters": {
+    "all": "All"
+  },
+  "categories": {
+    "social": "Social Media",
+    "int": "Integrations",
+    "fin": "Finance",
+    "prod": "Productivity",
+    "mkt": "Marketing",
+    "gog": "Google",
+    "obs": "Obsidian",
+    "discord": "Discord",
+    "pulse": "Community",
+    "sage": "Strategy",
+    "evo": "Evo Method",
+    "other": "Other"
+  },
+  "card": {
+    "noDescription": "No description available."
+  },
+  "empty": {
+    "noSkills": "No skills found",
+    "hint": "Try adjusting your search or filter"
+  }
+}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { CalendarClock, Plus, Play, X, Eye, RefreshCw, Pencil, Trash2 } from 'lucide-react'
 import { api } from '../lib/api'
 
@@ -21,15 +22,15 @@ interface Task {
 
 const STATUS_STYLES: Record<string, { bg: string; text: string; dot: string }> = {
   pending: { bg: 'bg-yellow-500/10 border-yellow-500/20', text: 'text-yellow-400', dot: 'bg-yellow-400' },
-  running: { bg: 'bg-blue-500/10 border-blue-500/20', text: 'text-blue-400', dot: 'bg-blue-400 animate-pulse' },
-  completed: { bg: 'bg-[#00FFA7]/10 border-[#00FFA7]/20', text: 'text-[#00FFA7]', dot: 'bg-[#00FFA7]' },
+  running: { bg: 'bg-[#3498DB]/10 border-[#3498DB]/20', text: 'text-[#3498DB]', dot: 'bg-[#3498DB] animate-pulse' },
+  completed: { bg: 'bg-[#D1F541]/10 border-[#D1F541]/20', text: 'text-[#D1F541]', dot: 'bg-[#D1F541]' },
   failed: { bg: 'bg-red-500/10 border-red-500/20', text: 'text-red-400', dot: 'bg-red-400' },
-  cancelled: { bg: 'bg-[#667085]/10 border-[#667085]/20', text: 'text-[#667085]', dot: 'bg-[#667085]' },
+  cancelled: { bg: 'bg-[#888888]/10 border-[#888888]/20', text: 'text-[#888888]', dot: 'bg-[#888888]' },
 }
 
 const TYPE_STYLES: Record<string, string> = {
-  skill: 'bg-purple-500/10 border-purple-500/20 text-purple-400',
-  prompt: 'bg-blue-500/10 border-blue-500/20 text-blue-400',
+  skill: 'bg-[#D1F541]/10 border-[#D1F541]/20 text-[#D1F541]',
+  prompt: 'bg-[#3498DB]/10 border-[#3498DB]/20 text-[#3498DB]',
   script: 'bg-orange-500/10 border-orange-500/20 text-orange-400',
 }
 
@@ -38,17 +39,19 @@ const AGENTS = [
   'pulse-community', 'sage-strategy', 'pixel-social-media', 'nex-comercial', 'mentor-courses',
 ]
 
-const AGENT_LABELS: Record<string, string> = {
-  '': 'None',
-  'clawdia-assistant': '@clawdia',
-  'flux-financeiro': '@flux',
-  'atlas-project': '@atlas',
-  'kai-personal-assistant': '@kai',
-  'pulse-community': '@pulse',
-  'sage-strategy': '@sage',
-  'pixel-social-media': '@pixel',
-  'nex-comercial': '@nex',
-  'mentor-courses': '@mentor',
+function getAgentLabels(t: (key: string) => string): Record<string, string> {
+  return {
+    '': t('form.noAgent'),
+    'clawdia-assistant': '@clawdia',
+    'flux-financeiro': '@flux',
+    'atlas-project': '@atlas',
+    'kai-personal-assistant': '@kai',
+    'pulse-community': '@pulse',
+    'sage-strategy': '@sage',
+    'pixel-social-media': '@pixel',
+    'nex-comercial': '@nex',
+    'mentor-courses': '@mentor',
+  }
 }
 
 function formatDate(iso: string | null): string {
@@ -60,6 +63,8 @@ function formatDate(iso: string | null): string {
 const emptyForm = { name: '', description: '', type: 'skill', payload: '', agent: '', scheduled_at: '' }
 
 export default function Tasks() {
+  const { t } = useTranslation('tasks')
+  const AGENT_LABELS = getAgentLabels(t)
   const [tasks, setTasks] = useState<Task[]>([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -126,7 +131,7 @@ export default function Tasks() {
   }
 
   const handleCancel = async (id: number) => {
-    if (!confirm('Cancel this task?')) return
+    if (!confirm(t('confirms.cancelTask'))) return
     try {
       await api.delete(`/tasks/${id}`)
       fetchTasks()
@@ -145,7 +150,7 @@ export default function Tasks() {
   }
 
   const handleDelete = async (id: number) => {
-    if (!confirm('Delete this task permanently?')) return
+    if (!confirm(t('confirms.deleteTask'))) return
     try {
       await api.delete(`/tasks/${id}`)
       fetchTasks()
@@ -155,18 +160,18 @@ export default function Tasks() {
   }
 
   const filters = [
-    { label: 'All', value: '' },
-    { label: 'Pending', value: 'pending' },
-    { label: 'Running', value: 'running' },
-    { label: 'Completed', value: 'completed' },
-    { label: 'Failed', value: 'failed' },
+    { labelKey: 'filters.all', value: '' },
+    { labelKey: 'filters.pending', value: 'pending' },
+    { labelKey: 'filters.running', value: 'running' },
+    { labelKey: 'filters.completed', value: 'completed' },
+    { labelKey: 'filters.failed', value: 'failed' },
   ]
 
   if (loading) {
     return (
       <div>
         <div className="mb-8">
-          <h1 className="text-2xl font-bold text-[#e6edf3]">Scheduled Tasks</h1>
+          <h1 className="text-2xl font-bold text-[#D0D0D0]">{t('header.title')}</h1>
         </div>
         <div className="space-y-3">
           {[...Array(3)].map((_, i) => <div key={i} className="skeleton h-16 rounded-xl" />)}
@@ -180,26 +185,27 @@ export default function Tasks() {
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#161b22] border border-[#21262d] flex items-center justify-center">
-            <CalendarClock size={20} className="text-[#00FFA7]" />
+          <div className="w-10 h-10 rounded-xl bg-[#1A1A1A] border border-[#2a2a2a] flex items-center justify-center">
+            <CalendarClock size={20} className="text-[#D1F541]" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-[#e6edf3]">Scheduled Tasks</h1>
-            <p className="text-[#667085] mt-0.5 text-sm">One-off scheduled actions</p>
+            <h1 className="text-2xl font-bold text-[#D0D0D0]">{t('header.title')}</h1>
+            <p className="text-[#888888] mt-0.5 text-sm">{t('header.subtitle')}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => { setLoading(true); fetchTasks() }}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#21262d] bg-[#161b22] text-[#667085] hover:text-[#00FFA7] hover:border-[#00FFA7]/30 transition-colors"
+            className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#2a2a2a] bg-[#1A1A1A] text-[#888888] hover:text-[#D1F541] hover:border-[#D1F541]/30 transition-colors"
+            title={t('actions.refresh')}
           >
             <RefreshCw size={16} />
           </button>
           <button
             onClick={openCreate}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00FFA7]/10 border border-[#00FFA7]/20 text-[#00FFA7] hover:bg-[#00FFA7]/20 transition-colors font-medium text-sm"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D1F541]/10 border border-[#D1F541]/20 text-[#D1F541] hover:bg-[#D1F541]/20 transition-colors font-medium text-sm"
           >
-            <Plus size={16} /> New Task
+            <Plus size={16} /> {t('actions.newTask')}
           </button>
         </div>
       </div>
@@ -212,47 +218,47 @@ export default function Tasks() {
             onClick={() => { setFilter(f.value); setLoading(true) }}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border ${
               filter === f.value
-                ? 'bg-[#00FFA7]/10 border-[#00FFA7]/20 text-[#00FFA7]'
-                : 'bg-[#161b22] border-[#21262d] text-[#667085] hover:text-[#e6edf3] hover:border-[#344054]'
+                ? 'bg-[#D1F541]/10 border-[#D1F541]/20 text-[#D1F541]'
+                : 'bg-[#1A1A1A] border-[#2a2a2a] text-[#888888] hover:text-[#D0D0D0] hover:border-[#2a2a2a]'
             }`}
           >
-            {f.label}
+            {t(f.labelKey)}
           </button>
         ))}
-        <span className="text-[11px] text-[#667085] ml-2">{total} tasks</span>
+        <span className="text-[11px] text-[#888888] ml-2">{t('filters.taskCount', { count: total })}</span>
       </div>
 
       {/* Table */}
       {tasks.length === 0 ? (
-        <div className="bg-[#161b22] border border-[#21262d] rounded-xl p-12 text-center">
-          <CalendarClock size={32} className="text-[#667085] mx-auto mb-3" />
-          <p className="text-[#667085] text-sm">No scheduled tasks yet</p>
-          <button onClick={openCreate} className="mt-3 text-[#00FFA7] text-sm hover:underline">
-            Create your first task
+        <div className="bg-[#1A1A1A] border border-[#2a2a2a] rounded-xl p-12 text-center">
+          <CalendarClock size={32} className="text-[#888888] mx-auto mb-3" />
+          <p className="text-[#888888] text-sm">{t('empty.noTasks')}</p>
+          <button onClick={openCreate} className="mt-3 text-[#D1F541] text-sm hover:underline">
+            {t('empty.createFirst')}
           </button>
         </div>
       ) : (
-        <div className="bg-[#161b22] border border-[#21262d] rounded-xl overflow-hidden">
+        <div className="bg-[#1A1A1A] border border-[#2a2a2a] rounded-xl overflow-hidden">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-[#667085] text-xs uppercase tracking-wider bg-[#0d1117]/50 border-b border-[#21262d]">
-                <th className="text-left p-4 font-medium">Task</th>
-                <th className="text-left p-4 font-medium">Type</th>
-                <th className="text-left p-4 font-medium">Agent</th>
-                <th className="text-left p-4 font-medium">Scheduled</th>
-                <th className="text-left p-4 font-medium">Status</th>
-                <th className="text-right p-4 font-medium">Actions</th>
+              <tr className="text-[#888888] text-xs uppercase tracking-wider bg-[#111111]/50 border-b border-[#2a2a2a]">
+                <th className="text-left p-4 font-medium">{t('columns.task')}</th>
+                <th className="text-left p-4 font-medium">{t('columns.type')}</th>
+                <th className="text-left p-4 font-medium">{t('columns.agent')}</th>
+                <th className="text-left p-4 font-medium">{t('columns.scheduled')}</th>
+                <th className="text-left p-4 font-medium">{t('columns.status')}</th>
+                <th className="text-right p-4 font-medium">{t('columns.actions')}</th>
               </tr>
             </thead>
             <tbody>
               {tasks.map((task) => {
                 const st = STATUS_STYLES[task.status] || STATUS_STYLES.pending
                 return (
-                  <tr key={task.id} className="border-t border-[#21262d]/50 hover:bg-white/[0.02] transition-colors">
+                  <tr key={task.id} className="border-t border-[#2a2a2a]/50 hover:bg-white/[0.02] transition-colors">
                     <td className="p-4">
-                      <div className="text-[#e6edf3] font-medium">{task.name}</div>
+                      <div className="text-[#D0D0D0] font-medium">{task.name}</div>
                       {task.description && (
-                        <div className="text-[#667085] text-xs mt-0.5 truncate max-w-[300px]">{task.description}</div>
+                        <div className="text-[#888888] text-xs mt-0.5 truncate max-w-[300px]">{task.description}</div>
                       )}
                     </td>
                     <td className="p-4">
@@ -262,52 +268,52 @@ export default function Tasks() {
                     </td>
                     <td className="p-4">
                       {task.agent ? (
-                        <span className="inline-flex text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#00FFA7]/8 border border-[#00FFA7]/20 text-[#00FFA7]">
+                        <span className="inline-flex text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#D1F541]/8 border border-[#D1F541]/20 text-[#D1F541]">
                           {AGENT_LABELS[task.agent] || `@${task.agent}`}
                         </span>
                       ) : (
-                        <span className="text-[#667085]">--</span>
+                        <span className="text-[#888888]">--</span>
                       )}
                     </td>
-                    <td className="p-4 text-[#e6edf3] text-xs font-mono">{formatDate(task.scheduled_at)}</td>
+                    <td className="p-4 text-[#D0D0D0] text-xs font-mono">{formatDate(task.scheduled_at)}</td>
                     <td className="p-4">
                       <span className={`inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${st.bg} ${st.text}`}>
                         <span className={`w-1.5 h-1.5 rounded-full ${st.dot}`} />
-                        {task.status}
+                        {t(`status.${task.status}`, { defaultValue: task.status })}
                       </span>
                     </td>
                     <td className="p-4">
                       <div className="flex items-center gap-1 justify-end">
                         {task.status === 'pending' && (
                           <>
-                            <button onClick={() => handleRunNow(task.id)} className="p-1.5 rounded-lg hover:bg-[#00FFA7]/10 text-[#667085] hover:text-[#00FFA7] transition-colors" title="Run Now">
+                            <button onClick={() => handleRunNow(task.id)} className="p-1.5 rounded-lg hover:bg-[#D1F541]/10 text-[#888888] hover:text-[#D1F541] transition-colors" title={t('actions.runNow')}>
                               <Play size={14} />
                             </button>
-                            <button onClick={() => openEdit(task)} className="p-1.5 rounded-lg hover:bg-white/5 text-[#667085] hover:text-[#e6edf3] transition-colors" title="Edit">
+                            <button onClick={() => openEdit(task)} className="p-1.5 rounded-lg hover:bg-white/5 text-[#888888] hover:text-[#D0D0D0] transition-colors" title={t('actions.edit')}>
                               <Pencil size={14} />
                             </button>
-                            <button onClick={() => handleCancel(task.id)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-[#667085] hover:text-red-400 transition-colors" title="Cancel">
+                            <button onClick={() => handleCancel(task.id)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-[#888888] hover:text-red-400 transition-colors" title={t('actions.cancel')}>
                               <X size={14} />
                             </button>
                           </>
                         )}
                         {(task.status === 'completed' || task.status === 'failed') && (
                           <>
-                            <button onClick={() => setViewTask(task)} className="p-1.5 rounded-lg hover:bg-white/5 text-[#667085] hover:text-[#e6edf3] transition-colors" title="View Result">
+                            <button onClick={() => setViewTask(task)} className="p-1.5 rounded-lg hover:bg-white/5 text-[#888888] hover:text-[#D0D0D0] transition-colors" title={t('actions.viewResult')}>
                               <Eye size={14} />
                             </button>
-                            <button onClick={() => handleDelete(task.id)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-[#667085] hover:text-red-400 transition-colors" title="Delete">
+                            <button onClick={() => handleDelete(task.id)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-[#888888] hover:text-red-400 transition-colors" title={t('actions.delete')}>
                               <Trash2 size={14} />
                             </button>
                           </>
                         )}
                         {task.status === 'failed' && (
-                          <button onClick={() => handleRunNow(task.id)} className="p-1.5 rounded-lg hover:bg-[#00FFA7]/10 text-[#667085] hover:text-[#00FFA7] transition-colors" title="Retry">
+                          <button onClick={() => handleRunNow(task.id)} className="p-1.5 rounded-lg hover:bg-[#D1F541]/10 text-[#888888] hover:text-[#D1F541] transition-colors" title={t('actions.retry')}>
                             <RefreshCw size={14} />
                           </button>
                         )}
                         {task.status === 'cancelled' && (
-                          <button onClick={() => handleDelete(task.id)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-[#667085] hover:text-red-400 transition-colors" title="Delete">
+                          <button onClick={() => handleDelete(task.id)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-[#888888] hover:text-red-400 transition-colors" title={t('actions.delete')}>
                             <Trash2 size={14} />
                           </button>
                         )}
@@ -324,58 +330,58 @@ export default function Tasks() {
       {/* Create/Edit Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" onClick={() => setShowModal(false)}>
-          <div className="bg-[#161b22] border border-[#21262d] rounded-xl w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#21262d]">
-              <h2 className="text-lg font-semibold text-[#e6edf3]">
-                {editingTask ? 'Edit Task' : 'New Scheduled Task'}
+          <div className="bg-[#1A1A1A] border border-[#2a2a2a] rounded-xl w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#2a2a2a]">
+              <h2 className="text-lg font-semibold text-[#D0D0D0]">
+                {editingTask ? t('modal.titleEdit') : t('modal.titleCreate')}
               </h2>
-              <button onClick={() => setShowModal(false)} className="p-1 rounded-lg hover:bg-white/5 text-[#667085] hover:text-[#e6edf3]">
+              <button onClick={() => setShowModal(false)} className="p-1 rounded-lg hover:bg-white/5 text-[#888888] hover:text-[#D0D0D0]">
                 <X size={18} />
               </button>
             </div>
 
             <div className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#667085] mb-1.5">Name *</label>
+                <label className="block text-xs font-medium text-[#888888] mb-1.5">{t('form.name')} *</label>
                 <input
                   type="text"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="e.g. Post LinkedIn about Summit"
-                  className="w-full px-3 py-2 bg-[#0d1117] border border-[#21262d] rounded-lg text-sm text-[#e6edf3] placeholder-[#667085] focus:border-[#00FFA7]/50 focus:outline-none"
+                  placeholder={t('form.namePlaceholder')}
+                  className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-lg text-sm text-[#D0D0D0] placeholder-[#888888] focus:border-[#D1F541]/50 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#667085] mb-1.5">Description</label>
+                <label className="block text-xs font-medium text-[#888888] mb-1.5">{t('form.description')}</label>
                 <input
                   type="text"
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  placeholder="Optional context"
-                  className="w-full px-3 py-2 bg-[#0d1117] border border-[#21262d] rounded-lg text-sm text-[#e6edf3] placeholder-[#667085] focus:border-[#00FFA7]/50 focus:outline-none"
+                  placeholder={t('form.descriptionPlaceholder')}
+                  className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-lg text-sm text-[#D0D0D0] placeholder-[#888888] focus:border-[#D1F541]/50 focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#667085] mb-1.5">Type *</label>
+                  <label className="block text-xs font-medium text-[#888888] mb-1.5">{t('form.type')} *</label>
                   <select
                     value={form.type}
                     onChange={(e) => setForm({ ...form, type: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#0d1117] border border-[#21262d] rounded-lg text-sm text-[#e6edf3] focus:border-[#00FFA7]/50 focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-lg text-sm text-[#D0D0D0] focus:border-[#D1F541]/50 focus:outline-none"
                   >
-                    <option value="skill">Skill</option>
-                    <option value="prompt">Prompt</option>
-                    <option value="script">Script</option>
+                    <option value="skill">{t('typeOptions.skill')}</option>
+                    <option value="prompt">{t('typeOptions.prompt')}</option>
+                    <option value="script">{t('typeOptions.script')}</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#667085] mb-1.5">Agent</label>
+                  <label className="block text-xs font-medium text-[#888888] mb-1.5">{t('form.agent')}</label>
                   <select
                     value={form.agent}
                     onChange={(e) => setForm({ ...form, agent: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#0d1117] border border-[#21262d] rounded-lg text-sm text-[#e6edf3] focus:border-[#00FFA7]/50 focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-lg text-sm text-[#D0D0D0] focus:border-[#D1F541]/50 focus:outline-none"
                   >
                     {AGENTS.map((a) => (
                       <option key={a} value={a}>{AGENT_LABELS[a] || a}</option>
@@ -385,46 +391,50 @@ export default function Tasks() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#667085] mb-1.5">
-                  {form.type === 'skill' ? 'Skill name + args' : form.type === 'prompt' ? 'Prompt text' : 'Script path (relative to ADWs/routines/)'} *
+                <label className="block text-xs font-medium text-[#888888] mb-1.5">
+                  {form.type === 'skill'
+                    ? t('form.payloadLabelSkill')
+                    : form.type === 'prompt'
+                      ? t('form.payloadLabelPrompt')
+                      : t('form.payloadLabelScript')} *
                 </label>
                 <textarea
                   value={form.payload}
                   onChange={(e) => setForm({ ...form, payload: e.target.value })}
                   placeholder={
-                    form.type === 'skill' ? 'social-post-writer LinkedIn post about...'
-                      : form.type === 'prompt' ? 'Generate a summary of...'
-                        : 'custom/my_script.py'
+                    form.type === 'skill' ? t('form.payloadPlaceholderSkill')
+                      : form.type === 'prompt' ? t('form.payloadPlaceholderPrompt')
+                        : t('form.payloadPlaceholderScript')
                   }
                   rows={3}
-                  className="w-full px-3 py-2 bg-[#0d1117] border border-[#21262d] rounded-lg text-sm text-[#e6edf3] placeholder-[#667085] focus:border-[#00FFA7]/50 focus:outline-none font-mono resize-none"
+                  className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-lg text-sm text-[#D0D0D0] placeholder-[#888888] focus:border-[#D1F541]/50 focus:outline-none font-mono resize-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#667085] mb-1.5">Scheduled At *</label>
+                <label className="block text-xs font-medium text-[#888888] mb-1.5">{t('form.scheduledAt')} *</label>
                 <input
                   type="datetime-local"
                   value={form.scheduled_at}
                   onChange={(e) => setForm({ ...form, scheduled_at: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#0d1117] border border-[#21262d] rounded-lg text-sm text-[#e6edf3] focus:border-[#00FFA7]/50 focus:outline-none"
+                  className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-lg text-sm text-[#D0D0D0] focus:border-[#D1F541]/50 focus:outline-none"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#21262d]">
+            <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#2a2a2a]">
               <button
                 onClick={() => setShowModal(false)}
-                className="px-4 py-2 rounded-lg border border-[#21262d] text-[#667085] hover:text-[#e6edf3] hover:border-[#344054] transition-colors text-sm"
+                className="px-4 py-2 rounded-lg border border-[#2a2a2a] text-[#888888] hover:text-[#D0D0D0] hover:border-[#2a2a2a] transition-colors text-sm"
               >
-                Cancel
+                {t('actions.cancel')}
               </button>
               <button
                 onClick={handleSave}
                 disabled={saving || !form.name || !form.payload || !form.scheduled_at}
-                className="px-4 py-2 rounded-lg bg-[#00FFA7]/10 border border-[#00FFA7]/20 text-[#00FFA7] hover:bg-[#00FFA7]/20 transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2 rounded-lg bg-[#D1F541]/10 border border-[#D1F541]/20 text-[#D1F541] hover:bg-[#D1F541]/20 transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {saving ? 'Saving...' : editingTask ? 'Update' : 'Schedule'}
+                {saving ? t('actions.saving') : editingTask ? t('actions.update') : t('actions.schedule')}
               </button>
             </div>
           </div>
@@ -434,38 +444,38 @@ export default function Tasks() {
       {/* View Result Modal */}
       {viewTask && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" onClick={() => setViewTask(null)}>
-          <div className="bg-[#161b22] border border-[#21262d] rounded-xl w-full max-w-2xl max-h-[80vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#21262d]">
+          <div className="bg-[#1A1A1A] border border-[#2a2a2a] rounded-xl w-full max-w-2xl max-h-[80vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#2a2a2a]">
               <div>
-                <h2 className="text-lg font-semibold text-[#e6edf3]">{viewTask.name}</h2>
-                <p className="text-xs text-[#667085] mt-0.5">
-                  {viewTask.status === 'completed' ? 'Completed' : 'Failed'} at {formatDate(viewTask.completed_at)}
+                <h2 className="text-lg font-semibold text-[#D0D0D0]">{viewTask.name}</h2>
+                <p className="text-xs text-[#888888] mt-0.5">
+                  {t('result.completedAt', { status: viewTask.status === 'completed' ? t('status.completed') : t('status.failed'), date: formatDate(viewTask.completed_at) })}
                   {viewTask.started_at && viewTask.completed_at && (
                     <> — {Math.round((new Date(viewTask.completed_at).getTime() - new Date(viewTask.started_at).getTime()) / 1000)}s</>
                   )}
                 </p>
               </div>
-              <button onClick={() => setViewTask(null)} className="p-1 rounded-lg hover:bg-white/5 text-[#667085] hover:text-[#e6edf3]">
+              <button onClick={() => setViewTask(null)} className="p-1 rounded-lg hover:bg-white/5 text-[#888888] hover:text-[#D0D0D0]">
                 <X size={18} />
               </button>
             </div>
 
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#667085] mb-1">Payload</label>
-                <pre className="text-xs text-[#e6edf3] bg-[#0d1117] border border-[#21262d] rounded-lg p-3 whitespace-pre-wrap font-mono">{viewTask.payload}</pre>
+                <label className="block text-xs font-medium text-[#888888] mb-1">{t('result.payload')}</label>
+                <pre className="text-xs text-[#D0D0D0] bg-[#111111] border border-[#2a2a2a] rounded-lg p-3 whitespace-pre-wrap font-mono">{viewTask.payload}</pre>
               </div>
 
               {viewTask.result_summary && (
                 <div>
-                  <label className="block text-xs font-medium text-[#00FFA7] mb-1">Result</label>
-                  <pre className="text-xs text-[#e6edf3] bg-[#0d1117] border border-[#21262d] rounded-lg p-3 whitespace-pre-wrap font-mono max-h-64 overflow-y-auto">{viewTask.result_summary}</pre>
+                  <label className="block text-xs font-medium text-[#D1F541] mb-1">{t('result.result')}</label>
+                  <pre className="text-xs text-[#D0D0D0] bg-[#111111] border border-[#2a2a2a] rounded-lg p-3 whitespace-pre-wrap font-mono max-h-64 overflow-y-auto">{viewTask.result_summary}</pre>
                 </div>
               )}
 
               {viewTask.error && (
                 <div>
-                  <label className="block text-xs font-medium text-red-400 mb-1">Error</label>
+                  <label className="block text-xs font-medium text-red-400 mb-1">{t('result.error')}</label>
                   <pre className="text-xs text-red-300 bg-red-500/5 border border-red-500/20 rounded-lg p-3 whitespace-pre-wrap font-mono max-h-48 overflow-y-auto">{viewTask.error}</pre>
                 </div>
               )}

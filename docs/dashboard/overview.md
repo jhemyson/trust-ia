@@ -1,6 +1,6 @@
 # Dashboard Overview
 
-The OpenClaude web dashboard is a React + Flask application that gives you a visual interface to manage agents, routines, integrations, memory, and more.
+The Dvelo IA web dashboard is a React + Flask application that gives you a visual interface to manage agents, routines, integrations, memory, and more.
 
 ## Starting the Dashboard
 

@@ -1,0 +1,43 @@
+{
+  "header": {
+    "title": "Agents",
+    "subtitle": "AI agents managing your workspace"
+  },
+  "stats": {
+    "active": "active",
+    "totalMemories": "total memories",
+    "core": "core",
+    "custom": "custom"
+  },
+  "empty": {
+    "title": "No agents found",
+    "hint": "Add agent files to .claude/agents/ to get started"
+  },
+  "badges": {
+    "running": "Running",
+    "custom": "custom",
+    "core": "core"
+  },
+  "card": {
+    "noDescription": "No description available."
+  },
+  "labels": {
+    "projects": "Projects",
+    "operations": "Operations",
+    "finance": "Finance",
+    "personal": "Personal",
+    "courses": "Courses",
+    "sales": "Sales",
+    "socialMedia": "Social Media",
+    "community": "Community",
+    "strategy": "Strategy",
+    "knowledge": "Knowledge",
+    "marketing": "Marketing",
+    "hrPeople": "HR / People",
+    "customerSuccess": "Customer Success",
+    "legal": "Legal",
+    "product": "Product",
+    "dataBi": "Data / BI",
+    "agent": "Agent"
+  }
+}

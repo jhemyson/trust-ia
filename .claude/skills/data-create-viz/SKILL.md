@@ -1,6 +1,6 @@
 ---
 name: data-create-viz
-description: Cria visualizações de dados de qualidade profissional com Python no tema Evolution (fundo escuro, acento #00FFA7, fonte Inter). Use quando precisar transformar resultados de query ou um DataFrame em um gráfico, selecionar o tipo de gráfico correto para uma tendência ou comparação, gerar um plot para relatório ou apresentação, ou precisar de um gráfico interativo com hover e zoom. Fontes: Stripe, Omie, Licensing, Evo CRM, ou dados colados/CSV.
+description: Cria visualizações de dados de qualidade profissional com Python no tema Evolution (fundo escuro, acento #D1F541, fonte Inter). Use quando precisar transformar resultados de query ou um DataFrame em um gráfico, selecionar o tipo de gráfico correto para uma tendência ou comparação, gerar um plot para relatório ou apresentação, ou precisar de um gráfico interativo com hover e zoom. Fontes: Stripe, Omie, Licensing, Evo CRM, ou dados colados/CSV.
 argument-hint: "<fonte de dados> [tipo de gráfico] [instruções adicionais]"
 ---
 
@@ -77,19 +77,19 @@ import numpy as np
 # ── Tema Evolution Dark ──────────────────────────────────────────
 EVO_BG       = '#0A0A0A'
 EVO_SURFACE  = '#1A1A1A'
-EVO_ACCENT   = '#00FFA7'
+EVO_ACCENT   = '#D1F541'
 EVO_TEXT     = '#F0F0F0'
 EVO_MUTED    = '#666666'
 EVO_BORDER   = '#2A2A2A'
 
 EVO_PALETTE = [
-    '#00FFA7',  # Acento principal Evolution
+    '#D1F541',  # Acento principal Evolution
     '#4C9FE8',  # Azul
     '#FFB547',  # Âmbar
     '#FF6B6B',  # Vermelho
-    '#A78BFA',  # Roxo
-    '#34D399',  # Verde esmeralda
-    '#FB923C',  # Laranja
+    '#D1F541',  # Roxo
+    '#2ECC71',  # Verde esmeralda
+    '#E67E22',  # Laranja
 ]
 
 # Configurar estilo global
@@ -155,7 +155,7 @@ plt.show()
 **Cores:**
 - Usar a paleta Evolution consistente e amigável para daltônicos
 - Usar cor significativamente (não decorativamente)
-- Destacar o ponto de dado ou tendência principal com #00FFA7 (acento Evolution)
+- Destacar o ponto de dado ou tendência principal com #D1F541 (acento Evolution)
 - Usar cinza (#444444) para dados de referência menos importantes
 
 **Tipografia:**
@@ -375,10 +375,10 @@ fig.add_trace(go.Scatter(
     x=df['data'], y=df['mrr'],
     mode='lines+markers',
     name='MRR',
-    line=dict(color='#00FFA7', width=2.5),
-    marker=dict(color='#0A0A0A', size=6, line=dict(color='#00FFA7', width=2)),
+    line=dict(color='#D1F541', width=2.5),
+    marker=dict(color='#0A0A0A', size=6, line=dict(color='#D1F541', width=2)),
     fill='tozeroy',
-    fillcolor='rgba(0, 255, 167, 0.08)',
+    fillcolor='rgba(209, 245, 65, 0.08)',
     hovertemplate='<b>%{x}</b><br>MRR: R$ %{y:,.0f}<extra></extra>'
 ))
 

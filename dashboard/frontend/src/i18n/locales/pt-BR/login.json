@@ -1,0 +1,30 @@
+{
+  "header": {
+    "subtitle": "Entre no seu painel"
+  },
+  "fields": {
+    "username": {
+      "label": "Usuário",
+      "placeholder": "Usuário"
+    },
+    "password": {
+      "label": "Senha",
+      "placeholder": "Senha"
+    }
+  },
+  "actions": {
+    "signIn": "Entrar",
+    "signingIn": "Entrando..."
+  },
+  "errors": {
+    "required": "Usuário e senha são obrigatórios",
+    "loginFailed": "Falha no login"
+  },
+  "hints": {
+    "by": "por",
+    "credits_org": "Dvelo"
+  },
+  "brand": {
+    "name": "Dvelo"
+  }
+}

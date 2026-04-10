@@ -1,0 +1,84 @@
+{
+  "header": {
+    "title": "Funções & Permissões",
+    "subtitle_one": "{{count}} função configurada",
+    "subtitle_other": "{{count}} funções configuradas"
+  },
+  "actions": {
+    "newRole": "Nova Função",
+    "editPermissions": "Editar permissões",
+    "delete": "Excluir",
+    "cancel": "Cancelar",
+    "save": "Salvar Alterações",
+    "create": "Criar Função",
+    "saving": "Salvando..."
+  },
+  "badges": {
+    "builtin": "padrão",
+    "custom": "personalizado"
+  },
+  "card": {
+    "noDescription": "Sem descrição",
+    "permCount_one": "{{count}} perm.",
+    "permCount_other": "{{count}} perms."
+  },
+  "modal": {
+    "createTitle": "Criar Nova Função",
+    "editTitle": "Editar: {{name}}"
+  },
+  "form": {
+    "nameLabel": "Nome",
+    "namePlaceholder": "ex: moderador",
+    "descriptionLabel": "Descrição",
+    "descriptionPlaceholder": "Breve descrição"
+  },
+  "permissions": {
+    "title": "Permissões",
+    "columns": {
+      "resource": "Recurso",
+      "all": "Todas"
+    }
+  },
+  "confirms": {
+    "deleteRole": "Excluir a função \"{{name}}\"? Usuários com essa função perderão o acesso."
+  },
+  "errors": {
+    "nameRequired": "Nome é obrigatório",
+    "deleteFailed": "Falha ao excluir"
+  },
+  "status": {
+    "view": "Visualizar",
+    "execute": "Executar",
+    "manage": "Gerenciar"
+  },
+  "builtinNames": {
+    "admin": "admin",
+    "operator": "operador",
+    "viewer": "visualizador"
+  },
+  "builtinDescriptions": {
+    "admin": "Acesso total a todos os recursos",
+    "operator": "Pode visualizar e executar, mas não gerenciar usuários ou auditoria",
+    "viewer": "Acesso somente leitura aos dashboards"
+  },
+  "resources": {
+    "chat": "chat",
+    "services": "serviços",
+    "systems": "sistemas",
+    "integrations": "integrações",
+    "reports": "relatórios",
+    "agents": "agentes",
+    "memory": "memória",
+    "skills": "skills",
+    "costs": "custos",
+    "config": "configuração",
+    "users": "usuários",
+    "audit": "auditoria",
+    "files": "arquivos",
+    "templates": "templates",
+    "routines": "rotinas",
+    "scheduler": "agendador",
+    "tasks": "tarefas",
+    "mempalace": "memória palace"
+  }
+}

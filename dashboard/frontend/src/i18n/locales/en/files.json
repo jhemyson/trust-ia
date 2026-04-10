@@ -1,0 +1,12 @@
+{
+  "header": {
+    "title": "Files",
+    "subtitle": "Browse workspace files"
+  },
+  "breadcrumb": {
+    "root": "root"
+  },
+  "empty": {
+    "label": "Empty directory"
+  }
+}

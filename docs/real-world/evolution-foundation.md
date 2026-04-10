@@ -1,14 +1,14 @@
-# Case Study: Evolution Foundation
+# Case Study: Dvelo
 
 ## The Company
 
-[Evolution Foundation](https://evolutionfoundation.com.br) builds open source WhatsApp and messaging integration tools. Their main product, [Evolution API](https://github.com/EvolutionAPI/evolution-api), powers thousands of messaging workflows worldwide. The company has a 7,000+ member community across Discord and WhatsApp, multiple active repositories on GitHub, Stripe billing, and a growing open source user base.
+[Dvelo](https://dvelo.com.br) builds open source WhatsApp and messaging integration tools. Their main product, [Evolution API](https://github.com/EvolutionAPI/evolution-api), powers thousands of messaging workflows worldwide. The company has a 7,000+ member community across Discord and WhatsApp, multiple active repositories on GitHub, Stripe billing, and a growing open source user base.
 
 The CEO runs operations, development coordination, community management, financial oversight, social media, and strategy — with a small distributed team.
 
 ## The Setup
 
-Evolution Foundation runs OpenClaude with all 16 agents active:
+Dvelo runs Dvelo IA with all 16 agents active:
 
 - **Clawdia** — daily ops, email, calendar, task management
 - **Flux** — Stripe revenue tracking, ERP integration (Omie), financial reports
@@ -88,7 +88,7 @@ On the 1st of each month:
 
 ## Results
 
-After running OpenClaude for daily operations:
+After running Dvelo IA for daily operations:
 
 - **30+ hours saved per week** on routine operational tasks
 - **Zero missed follow-ups** — every meeting action item becomes a tracked task

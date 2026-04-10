@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useAuth } from '../context/AuthContext'
 
 export default function Login() {
+  const { t } = useTranslation('login')
   const { login } = useAuth()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -12,7 +14,7 @@ export default function Login() {
     e.preventDefault()
     setError('')
     if (!username.trim() || !password) {
-      setError('Username and password are required')
+      setError(t('errors.required'))
       return
     }
 
@@ -20,23 +22,22 @@ export default function Login() {
     try {
       await login(username.trim(), password)
     } catch (ex: unknown) {
-      setError(ex instanceof Error ? ex.message : 'Login failed')
+      setError(ex instanceof Error ? ex.message : t('errors.loginFailed'))
     } finally {
       setSubmitting(false)
     }
   }
 
   return (
-    <div className="min-h-screen bg-[#0C111D] flex items-center justify-center px-4 font-[Inter]">
+    <div className="min-h-screen bg-[#111111] flex items-center justify-center px-4 font-[Inter]">
       <div className="w-full max-w-md">
-        <div className="bg-[#182230] rounded-2xl border border-[#344054] p-8 shadow-2xl">
+        <div className="bg-[#1A1A1A] rounded-2xl border border-[#2a2a2a] p-8 shadow-2xl">
           {/* Logo */}
           <div className="text-center mb-8">
             <h1 className="text-2xl font-bold tracking-tight">
-              <span className="text-[#00FFA7]">Open</span>
-              <span className="text-white">Claude</span>
+              <span className="text-[#D1F541]">{t('brand.name')}</span>
             </h1>
-            <p className="text-[#667085] text-sm mt-2">Sign in to your dashboard</p>
+            <p className="text-[#888888] text-sm mt-2">{t('header.subtitle')}</p>
           </div>
 
           {error && (
@@ -47,43 +48,43 @@ export default function Login() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-[#D0D5DD] mb-1.5">Username</label>
+              <label className="block text-sm font-medium text-[#D0D0D0] mb-1.5">{t('fields.username.label')}</label>
               <input
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-lg bg-[#0C111D] border border-[#344054] text-white placeholder-[#667085] focus:outline-none focus:border-[#00FFA7] focus:ring-1 focus:ring-[#00FFA7] transition-colors text-sm"
-                placeholder="Username"
+                className="w-full px-4 py-2.5 rounded-lg bg-[#111111] border border-[#2a2a2a] text-white placeholder-[#888888] focus:outline-none focus:border-[#D1F541] focus:ring-1 focus:ring-[#D1F541] transition-colors text-sm"
+                placeholder={t('fields.username.placeholder')}
                 autoFocus
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#D0D5DD] mb-1.5">Password</label>
+              <label className="block text-sm font-medium text-[#D0D0D0] mb-1.5">{t('fields.password.label')}</label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-lg bg-[#0C111D] border border-[#344054] text-white placeholder-[#667085] focus:outline-none focus:border-[#00FFA7] focus:ring-1 focus:ring-[#00FFA7] transition-colors text-sm"
-                placeholder="Password"
+                className="w-full px-4 py-2.5 rounded-lg bg-[#111111] border border-[#2a2a2a] text-white placeholder-[#888888] focus:outline-none focus:border-[#D1F541] focus:ring-1 focus:ring-[#D1F541] transition-colors text-sm"
+                placeholder={t('fields.password.placeholder')}
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 rounded-lg bg-[#00FFA7] text-[#0C111D] font-semibold text-sm hover:bg-[#00FFA7]/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+              className="w-full py-2.5 rounded-lg bg-[#D1F541] text-[#111111] font-semibold text-sm hover:bg-[#D1F541]/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-2"
             >
-              {submitting ? 'Signing in...' : 'Sign In'}
+              {submitting ? t('actions.signingIn') : t('actions.signIn')}
             </button>
           </form>
         </div>
 
         {/* Credits */}
         <div className="text-center mt-6">
-          <a href="https://evolutionfoundation.com.br" target="_blank" rel="noopener noreferrer" className="text-[#667085] text-xs hover:text-[#00FFA7] transition-colors">
-            by <span className="font-semibold text-[#00FFA7]/70 hover:text-[#00FFA7]">Evolution Foundation</span>
-          </a>
+          <div className="text-[#888888] text-xs">
+            {t('hints.by')} <span className="font-semibold text-[#D1F541]/70">{t('hints.credits_org')}</span>
+          </div>
         </div>
       </div>
     </div>

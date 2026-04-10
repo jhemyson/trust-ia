@@ -1,0 +1,13 @@
+{
+  "tab": {
+    "claudeLabel": "Claude {{count}}",
+    "shellLabel": "Shell {{count}}"
+  },
+  "actions": {
+    "newClaude": "Claude",
+    "newShell": "Shell"
+  },
+  "terminal": {
+    "reconnecting": "Reconectando..."
+  }
+}

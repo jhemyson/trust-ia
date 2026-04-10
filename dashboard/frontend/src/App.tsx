@@ -1,6 +1,7 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import Sidebar from './components/Sidebar'
+import Topbar from './components/Topbar'
 import Overview from './pages/Overview'
 import Reports from './pages/Reports'
 import Agents from './pages/Agents'
@@ -50,8 +51,8 @@ function AppContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0C111D] flex items-center justify-center">
-        <div className="text-[#667085] text-sm">Loading...</div>
+      <div className="min-h-screen bg-[#111111] flex items-center justify-center">
+        <div className="text-[#888888] text-sm">Loading...</div>
       </div>
     )
   }
@@ -60,7 +61,7 @@ function AppContent() {
   if (!user) return <Login />
 
   return (
-    <div className="flex min-h-screen bg-[#0C111D]">
+    <div className="flex min-h-screen bg-[#111111]">
       <Sidebar />
 
       {/* Chat — desktop only, lives OUTSIDE routes */}
@@ -71,11 +72,13 @@ function AppContent() {
         <Chat />
       </div>
 
-      {/* Other pages — responsive margin */}
-      <main
-        className="flex-1 ml-0 lg:ml-60 p-4 lg:p-8 pt-16 lg:pt-8 overflow-auto"
-        style={{ display: isChat ? 'none' : 'block' }}
+      {/* Other pages — responsive margin + sticky Topbar */}
+      <div
+        className="flex-1 ml-0 lg:ml-60 flex flex-col min-h-screen"
+        style={{ display: isChat ? 'none' : 'flex' }}
       >
+        <Topbar />
+        <main className="flex-1 p-4 lg:p-8 overflow-auto">
         <Routes>
           <Route path="/" element={<Overview />} />
           <Route path="/workspace/*" element={<Reports />} />
@@ -99,7 +102,8 @@ function AppContent() {
           {hasPermission('users', 'manage') && <Route path="/roles" element={<Roles />} />}
           <Route path="/chat" element={null} />
         </Routes>
-      </main>
+        </main>
+      </div>
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Layout, FileCode, FileText } from 'lucide-react'
 import { api } from '../lib/api'
 import Markdown from '../components/Markdown'
@@ -12,6 +13,7 @@ interface Template {
 }
 
 export default function Templates() {
+  const { t } = useTranslation('templates')
   const [templates, setTemplates] = useState<Template[]>([])
   const [loading, setLoading] = useState(true)
   const [selected, setSelected] = useState<Template | null>(null)
@@ -23,14 +25,16 @@ export default function Templates() {
       .finally(() => setLoading(false))
   }, [])
 
-  const loadTemplate = async (t: Template) => {
-    if (t.content) {
-      setSelected(t)
+  const displayName = (name: string) => t(`names.${name}`, { defaultValue: name })
+
+  const loadTemplate = async (tpl: Template) => {
+    if (tpl.content) {
+      setSelected(tpl)
       return
     }
-    const content = await api.getRaw(`/templates/${encodeURIComponent(t.name)}`)
-    const updated = { ...t, content }
-    setTemplates((prev) => prev.map((p) => (p.name === t.name ? updated : p)))
+    const content = await api.getRaw(`/templates/${encodeURIComponent(tpl.name)}`)
+    const updated = { ...tpl, content }
+    setTemplates((prev) => prev.map((p) => (p.name === tpl.name ? updated : p)))
     setSelected(updated)
   }
 
@@ -38,11 +42,11 @@ export default function Templates() {
     const isHtml = selected.name?.endsWith('.html') || selected.path?.includes('/html/')
     return (
       <div>
-        <button onClick={() => setSelected(null)} className="text-[#00FFA7] text-sm hover:underline mb-4 inline-block">
-          &larr; Back to templates
+        <button onClick={() => setSelected(null)} className="text-[#D1F541] text-sm hover:underline mb-4 inline-block">
+          {t('detail.back')}
         </button>
-        <h1 className="text-2xl font-bold text-[#e6edf3] mb-6">{selected.name}</h1>
-        <div className="bg-[#161b22] border border-[#21262d] rounded-xl overflow-hidden">
+        <h1 className="text-2xl font-bold text-[#D0D0D0] mb-6">{displayName(selected.name)}</h1>
+        <div className="bg-[#1A1A1A] border border-[#2a2a2a] rounded-xl overflow-hidden">
           {isHtml ? (
             <iframe
               srcDoc={selected.content || ''}
@@ -63,8 +67,8 @@ export default function Templates() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-[#e6edf3]">Templates</h1>
-        <p className="text-[#667085] mt-1">Reusable templates</p>
+        <h1 className="text-2xl font-bold text-[#D0D0D0]">{t('header.title')}</h1>
+        <p className="text-[#888888] mt-1">{t('header.subtitle')}</p>
       </div>
 
       {loading ? (
@@ -73,42 +77,42 @@ export default function Templates() {
         </div>
       ) : templates.length === 0 ? (
         <div className="text-center py-16">
-          <div className="w-16 h-16 rounded-2xl bg-[#161b22] border border-[#21262d] flex items-center justify-center mx-auto mb-4">
-            <Layout size={28} className="text-[#667085]" />
+          <div className="w-16 h-16 rounded-2xl bg-[#1A1A1A] border border-[#2a2a2a] flex items-center justify-center mx-auto mb-4">
+            <Layout size={28} className="text-[#888888]" />
           </div>
-          <p className="text-[#667085]">No templates found</p>
+          <p className="text-[#888888]">{t('empty.message')}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-          {templates.map((t, i) => {
-            const isHtml = t.type === 'html' || t.name?.endsWith('.html')
+          {templates.map((tpl, i) => {
+            const isHtml = tpl.type === 'html' || tpl.name?.endsWith('.html')
             return (
               <button
                 key={i}
-                onClick={() => loadTemplate(t)}
-                className="bg-[#161b22] border border-[#21262d] rounded-xl p-5 hover:border-[#00FFA7]/40 transition-all text-left group"
+                onClick={() => loadTemplate(tpl)}
+                className="bg-[#1A1A1A] border border-[#2a2a2a] rounded-xl p-5 hover:border-[#D1F541]/40 transition-all text-left group"
               >
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{
-                    background: isHtml ? 'rgba(96,165,250,0.10)' : 'rgba(0,255,167,0.08)',
-                    border: isHtml ? '1px solid rgba(96,165,250,0.25)' : '1px solid rgba(0,255,167,0.20)',
+                    background: isHtml ? 'rgba(96,165,250,0.10)' : 'rgba(209, 245, 65,0.08)',
+                    border: isHtml ? '1px solid rgba(96,165,250,0.25)' : '1px solid rgba(209, 245, 65,0.20)',
                   }}>
                     {isHtml ? (
-                      <FileCode size={18} className="text-blue-400" />
+                      <FileCode size={18} className="text-[#3498DB]" />
                     ) : (
-                      <FileText size={18} className="text-[#00FFA7]" />
+                      <FileText size={18} className="text-[#D1F541]" />
                     )}
                   </div>
-                  {t.custom ? (
-                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full border bg-[#21262d]/60 border-[#21262d] text-[#667085]">custom</span>
+                  {tpl.custom ? (
+                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full border bg-[#2a2a2a]/60 border-[#2a2a2a] text-[#888888]">{t('badge.custom')}</span>
                   ) : (
-                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full border bg-[#00FFA7]/8 border-[#00FFA7]/20 text-[#00FFA7]">core</span>
+                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full border bg-[#D1F541]/8 border-[#D1F541]/20 text-[#D1F541]">{t('badge.core')}</span>
                   )}
                 </div>
-                <h3 className="text-sm font-medium text-[#e6edf3] group-hover:text-[#00FFA7] transition-colors truncate">
-                  {t.name}
+                <h3 className="text-sm font-medium text-[#D0D0D0] group-hover:text-[#D1F541] transition-colors truncate">
+                  {displayName(tpl.name)}
                 </h3>
-                <p className="text-xs text-[#667085] mt-1">{isHtml ? 'HTML Template' : 'Markdown'}</p>
+                <p className="text-xs text-[#888888] mt-1">{isHtml ? t('type.html') : t('type.markdown')}</p>
               </button>
             )
           })}

@@ -1,88 +1,86 @@
-# What is OpenClaude
+# O que é a Dvelo IA
 
-> **Note:** OpenClaude is an independent, **unofficial open-source project**. It is **not affiliated with, endorsed by, or sponsored by Anthropic**. "Claude" and "Claude Code" are trademarks of Anthropic, PBC. This project integrates with Claude Code as a third-party tool and requires users to provide their own installation and credentials.
+> **Nota:** Dvelo IA é um workspace interno da Dvelo construído sobre o [Claude Code](https://docs.anthropic.com/en/docs/claude-code) da Anthropic. "Claude" e "Claude Code" são marcas registradas da Anthropic, PBC. Este projeto integra com o Claude Code como ferramenta de terceiros e requer que os usuários forneçam sua própria instalação e credenciais.
 
-## The Problem
+## O Problema
 
-Running a business means juggling dozens of tools, dashboards, and communication channels every day. Email, calendar, project management, financial tracking, community moderation, social media — each one demands attention, and none of them talk to each other.
+Tocar um negócio significa gerenciar dezenas de ferramentas, dashboards e canais de comunicação todos os dias. E-mail, calendário, gestão de projetos, financeiro, moderação de comunidade, redes sociais — cada um exige atenção, e nenhum conversa entre si.
 
-Most "AI assistants" are chatbots. You ask a question, you get an answer, and then you're back to manually copying data between tools. That doesn't scale.
+A maioria dos "assistentes de IA" são chatbots. Você faz uma pergunta, recebe uma resposta, e volta a copiar dados manualmente entre ferramentas. Isso não escala.
 
-## What OpenClaude Is
+## O que é a Dvelo IA
 
-OpenClaude is a multi-agent workspace compatible with [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and other LLM tooling. It turns a single Claude Code installation into a team of specialized agents that handle real operational work — not just answer questions.
+Dvelo IA é um workspace multi-agente compatível com [Claude Code](https://docs.anthropic.com/en/docs/claude-code) e outras ferramentas de LLM. Ela transforma uma única instalação do Claude Code em um time de agentes especializados que executam trabalho operacional real — não apenas respondem perguntas.
 
-Each agent owns a domain (finance, projects, community, social media, strategy, sales, courses, personal wellness) and has the skills, memory, and integrations needed to operate independently. A scheduler runs routines on a daily, weekly, and monthly cadence, producing real outputs: HTML reports, triaged inboxes, synced meeting notes, financial snapshots, community health checks.
+Cada agente é dono de um domínio (financeiro, projetos, comunidade, redes sociais, estratégia, vendas, cursos, bem-estar pessoal) e tem as skills, memória e integrações necessárias para operar de forma independente. Um scheduler roda rotinas em cadência diária, semanal e mensal, produzindo entregas reais: relatórios HTML, caixas de entrada triadas, notas de reunião sincronizadas, snapshots financeiros e health checks da comunidade.
 
-**This is not a chatbot.** It's an operating layer for your business.
+**Isto não é um chatbot.** É uma camada operacional para o seu negócio.
 
-## Who It's For
+## Para Quem É
 
-- **Solo founders** who need to run operations without hiring an ops team
-- **CEOs of small companies** managing multiple products and communities
-- **Small teams** that want automated reporting and coordination
-- **Developers** who already use Claude Code and want to extend it
+- **Founders solo** que precisam tocar operações sem montar um time de ops
+- **CEOs de empresas pequenas** gerenciando múltiplos produtos e comunidades
+- **Times pequenos** que querem relatórios e coordenação automatizados
+- **Desenvolvedores** que já usam Claude Code e querem estendê-lo
 
-## How It's Different
+## Como É Diferente
 
-| Chatbot | OpenClaude |
-|---------|------------|
-| You ask, it answers | Agents run routines on schedule |
-| Forgets between sessions | Persistent memory across sessions |
-| One conversation thread | 16 agents with isolated domains |
-| No integrations | 18+ integrations (Google, GitHub, Stripe, Discord, etc.) |
-| Text output | HTML reports, dashboards, structured data |
-| Manual every time | Automated daily/weekly/monthly workflows |
+| Chatbot | Dvelo IA |
+|---------|----------|
+| Você pergunta, ele responde | Agentes rodam rotinas em horário fixo |
+| Esquece entre sessões | Memória persistente entre sessões |
+| Uma única thread de conversa | 16 agentes com domínios isolados |
+| Sem integrações | 18+ integrações (Google, GitHub, Stripe, Discord, etc.) |
+| Saída em texto | Relatórios HTML, dashboards, dados estruturados |
+| Manual toda vez | Workflows automatizados diários/semanais/mensais |
 
-## Key Concepts
+## Conceitos-Chave
 
-### Agents
+### Agentes
 
-16 specialized agents, each with a system prompt, slash command, persistent memory, and domain-specific skills:
+16 agentes especializados, cada um com system prompt, slash command, memória persistente e skills específicas do domínio:
 
-| Agent | Domain | Command |
-|-------|--------|---------|
-| Clawdia | Operations — agenda, emails, tasks, decisions | `/clawdia` |
-| Flux | Finance — Stripe, ERP, cash flow, reports | `/flux` |
-| Atlas | Projects — Linear, GitHub, sprints | `/atlas` |
-| Pulse | Community — Discord, WhatsApp, sentiment | `/pulse` |
-| Pixel | Social media — content, calendar, analytics | `/pixel` |
-| Sage | Strategy — OKRs, roadmap, prioritization | `/sage` |
-| Nex | Sales — pipeline, proposals, qualification | `/nex` |
-| Mentor | Courses — learning paths, modules | `/mentor` |
-| Kai | Personal — health, habits, routine | `/kai` |
-| Oracle | Knowledge — workspace docs, how-to, config | `/oracle` |
-| Mako | Marketing — campaigns, SEO, brand, content | `/mako` |
-| Aria | HR / People — recruiting, onboarding, performance | `/aria` |
-| Zara | Customer Success — triage, escalation, health | `/zara` |
-| Lex | Legal — contracts, compliance, NDA, risk | `/lex` |
-| Nova | Product — specs, roadmaps, metrics, research | `/nova` |
-| Dex | Data / BI — analysis, SQL, dashboards | `/dex` |
+| Agente | Domínio | Comando |
+|--------|---------|---------|
+| Clawdia | Operações — agenda, e-mails, tarefas, decisões | `/clawdia` |
+| Flux | Financeiro — Stripe, ERP, fluxo de caixa, relatórios | `/flux` |
+| Atlas | Projetos — Linear, GitHub, sprints | `/atlas` |
+| Pulse | Comunidade — Discord, WhatsApp, sentimento | `/pulse` |
+| Pixel | Redes sociais — conteúdo, calendário, analytics | `/pixel` |
+| Sage | Estratégia — OKRs, roadmap, priorização | `/sage` |
+| Nex | Vendas — pipeline, propostas, qualificação | `/nex` |
+| Mentor | Cursos — trilhas de aprendizado, módulos | `/mentor` |
+| Kai | Pessoal — saúde, hábitos, rotina | `/kai` |
+| Oracle | Conhecimento — docs do workspace, how-to, config | `/oracle` |
+| Mako | Marketing — campanhas, SEO, marca, conteúdo | `/mako` |
+| Aria | RH / People — recrutamento, onboarding, performance | `/aria` |
+| Zara | Customer Success — triagem, escalação, health | `/zara` |
+| Lex | Jurídico — contratos, compliance, NDA, risco | `/lex` |
+| Nova | Produto — specs, roadmaps, métricas, pesquisa | `/nova` |
+| Dex | Dados / BI — análise, SQL, dashboards | `/dex` |
 
 ### Skills
 
-~130 reusable capabilities organized by prefix (`fin-`, `social-`, `int-`, `prod-`, `hr-`, `legal-`, `ops-`, `cs-`, `data-`, `pm-`, `mkt-`, etc.). Skills are markdown files that teach agents how to perform specific tasks — no plugins, no code.
+~130 capacidades reutilizáveis organizadas por prefixo (`fin-`, `social-`, `int-`, `prod-`, `hr-`, `legal-`, `ops-`, `cs-`, `data-`, `pm-`, `mkt-`, etc.). Skills são arquivos markdown que ensinam agentes a executar tarefas específicas — sem plugins, sem código.
 
-### Routines
+### Rotinas
 
-Automated workflows (ADWs) that run on schedule via a Python scheduler. Morning briefings, email triage, financial snapshots, community monitoring, end-of-day consolidation. Each routine logs execution metrics (tokens, cost, duration) in JSONL format.
+Workflows automatizados (ADWs) que rodam em cadência via um scheduler Python. Briefings matinais, triagem de e-mails, snapshots financeiros, monitoramento de comunidade, consolidação de fim de dia. Cada rotina registra métricas de execução (tokens, custo, duração) em formato JSONL.
 
 ### Dashboard
 
-A web UI (React + Flask) for managing everything: view reports, start/stop services, browse agents and skills, manage users and roles, and interact with Claude Code through an embedded terminal.
+Uma UI web (React + Flask) para gerenciar tudo: visualizar relatórios, iniciar/parar serviços, navegar por agentes e skills, gerenciar usuários e permissões, e interagir com o Claude Code através de um terminal embutido.
 
 ![Web Dashboard](imgs/doc-overview.png)
 
-### Knowledge Base
+### Base de Conhecimento
 
-Optional semantic search powered by [MemPalace](https://github.com/milla-jovovich/mempalace). Index your project code, documentation, and knowledge for natural-language search — everything runs locally with ChromaDB. Enable it with one click in the Dashboard.
+Busca semântica opcional via [MemPalace](https://github.com/milla-jovovich/mempalace). Indexe código do projeto, documentação e conhecimento para busca em linguagem natural — tudo roda localmente com ChromaDB. Habilite com um clique no Dashboard.
 
-### Memory
+### Memória
 
-Two-tier persistence. `CLAUDE.md` holds working memory (who you are, active projects, key people). The `memory/` directory stores deeper context (people profiles, glossary, project history). Both survive across sessions.
+Persistência em duas camadas. `CLAUDE.md` mantém a memória operacional (quem você é, projetos ativos, pessoas-chave). O diretório `memory/` armazena contexto mais profundo (perfis de pessoas, glossário, histórico de projetos). Ambos sobrevivem entre sessões.
 
-## Open Source
+## Sobre
 
-OpenClaude is MIT-licensed, built by [Evolution Foundation](https://evolutionfoundation.com.br). The source is at [github.com/EvolutionAPI/open-claude](https://github.com/EvolutionAPI/open-claude). This is an unofficial community project — not affiliated with or endorsed by Anthropic.
-
-It's designed to be forked and adapted. Add your own agents, skills, routines, and integrations. The architecture is markdown-first — no complex plugin systems, just files that Claude Code reads.
+Dvelo IA é o workspace multi-agente interno da [Dvelo](https://dvelo.com.br), construído sobre o Claude Code da Anthropic. A arquitetura é markdown-first — sem sistemas de plugins complexos, apenas arquivos que o Claude Code lê. Foi desenhado para ser adaptado: adicione seus próprios agentes, skills, rotinas e integrações.

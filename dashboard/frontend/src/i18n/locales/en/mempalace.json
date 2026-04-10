@@ -1,0 +1,55 @@
+{
+  "header": {
+    "title": "Knowledge Base",
+    "subtitle": "Semantic search powered by MemPalace"
+  },
+  "tabs": {
+    "status": "Status",
+    "sources": "Sources",
+    "search": "Search"
+  },
+  "notInstalled": {
+    "title": "Enable MemPalace",
+    "description": "Index your code, docs, and knowledge for semantic search. Everything runs locally — no external APIs required.",
+    "installing": "Installing...",
+    "installButton": "Install MemPalace",
+    "noPermission": "Ask an admin to enable MemPalace."
+  },
+  "statusTab": {
+    "wings": "Wings",
+    "rooms": "Rooms",
+    "drawers": "Drawers",
+    "mining": {
+      "inProgress": "Mining in progress...",
+      "started": "Started {{time}} — {{count}} source(s)"
+    },
+    "version": "MemPalace v{{version}}",
+    "sourcesCount": "{{count}} source(s)"
+  },
+  "sourcesTab": {
+    "addSource": {
+      "title": "Add Source",
+      "pathPlaceholder": "Directory path (e.g. /path/to/project)",
+      "labelPlaceholder": "Label (optional)",
+      "wingPlaceholder": "Wing override (optional)",
+      "adding": "Adding...",
+      "add": "Add"
+    },
+    "empty": "No sources configured yet. Add a directory to get started.",
+    "indexAll": "Index All",
+    "indexSource": "Index this source",
+    "removeSource": "Remove source",
+    "notIndexed": "Not indexed",
+    "indexed": "Indexed {{date}}"
+  },
+  "searchTab": {
+    "placeholder": "Search your knowledge base...",
+    "searching": "Searching...",
+    "search": "Search",
+    "allWings": "All wings",
+    "allRooms": "All rooms",
+    "resultsCount": "{{count}} result(s) for \"{{query}}\"",
+    "noResults": "No results found. Try a different query.",
+    "empty": "Enter a query to search your indexed knowledge."
+  }
+}

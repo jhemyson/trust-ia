@@ -1,0 +1,55 @@
+{
+  "header": {
+    "title": "Base de Conhecimento",
+    "subtitle": "Busca semântica com MemPalace"
+  },
+  "tabs": {
+    "status": "Status",
+    "sources": "Fontes",
+    "search": "Buscar"
+  },
+  "notInstalled": {
+    "title": "Ativar MemPalace",
+    "description": "Indexe seu código, documentos e conhecimento para busca semântica. Tudo roda localmente — nenhuma API externa necessária.",
+    "installing": "Instalando...",
+    "installButton": "Instalar MemPalace",
+    "noPermission": "Solicite a um administrador para ativar o MemPalace."
+  },
+  "statusTab": {
+    "wings": "Alas",
+    "rooms": "Cômodos",
+    "drawers": "Gavetas",
+    "mining": {
+      "inProgress": "Mineração em andamento...",
+      "started": "Iniciado às {{time}} — {{count}} fonte(s)"
+    },
+    "version": "MemPalace v{{version}}",
+    "sourcesCount": "{{count}} fonte(s)"
+  },
+  "sourcesTab": {
+    "addSource": {
+      "title": "Adicionar Fonte",
+      "pathPlaceholder": "Caminho do diretório (ex: /caminho/para/projeto)",
+      "labelPlaceholder": "Rótulo (opcional)",
+      "wingPlaceholder": "Ala personalizada (opcional)",
+      "adding": "Adicionando...",
+      "add": "Adicionar"
+    },
+    "empty": "Nenhuma fonte configurada ainda. Adicione um diretório para começar.",
+    "indexAll": "Indexar Tudo",
+    "indexSource": "Indexar esta fonte",
+    "removeSource": "Remover fonte",
+    "notIndexed": "Não indexado",
+    "indexed": "Indexado em {{date}}"
+  },
+  "searchTab": {
+    "placeholder": "Pesquise na sua base de conhecimento...",
+    "searching": "Buscando...",
+    "search": "Buscar",
+    "allWings": "Todas as alas",
+    "allRooms": "Todos os cômodos",
+    "resultsCount": "{{count}} resultado(s) para \"{{query}}\"",
+    "noResults": "Nenhum resultado encontrado. Tente outra consulta.",
+    "empty": "Digite uma consulta para buscar no conhecimento indexado."
+  }
+}

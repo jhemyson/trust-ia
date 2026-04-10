@@ -1,0 +1,43 @@
+{
+  "header": {
+    "title": "Custos",
+    "subtitle": "Análise de custos de uso de IA"
+  },
+  "empty": {
+    "message": "Nenhum dado de custo disponível",
+    "hint": "Os dados de custo aparecerão após a execução das rotinas"
+  },
+  "stats": {
+    "today": {
+      "label": "Hoje",
+      "subtitle": "Gasto do dia atual"
+    },
+    "week": {
+      "label": "Esta Semana",
+      "subtitle": "Últimos 7 dias"
+    },
+    "monthEstimate": {
+      "label": "Estimativa do Mês",
+      "subtitle": "Total projetado"
+    },
+    "avgCostPerRun": {
+      "label": "Custo Médio / Execução",
+      "subtitle_one": "{{count}} execução no total",
+      "subtitle_other": "{{count}} execuções no total"
+    }
+  },
+  "chart": {
+    "costPerDay": "Custo por Dia",
+    "costPerAgent": "Custo por Agente",
+    "tooltipLabel": "Custo"
+  },
+  "table": {
+    "title": "Detalhamento por Rotina",
+    "columns": {
+      "routine": "Rotina",
+      "runs": "Execuções",
+      "totalCost": "Custo Total",
+      "avgCost": "Custo Médio"
+    }
+  }
+}

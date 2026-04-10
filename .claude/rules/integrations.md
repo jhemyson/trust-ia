@@ -51,5 +51,5 @@
 
 ## HTML Templates
 
-All in `.claude/templates/html/`, Evolution dark theme (green `#00FFA7`, Inter font).
+All in `.claude/templates/html/`, Evolution dark theme (green `#D1F541`, Inter font).
 17 templates available — see `ROUTINES.md` for full template-to-routine mapping.

@@ -1,0 +1,60 @@
+{
+  "header": {
+    "title": "Gerenciamento de Usuários",
+    "count_one": "{{count}} usuário",
+    "count_other": "{{count}} usuários"
+  },
+  "actions": {
+    "addUser": "Adicionar Usuário",
+    "edit": "Editar",
+    "deactivate": "Desativar",
+    "cancel": "Cancelar",
+    "saving": "Salvando...",
+    "saveChanges": "Salvar Alterações",
+    "createUser": "Criar Usuário"
+  },
+  "columns": {
+    "user": "Usuário",
+    "email": "E-mail",
+    "role": "Função",
+    "status": "Status",
+    "lastLogin": "Último Acesso",
+    "actions": "Ações"
+  },
+  "status": {
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "never": "Nunca",
+    "justNow": "Agora mesmo",
+    "minutesAgo": "há {{count}}min",
+    "hoursAgo": "há {{count}}h",
+    "daysAgo": "há {{count}}d",
+    "weeksAgo": "há {{count}} sem"
+  },
+  "modal": {
+    "editTitle": "Editar Usuário",
+    "createTitle": "Criar Usuário"
+  },
+  "form": {
+    "username": "Nome de usuário",
+    "email": "E-mail",
+    "displayName": "Nome de exibição",
+    "password": "Senha",
+    "passwordHint": "(deixe em branco para manter a atual)",
+    "role": "Função"
+  },
+  "confirms": {
+    "deactivate": "Desativar o usuário \"{{username}}\"?"
+  },
+  "errors": {
+    "usernameRequired": "Nome de usuário é obrigatório",
+    "passwordMinLength": "A senha deve ter pelo menos 6 caracteres",
+    "failed": "Falha"
+  },
+  "empty": "Nenhum usuário encontrado",
+  "roles": {
+    "admin": "Administrador",
+    "operator": "Operador",
+    "viewer": "Visualizador"
+  }
+}

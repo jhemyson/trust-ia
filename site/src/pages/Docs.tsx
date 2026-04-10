@@ -112,27 +112,27 @@ export default function Docs() {
       .filter((s) => s.children.length > 0) ?? [];
 
   return (
-    <div className="min-h-screen bg-[#0d1117] text-[#e6edf3] flex">
+    <div className="min-h-screen bg-[#111111] text-[#D0D0D0] flex">
       {/* Mobile sidebar toggle */}
       <button
         onClick={() => setSidebarOpen(!sidebarOpen)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-lg bg-[#161b22] border border-[#30363d] text-[#8b949e] hover:text-white"
+        className="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-lg bg-[#1A1A1A] border border-[#30363d] text-[#888888] hover:text-white"
       >
         {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
       </button>
 
       {/* Sidebar */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 h-screen w-72 bg-[#0d1117] border-r border-[#21262d] flex flex-col z-40 transition-transform lg:translate-x-0 ${
+        className={`fixed lg:sticky top-0 left-0 h-screen w-72 bg-[#111111] border-r border-[#2a2a2a] flex flex-col z-40 transition-transform lg:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="p-4 border-b border-[#21262d]">
-          <a href="/" className="flex items-center gap-2 text-[#00FFA7] font-semibold text-sm mb-4 hover:underline">
+        <div className="p-4 border-b border-[#2a2a2a]">
+          <a href="/" className="flex items-center gap-2 text-[#D1F541] font-semibold text-sm mb-4 hover:underline">
             <ArrowLeft className="w-4 h-4" /> Back to Home
           </a>
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-[#00FFA7]" /> Documentation
+            <BookOpen className="w-5 h-5 text-[#D1F541]" /> Documentation
           </h2>
           <div className="mt-3 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#484f58]" />
@@ -141,7 +141,7 @@ export default function Docs() {
               placeholder="Search docs..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 bg-[#161b22] border border-[#30363d] rounded-lg text-sm text-[#e6edf3] placeholder-[#484f58] focus:outline-none focus:border-[#00FFA7]"
+              className="w-full pl-9 pr-3 py-2 bg-[#1A1A1A] border border-[#30363d] rounded-lg text-sm text-[#D0D0D0] placeholder-[#484f58] focus:outline-none focus:border-[#D1F541]"
             />
           </div>
         </div>
@@ -149,7 +149,7 @@ export default function Docs() {
         <nav className="flex-1 overflow-y-auto p-3 space-y-4">
           {filteredSections.map((section) => (
             <div key={section.slug}>
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#8b949e] uppercase tracking-wider px-2 mb-1">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#888888] uppercase tracking-wider px-2 mb-1">
                 {SECTION_ICONS[section.slug] || <FileText className="w-4 h-4" />}
                 {section.title}
               </div>
@@ -165,8 +165,8 @@ export default function Docs() {
                       }}
                       className={`block px-3 py-1.5 rounded text-sm transition-colors ${
                         currentSlug === child.slug
-                          ? "bg-[#00FFA7]/10 text-[#00FFA7] font-medium"
-                          : "text-[#8b949e] hover:text-[#e6edf3] hover:bg-[#161b22]"
+                          ? "bg-[#D1F541]/10 text-[#D1F541] font-medium"
+                          : "text-[#888888] hover:text-[#D0D0D0] hover:bg-[#1A1A1A]"
                       }`}
                     >
                       {child.title}
@@ -178,10 +178,10 @@ export default function Docs() {
           ))}
         </nav>
 
-        <div className="p-4 border-t border-[#21262d] text-xs text-[#484f58]">
+        <div className="p-4 border-t border-[#2a2a2a] text-xs text-[#484f58]">
           <a
             href="/docs/llms-full.txt"
-            className="flex items-center gap-1 hover:text-[#00FFA7] transition-colors"
+            className="flex items-center gap-1 hover:text-[#D1F541] transition-colors"
           >
             <FileText className="w-3 h-3" /> llms-full.txt
           </a>

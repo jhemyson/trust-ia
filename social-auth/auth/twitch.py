@@ -18,17 +18,17 @@ def connect():
 
     if not client_id:
         return """
-        <html><body style="background:#0C111D;color:#F9FAFB;font-family:Inter,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div style="background:#182230;border:1px solid #344054;border-radius:12px;padding:40px;max-width:500px;width:100%;">
-            <h2 style="color:#00FFA7;">Twitch — Adicionar Conta</h2>
+        <html><body style="background:#111111;color:#FFFFFF;font-family:Inter,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;">
+        <div style="background:#1A1A1A;border:1px solid #2a2a2a;border-radius:12px;padding:40px;max-width:500px;width:100%;">
+            <h2 style="color:#D1F541;">Twitch — Adicionar Conta</h2>
             <form action="/save/twitch" method="POST">
-                <input name="label" type="text" placeholder="Nome da conta (ex: Evolution)" style="width:100%;padding:12px;background:#0C111D;border:1px solid #344054;border-radius:8px;color:#F9FAFB;font-size:14px;margin-bottom:12px;">
-                <input name="client_id" type="text" placeholder="Client ID" style="width:100%;padding:12px;background:#0C111D;border:1px solid #344054;border-radius:8px;color:#F9FAFB;font-size:14px;margin-bottom:12px;">
-                <input name="client_secret" type="password" placeholder="Client Secret" style="width:100%;padding:12px;background:#0C111D;border:1px solid #344054;border-radius:8px;color:#F9FAFB;font-size:14px;margin-bottom:12px;">
-                <input name="broadcaster_id" type="text" placeholder="Broadcaster ID (opcional)" style="width:100%;padding:12px;background:#0C111D;border:1px solid #344054;border-radius:8px;color:#F9FAFB;font-size:14px;margin-bottom:20px;">
-                <button type="submit" style="width:100%;padding:12px;background:#00FFA7;color:#0C111D;border:none;border-radius:8px;font-weight:700;cursor:pointer;">Salvar e gerar Token</button>
+                <input name="label" type="text" placeholder="Nome da conta (ex: Evolution)" style="width:100%;padding:12px;background:#111111;border:1px solid #2a2a2a;border-radius:8px;color:#FFFFFF;font-size:14px;margin-bottom:12px;">
+                <input name="client_id" type="text" placeholder="Client ID" style="width:100%;padding:12px;background:#111111;border:1px solid #2a2a2a;border-radius:8px;color:#FFFFFF;font-size:14px;margin-bottom:12px;">
+                <input name="client_secret" type="password" placeholder="Client Secret" style="width:100%;padding:12px;background:#111111;border:1px solid #2a2a2a;border-radius:8px;color:#FFFFFF;font-size:14px;margin-bottom:12px;">
+                <input name="broadcaster_id" type="text" placeholder="Broadcaster ID (opcional)" style="width:100%;padding:12px;background:#111111;border:1px solid #2a2a2a;border-radius:8px;color:#FFFFFF;font-size:14px;margin-bottom:20px;">
+                <button type="submit" style="width:100%;padding:12px;background:#D1F541;color:#111111;border:none;border-radius:8px;font-weight:700;cursor:pointer;">Salvar e gerar Token</button>
             </form>
-            <a href="/" style="color:#667085;font-size:12px;display:block;text-align:center;margin-top:16px;">Voltar</a>
+            <a href="/" style="color:#888888;font-size:12px;display:block;text-align:center;margin-top:16px;">Voltar</a>
         </div></body></html>
         """
 

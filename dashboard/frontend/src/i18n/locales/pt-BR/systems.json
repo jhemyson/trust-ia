@@ -1,0 +1,62 @@
+{
+  "header": {
+    "title": "Sistemas",
+    "subtitle": "Aplicações e serviços cadastrados"
+  },
+  "actions": {
+    "refresh": "Atualizar",
+    "addSystem": "Adicionar Sistema",
+    "open": "Abrir",
+    "update": "Atualizar",
+    "stop": "Parar",
+    "start": "Iniciar",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "back": "Voltar",
+    "openInNewTab": "Abrir em nova aba",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "saving": "Salvando...",
+    "addSystemSubmit": "Adicionar Sistema"
+  },
+  "status": {
+    "running": "Rodando",
+    "stopped": "Parado"
+  },
+  "empty": {
+    "message": "Nenhum sistema cadastrado ainda.",
+    "addFirst": "Adicione seu primeiro sistema"
+  },
+  "details": {
+    "container": "Container",
+    "url": "URL"
+  },
+  "modal": {
+    "titleAdd": "Adicionar Sistema",
+    "titleEdit": "Editar Sistema",
+    "fields": {
+      "name": "Nome *",
+      "namePlaceholder": "Meu App",
+      "icon": "Ícone",
+      "description": "Descrição",
+      "descriptionPlaceholder": "O que este sistema faz",
+      "url": "URL",
+      "urlPlaceholder": "http://localhost:3000",
+      "dockerContainer": "Container Docker",
+      "dockerContainerPlaceholder": "meu-container",
+      "type": "Tipo"
+    }
+  },
+  "types": {
+    "docker": "Docker",
+    "external": "URL Externa",
+    "iframe": "Embutido (iframe)"
+  },
+  "confirm": {
+    "delete": "Excluir \"{{name}}\"?"
+  },
+  "errors": {
+    "nameRequired": "Nome é obrigatório",
+    "failed": "Falha"
+  }
+}

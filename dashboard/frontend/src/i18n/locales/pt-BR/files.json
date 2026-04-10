@@ -1,0 +1,12 @@
+{
+  "header": {
+    "title": "Arquivos",
+    "subtitle": "Navegar pelos arquivos do workspace"
+  },
+  "breadcrumb": {
+    "root": "raiz"
+  },
+  "empty": {
+    "label": "Diretório vazio"
+  }
+}

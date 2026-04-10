@@ -1,6 +1,6 @@
 # Core Routines
 
-Core routines are the backbone of the OpenClaude daily loop. They ship with the repo, are hardcoded in `scheduler.py`, and run automatically. Unlike custom routines (which live in `ADWs/routines/custom/` and are configured via `config/routines.yaml`), core routines require zero configuration.
+Core routines are the backbone of the Dvelo IA daily loop. They ship with the repo, are hardcoded in `scheduler.py`, and run automatically. Unlike custom routines (which live in `ADWs/routines/custom/` and are configured via `config/routines.yaml`), core routines require zero configuration.
 
 There are 5 core routines. Together they form a closed loop: **orient in the morning, work during the day, consolidate at night, sync memory, and review weekly**.
 

@@ -1,0 +1,32 @@
+{
+  "header": {
+    "title": "Integrações",
+    "subtitle": "Serviços conectados, APIs e contas sociais"
+  },
+  "stats": {
+    "connected": "Conectadas",
+    "total": "Total de Integrações",
+    "socialAccounts": "Contas Sociais"
+  },
+  "sections": {
+    "apisServices": "APIs e Serviços",
+    "socialAccounts": "Contas Sociais"
+  },
+  "status": {
+    "connected": "Conectado",
+    "notConfigured": "Não configurado",
+    "expiring": "Expira em {{days}}d",
+    "expired": "Expirado",
+    "incomplete": "Incompleto"
+  },
+  "accounts": {
+    "count_one": "{{count}} conta",
+    "count_other": "{{count}} contas",
+    "addAccount": "Adicionar conta",
+    "noAccounts": "Nenhuma conta conectada",
+    "noAccountsHint": "Clique em \"Adicionar conta\" para começar"
+  },
+  "actions": {
+    "remove": "Remover"
+  }
+}

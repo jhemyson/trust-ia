@@ -1,0 +1,84 @@
+{
+  "header": {
+    "title": "Roles & Permissions",
+    "subtitle_one": "{{count}} role configured",
+    "subtitle_other": "{{count}} roles configured"
+  },
+  "actions": {
+    "newRole": "New Role",
+    "editPermissions": "Edit permissions",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "save": "Save Changes",
+    "create": "Create Role",
+    "saving": "Saving..."
+  },
+  "badges": {
+    "builtin": "built-in",
+    "custom": "custom"
+  },
+  "card": {
+    "noDescription": "No description",
+    "permCount_one": "{{count}} perm",
+    "permCount_other": "{{count}} perms"
+  },
+  "modal": {
+    "createTitle": "Create New Role",
+    "editTitle": "Edit: {{name}}"
+  },
+  "form": {
+    "nameLabel": "Name",
+    "namePlaceholder": "e.g. moderator",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Brief description"
+  },
+  "permissions": {
+    "title": "Permissions",
+    "columns": {
+      "resource": "Resource",
+      "all": "All"
+    }
+  },
+  "confirms": {
+    "deleteRole": "Delete role \"{{name}}\"? Users with this role will lose access."
+  },
+  "errors": {
+    "nameRequired": "Name is required",
+    "deleteFailed": "Failed to delete"
+  },
+  "status": {
+    "view": "View",
+    "execute": "Execute",
+    "manage": "Manage"
+  },
+  "builtinNames": {
+    "admin": "admin",
+    "operator": "operator",
+    "viewer": "viewer"
+  },
+  "builtinDescriptions": {
+    "admin": "Full access to all resources",
+    "operator": "Can view and execute, but not manage users or audit",
+    "viewer": "Read-only access to dashboards"
+  },
+  "resources": {
+    "chat": "chat",
+    "services": "services",
+    "systems": "systems",
+    "integrations": "integrations",
+    "reports": "reports",
+    "agents": "agents",
+    "memory": "memory",
+    "skills": "skills",
+    "costs": "costs",
+    "config": "config",
+    "users": "users",
+    "audit": "audit",
+    "files": "files",
+    "templates": "templates",
+    "routines": "routines",
+    "scheduler": "scheduler",
+    "tasks": "tasks",
+    "mempalace": "mempalace"
+  }
+}

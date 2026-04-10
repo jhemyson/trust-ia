@@ -1,4 +1,4 @@
-# Getting Started with OpenClaude
+# Getting Started with Dvelo IA
 
 ## Prerequisites
 
@@ -12,7 +12,7 @@
 ### 1. Quick Install (recommended)
 
 ```bash
-npx @evoapi/open-claude
+npx @evoapi/dvelo-ia
 ```
 
 This downloads and runs the interactive setup wizard automatically.
@@ -20,8 +20,8 @@ This downloads and runs the interactive setup wizard automatically.
 ### Alternative: Manual Clone
 
 ```bash
-git clone https://github.com/EvolutionAPI/open-claude.git
-cd open-claude
+git clone https://github.com/dvelo/dvelo-ia.git
+cd dvelo-ia
 
 # Interactive setup wizard
 make setup

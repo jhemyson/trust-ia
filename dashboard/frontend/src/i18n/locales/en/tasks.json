@@ -1,0 +1,81 @@
+{
+  "header": {
+    "title": "Scheduled Tasks",
+    "subtitle": "One-off scheduled actions"
+  },
+  "filters": {
+    "all": "All",
+    "pending": "Pending",
+    "running": "Running",
+    "completed": "Completed",
+    "failed": "Failed",
+    "taskCount": "{{count}} tasks"
+  },
+  "columns": {
+    "task": "Task",
+    "type": "Type",
+    "agent": "Agent",
+    "scheduled": "Scheduled",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "status": {
+    "pending": "pending",
+    "running": "running",
+    "completed": "completed",
+    "failed": "failed",
+    "cancelled": "cancelled"
+  },
+  "empty": {
+    "noTasks": "No scheduled tasks yet",
+    "createFirst": "Create your first task"
+  },
+  "actions": {
+    "refresh": "Refresh",
+    "newTask": "New Task",
+    "runNow": "Run Now",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "viewResult": "View Result",
+    "delete": "Delete",
+    "retry": "Retry",
+    "saving": "Saving...",
+    "update": "Update",
+    "schedule": "Schedule"
+  },
+  "confirms": {
+    "cancelTask": "Cancel this task?",
+    "deleteTask": "Delete this task permanently?"
+  },
+  "modal": {
+    "titleCreate": "New Scheduled Task",
+    "titleEdit": "Edit Task"
+  },
+  "form": {
+    "name": "Name",
+    "namePlaceholder": "e.g. Post LinkedIn about Summit",
+    "description": "Description",
+    "descriptionPlaceholder": "Optional context",
+    "type": "Type",
+    "agent": "Agent",
+    "noAgent": "None",
+    "payloadLabelSkill": "Skill name + args",
+    "payloadLabelPrompt": "Prompt text",
+    "payloadLabelScript": "Script path (relative to ADWs/routines/)",
+    "payloadPlaceholderSkill": "social-post-writer LinkedIn post about...",
+    "payloadPlaceholderPrompt": "Generate a summary of...",
+    "payloadPlaceholderScript": "custom/my_script.py",
+    "scheduledAt": "Scheduled At"
+  },
+  "typeOptions": {
+    "skill": "Skill",
+    "prompt": "Prompt",
+    "script": "Script"
+  },
+  "result": {
+    "payload": "Payload",
+    "result": "Result",
+    "error": "Error",
+    "completedAt": "{{status}} at {{date}}"
+  }
+}

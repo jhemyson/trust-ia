@@ -112,7 +112,7 @@ These are populated automatically when you connect accounts through the dashboar
 
 ## Required vs Optional
 
-**No variable is strictly required** -- OpenClaude works with whatever integrations you enable. But specific routines need their corresponding keys:
+**No variable is strictly required** -- Dvelo IA works with whatever integrations you enable. But specific routines need their corresponding keys:
 
 | Routine | Required Variables |
 |---------|-------------------|

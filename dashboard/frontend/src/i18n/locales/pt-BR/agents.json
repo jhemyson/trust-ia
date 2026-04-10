@@ -1,0 +1,43 @@
+{
+  "header": {
+    "title": "Agentes",
+    "subtitle": "Agentes de IA gerenciando seu workspace"
+  },
+  "stats": {
+    "active": "ativos",
+    "totalMemories": "memórias no total",
+    "core": "principais",
+    "custom": "personalizados"
+  },
+  "empty": {
+    "title": "Nenhum agente encontrado",
+    "hint": "Adicione arquivos de agentes em .claude/agents/ para começar"
+  },
+  "badges": {
+    "running": "Em execução",
+    "custom": "personalizado",
+    "core": "principal"
+  },
+  "card": {
+    "noDescription": "Nenhuma descrição disponível."
+  },
+  "labels": {
+    "projects": "Projetos",
+    "operations": "Operações",
+    "finance": "Financeiro",
+    "personal": "Pessoal",
+    "courses": "Cursos",
+    "sales": "Vendas",
+    "socialMedia": "Redes Sociais",
+    "community": "Comunidade",
+    "strategy": "Estratégia",
+    "knowledge": "Conhecimento",
+    "marketing": "Marketing",
+    "hrPeople": "RH / Pessoas",
+    "customerSuccess": "Sucesso do Cliente",
+    "legal": "Jurídico",
+    "product": "Produto",
+    "dataBi": "Dados / BI",
+    "agent": "Agente"
+  }
+}

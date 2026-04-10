@@ -1,0 +1,60 @@
+{
+  "header": {
+    "title": "User Management",
+    "count_one": "{{count}} user",
+    "count_other": "{{count}} users"
+  },
+  "actions": {
+    "addUser": "Add User",
+    "edit": "Edit",
+    "deactivate": "Deactivate",
+    "cancel": "Cancel",
+    "saving": "Saving...",
+    "saveChanges": "Save Changes",
+    "createUser": "Create User"
+  },
+  "columns": {
+    "user": "User",
+    "email": "Email",
+    "role": "Role",
+    "status": "Status",
+    "lastLogin": "Last Login",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "never": "Never",
+    "justNow": "Just now",
+    "minutesAgo": "{{count}}m ago",
+    "hoursAgo": "{{count}}h ago",
+    "daysAgo": "{{count}}d ago",
+    "weeksAgo": "{{count}}w ago"
+  },
+  "modal": {
+    "editTitle": "Edit User",
+    "createTitle": "Create User"
+  },
+  "form": {
+    "username": "Username",
+    "email": "Email",
+    "displayName": "Display Name",
+    "password": "Password",
+    "passwordHint": "(leave blank to keep current)",
+    "role": "Role"
+  },
+  "confirms": {
+    "deactivate": "Deactivate user \"{{username}}\"?"
+  },
+  "errors": {
+    "usernameRequired": "Username is required",
+    "passwordMinLength": "Password must be at least 6 characters",
+    "failed": "Failed"
+  },
+  "empty": "No users found",
+  "roles": {
+    "admin": "Admin",
+    "operator": "Operator",
+    "viewer": "Viewer"
+  }
+}

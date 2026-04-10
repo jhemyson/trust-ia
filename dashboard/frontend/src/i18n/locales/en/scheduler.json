@@ -1,0 +1,83 @@
+{
+  "header": {
+    "title": "Services & Scheduler",
+    "subtitle": "Background services and scheduled routines",
+    "refresh": "Refresh"
+  },
+  "sections": {
+    "backgroundServices": "Background Services",
+    "channels": "Channels",
+    "scheduledRoutines": "Scheduled Routines"
+  },
+  "status": {
+    "running": "Running",
+    "stopped": "Stopped"
+  },
+  "actions": {
+    "logs": "Logs",
+    "stop": "Stop",
+    "start": "Start",
+    "close": "Close"
+  },
+  "terminal": {
+    "logsTitle": "Logs",
+    "noOutput": "No output yet. Waiting for logs...",
+    "autoRefresh": "Auto-refresh every 3s — Showing last 100 lines",
+    "failedToFetch": "Failed to fetch logs"
+  },
+  "columns": {
+    "task": "Task",
+    "schedule": "Schedule",
+    "agent": "Agent",
+    "script": "Script"
+  },
+  "badges": {
+    "custom": "custom",
+    "core": "core",
+    "systematic": "systematic"
+  },
+  "services": {
+    "scheduler": {
+      "name": "Scheduler",
+      "description": "Automated routines (daily, weekly, monthly) — runs with dashboard"
+    },
+    "telegram": {
+      "name": "Telegram Bot",
+      "description": "Telegram Channel — receives and responds to messages via Claude"
+    },
+    "discord-channel": {
+      "name": "Discord Channel",
+      "description": "Discord Channel — bidirectional chat bridge with Claude Code"
+    },
+    "imessage": {
+      "name": "iMessage Channel",
+      "description": "iMessage Channel — chat with Claude via Messages (macOS)"
+    },
+    "dashboard": {
+      "name": "Dashboard App",
+      "description": "This dashboard (React + Flask)"
+    }
+  },
+  "routines": {
+    "good_morning": "Good Morning",
+    "end_of_day": "End of Day",
+    "memory_sync": "Memory Sync",
+    "memory_lint": "Memory Lint",
+    "weekly_review": "Weekly Review"
+  },
+  "schedule": {
+    "daily": "daily",
+    "everyMin": "every {{n}} min",
+    "everyHour": "every {{n}} h",
+    "at": "@",
+    "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    }
+  }
+}

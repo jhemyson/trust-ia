@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
+import i18next from 'i18next'
 import { Plus, X, MessageSquare, TerminalIcon } from 'lucide-react'
 import { Terminal } from '@xterm/xterm'
 import { FitAddon } from '@xterm/addon-fit'
@@ -44,7 +46,7 @@ function connectWs(tabId: string) {
   }
 
   ws.onclose = () => {
-    state.terminal.write('\r\n\x1b[33m[Reconnecting...]\x1b[0m\r\n')
+    state.terminal.write(`\r\n\x1b[33m[${i18next.t('chat:terminal.reconnecting')}]\x1b[0m\r\n`)
     setTimeout(() => { if (termStore[tabId]) connectWs(tabId) }, 3000)
   }
 
@@ -67,13 +69,13 @@ function createTerminal(tabId: string): typeof termStore[string] {
 
   const term = new Terminal({
     theme: {
-      background: '#0a0f1a', foreground: '#D0D5DD', cursor: '#00FFA7',
-      cursorAccent: '#0a0f1a', selectionBackground: '#00FFA744',
-      black: '#0C111D', red: '#F04438', green: '#00FFA7', yellow: '#F79009',
-      blue: '#2E90FA', magenta: '#8133AA', cyan: '#00C681', white: '#F9FAFB',
-      brightBlack: '#667085', brightRed: '#F04438', brightGreen: '#00FFA7',
-      brightYellow: '#F79009', brightBlue: '#2E90FA', brightMagenta: '#8133AA',
-      brightCyan: '#00C681', brightWhite: '#FFFFFF',
+      background: '#0a0a0a', foreground: '#D0D0D0', cursor: '#D1F541',
+      cursorAccent: '#0a0a0a', selectionBackground: '#D1F54144',
+      black: '#111111', red: '#E74C3C', green: '#D1F541', yellow: '#E67E22',
+      blue: '#3498DB', magenta: '#D1F541', cyan: '#2ECC71', white: '#FFFFFF',
+      brightBlack: '#888888', brightRed: '#E74C3C', brightGreen: '#D1F541',
+      brightYellow: '#E67E22', brightBlue: '#3498DB', brightMagenta: '#D1F541',
+      brightCyan: '#2ECC71', brightWhite: '#FFFFFF',
     },
     fontFamily: 'JetBrains Mono, Menlo, Monaco, Consolas, monospace',
     fontSize: 13, lineHeight: 1.4, cursorBlink: true, cursorStyle: 'bar', scrollback: 10000,
@@ -94,6 +96,7 @@ function createTerminal(tabId: string): typeof termStore[string] {
 }
 
 export default function Chat() {
+  const { t } = useTranslation('chat')
   const [tabs, setTabs] = useState<Tab[]>(() =>
     Object.keys(termStore).map(id => ({
       id, label: id, type: 'claude' as const, alive: true,
@@ -167,7 +170,7 @@ export default function Chat() {
 
       const sid = data.id
       const count = tabs.filter(t => t.type === type).length + 1
-      const label = type === 'claude' ? `Claude ${count}` : `Shell ${count}`
+      const label = type === 'claude' ? t('tab.claudeLabel', { count }) : t('tab.shellLabel', { count })
 
       createTerminal(sid)
       connectWs(sid)
@@ -207,14 +210,14 @@ export default function Chat() {
   return (
     <div className="flex flex-col" style={{ height: '100vh' }}>
       {/* Tab bar */}
-      <div className="flex items-center gap-1 bg-[#0a0f1a] border-b border-[#344054] px-2 py-1 flex-shrink-0">
+      <div className="flex items-center gap-1 bg-[#0a0a0a] border-b border-[#2a2a2a] px-2 py-1 flex-shrink-0">
         {tabs.map(tab => (
           <div
             key={tab.id}
             className={`flex items-center gap-2 px-3 py-1.5 rounded-t-lg text-sm cursor-pointer transition-colors group ${
               activeTab === tab.id
-                ? 'bg-[#182230] text-[#00FFA7] border-t border-l border-r border-[#344054]'
-                : 'text-[#667085] hover:text-[#D0D5DD] hover:bg-white/5'
+                ? 'bg-[#1A1A1A] text-[#D1F541] border-t border-l border-r border-[#2a2a2a]'
+                : 'text-[#888888] hover:text-[#D0D0D0] hover:bg-white/5'
             }`}
             onClick={() => setActiveTab(tab.id)}
           >
@@ -222,24 +225,24 @@ export default function Chat() {
             <span>{tab.label}</span>
             <button
               onClick={(e) => { e.stopPropagation(); removeTab(tab.id) }}
-              className="ml-1 p-0.5 rounded hover:bg-white/10 text-[#667085] hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all"
+              className="ml-1 p-0.5 rounded hover:bg-white/10 text-[#888888] hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all"
             >
               <X size={10} />
             </button>
           </div>
         ))}
         <div className="flex items-center gap-1 ml-2">
-          <button onClick={() => addTab('claude')} className="flex items-center gap-1 px-2 py-1 rounded text-xs text-[#667085] hover:text-[#00FFA7] hover:bg-white/5 transition-colors">
-            <Plus size={12} /> Claude
+          <button onClick={() => addTab('claude')} className="flex items-center gap-1 px-2 py-1 rounded text-xs text-[#888888] hover:text-[#D1F541] hover:bg-white/5 transition-colors">
+            <Plus size={12} /> {t('actions.newClaude')}
           </button>
-          <button onClick={() => addTab('shell')} className="flex items-center gap-1 px-2 py-1 rounded text-xs text-[#667085] hover:text-[#D0D5DD] hover:bg-white/5 transition-colors">
-            <Plus size={12} /> Shell
+          <button onClick={() => addTab('shell')} className="flex items-center gap-1 px-2 py-1 rounded text-xs text-[#888888] hover:text-[#D0D0D0] hover:bg-white/5 transition-colors">
+            <Plus size={12} /> {t('actions.newShell')}
           </button>
         </div>
       </div>
 
       {/* Terminal wrapper — all terminal divs live here permanently */}
-      <div ref={wrapperRef} className="flex-1 bg-[#0a0f1a]" style={{ minHeight: 0 }} />
+      <div ref={wrapperRef} className="flex-1 bg-[#0a0a0a]" style={{ minHeight: 0 }} />
     </div>
   )
 }

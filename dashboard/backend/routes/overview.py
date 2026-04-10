@@ -62,9 +62,9 @@ def _build_overview_metrics(raw_metrics: dict, integration_count: int) -> list[d
     skills_count = len([d for d in (WORKSPACE / ".claude" / "skills").iterdir() if d.is_dir()]) if (WORKSPACE / ".claude" / "skills").is_dir() else 0
 
     return [
-        {"label": "Routines Executed", "value": total_runs, "delta": f"{success_rate}% success", "deltaType": "up" if success_rate >= 90 else "neutral"},
-        {"label": "Total Cost", "value": f"${total_cost:.2f}", "delta": f"${total_cost / max(total_runs, 1):.2f}/run", "deltaType": "neutral"},
-        {"label": "Agents", "value": agents_count, "delta": f"{skills_count} skills", "deltaType": "neutral"},
+        {"label": "Routines Executed", "value": total_runs, "deltaKey": "metrics.deltaSuccess", "deltaParams": {"rate": success_rate}, "deltaType": "up" if success_rate >= 90 else "neutral"},
+        {"label": "Total Cost", "value": f"${total_cost:.2f}", "deltaKey": "metrics.deltaCostPerRun", "deltaParams": {"cost": f"${total_cost / max(total_runs, 1):.2f}"}, "deltaType": "neutral"},
+        {"label": "Agents", "value": agents_count, "deltaKey": "metrics.deltaSkills", "deltaParams": {"count": skills_count}, "deltaType": "neutral"},
         {"label": "Active Integrations", "value": integration_count},
     ]
 

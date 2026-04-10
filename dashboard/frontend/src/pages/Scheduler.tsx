@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Play, Square, RefreshCw, Terminal, X, Clock } from 'lucide-react'
 import { api } from '../lib/api'
 import StatusDot from '../components/StatusDot'
@@ -23,6 +24,7 @@ interface ScheduledTask {
 }
 
 export default function Scheduler() {
+  const { t } = useTranslation('scheduler')
   const [services, setServices] = useState<Service[]>([])
   const [tasks, setTasks] = useState<ScheduledTask[]>([])
   const [loading, setLoading] = useState(true)
@@ -32,6 +34,53 @@ export default function Scheduler() {
   const [terminalLoading, setTerminalLoading] = useState(false)
   const terminalRef = useRef<HTMLDivElement>(null)
   const pollingRef = useRef<ReturnType<typeof setInterval> | null>(null)
+
+  const tServiceName = (svc: Service) => {
+    const key = `services.${svc.id}.name`
+    const translated = t(key)
+    return translated === key ? svc.name : translated
+  }
+
+  const tServiceDesc = (svc: Service) => {
+    const key = `services.${svc.id}.description`
+    const translated = t(key)
+    return translated === key ? svc.description : translated
+  }
+
+  const tRoutineName = (task: ScheduledTask) => {
+    if (task.custom) return task.name
+    const scriptKey = (task.script || '').replace('custom/', '').replace('.py', '')
+    const key = `routines.${scriptKey}`
+    const translated = t(key)
+    return translated === key ? task.name : translated
+  }
+
+  const tSchedule = (raw: string) => {
+    if (!raw) return raw
+    const days: Record<string, string> = {
+      Monday: t('schedule.days.monday'),
+      Tuesday: t('schedule.days.tuesday'),
+      Wednesday: t('schedule.days.wednesday'),
+      Thursday: t('schedule.days.thursday'),
+      Friday: t('schedule.days.friday'),
+      Saturday: t('schedule.days.saturday'),
+      Sunday: t('schedule.days.sunday'),
+    }
+    let out = raw
+    // Weekday prefix
+    for (const [en, pt] of Object.entries(days)) {
+      if (out.startsWith(en)) { out = out.replace(en, pt); break }
+    }
+    // Frequency patterns
+    out = out.replace(/^daily/, t('schedule.daily'))
+    const mMin = out.match(/^every (\d+) min/)
+    if (mMin) out = out.replace(mMin[0], t('schedule.everyMin', { n: mMin[1] }))
+    const mHour = out.match(/^every (\d+) hour/)
+    if (mHour) out = out.replace(mHour[0], t('schedule.everyHour', { n: mHour[1] }))
+    // @ separator → "às"
+    out = out.replace(' @ ', ` ${t('schedule.at')} `)
+    return out
+  }
 
   const fetchData = () => {
     Promise.all([
@@ -86,7 +135,7 @@ export default function Scheduler() {
         }
       }, 50)
     } catch {
-      setTerminalLines(['Failed to fetch logs'])
+      setTerminalLines([t('terminal.failedToFetch')])
     }
     setTerminalLoading(false)
   }
@@ -99,7 +148,7 @@ export default function Scheduler() {
     return (
       <div>
         <div className="mb-8">
-          <h1 className="text-2xl font-bold text-[#e6edf3]">Services & Scheduler</h1>
+          <h1 className="text-2xl font-bold text-[#D0D0D0]">{t('header.title')}</h1>
         </div>
         <div className="space-y-3">
           {[...Array(3)].map((_, i) => <div key={i} className="skeleton h-24 rounded-xl" />)}
@@ -112,19 +161,19 @@ export default function Scheduler() {
     <div>
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#161b22] border border-[#21262d] flex items-center justify-center">
-            <Clock size={20} className="text-[#00FFA7]" />
+          <div className="w-10 h-10 rounded-xl bg-[#1A1A1A] border border-[#2a2a2a] flex items-center justify-center">
+            <Clock size={20} className="text-[#D1F541]" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-[#e6edf3]">Services & Scheduler</h1>
-            <p className="text-[#667085] mt-0.5 text-sm">Background services and scheduled routines</p>
+            <h1 className="text-2xl font-bold text-[#D0D0D0]">{t('header.title')}</h1>
+            <p className="text-[#888888] mt-0.5 text-sm">{t('header.subtitle')}</p>
           </div>
         </div>
         <button
           onClick={() => { setLoading(true); fetchData() }}
-          className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#21262d] bg-[#161b22] text-[#667085] hover:text-[#00FFA7] hover:border-[#00FFA7]/30 transition-colors"
+          className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#2a2a2a] bg-[#1A1A1A] text-[#888888] hover:text-[#D1F541] hover:border-[#D1F541]/30 transition-colors"
         >
-          <RefreshCw size={16} /> Refresh
+          <RefreshCw size={16} /> {t('header.refresh')}
         </button>
       </div>
 
@@ -136,36 +185,36 @@ export default function Scheduler() {
         if (sectionServices.length === 0) return null
         return (
           <div key={section}>
-            <h2 className="text-base font-semibold text-[#e6edf3] mb-3">
-              {section === 'service' ? 'Background Services' : 'Channels'}
+            <h2 className="text-base font-semibold text-[#D0D0D0] mb-3">
+              {section === 'service' ? t('sections.backgroundServices') : t('sections.channels')}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mb-10">
               {sectionServices.map((svc) => (
-                <div key={svc.name} className="bg-[#161b22] border border-[#21262d] rounded-xl p-5 hover:border-[#00FFA7]/30 transition-all">
+                <div key={svc.name} className="bg-[#1A1A1A] border border-[#2a2a2a] rounded-xl p-5 hover:border-[#D1F541]/30 transition-all">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2.5">
                       <StatusDot status={svc.running ? 'ok' : 'error'} />
-                      <h3 className="font-semibold text-[#e6edf3] text-sm">{svc.name}</h3>
+                      <h3 className="font-semibold text-[#D0D0D0] text-sm">{tServiceName(svc)}</h3>
                     </div>
                     <span className={`inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full ${
                       svc.running
-                        ? 'bg-[#00FFA7]/10 text-[#00FFA7] border border-[#00FFA7]/20'
+                        ? 'bg-[#D1F541]/10 text-[#D1F541] border border-[#D1F541]/20'
                         : 'bg-red-500/10 text-red-400 border border-red-500/20'
                     }`}>
-                      <span className={`w-1.5 h-1.5 rounded-full ${svc.running ? 'bg-[#00FFA7] animate-pulse' : 'bg-red-400'}`} />
-                      {svc.running ? 'Running' : 'Stopped'}
+                      <span className={`w-1.5 h-1.5 rounded-full ${svc.running ? 'bg-[#D1F541] animate-pulse' : 'bg-red-400'}`} />
+                      {svc.running ? t('status.running') : t('status.stopped')}
                     </span>
                   </div>
-                  <p className="text-xs text-[#667085] mb-4">{svc.description}</p>
+                  <p className="text-xs text-[#888888] mb-4">{tServiceDesc(svc)}</p>
                   <div className="flex items-center justify-between gap-2">
-                    <code className="text-[11px] text-[#e6edf3] bg-[#0d1117] border border-[#21262d] px-2 py-1 rounded font-mono truncate">{svc.command}</code>
+                    <code className="text-[11px] text-[#D0D0D0] bg-[#111111] border border-[#2a2a2a] px-2 py-1 rounded font-mono truncate">{svc.command}</code>
                     <div className="flex items-center gap-2 shrink-0">
                       {svc.running && svc.id !== 'dashboard' && (
                         <button
                           onClick={() => openTerminal(svc.id)}
-                          className="flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg border border-[#21262d] bg-[#0d1117] text-[#667085] hover:text-[#00FFA7] hover:border-[#00FFA7]/30 transition-colors"
+                          className="flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg border border-[#2a2a2a] bg-[#111111] text-[#888888] hover:text-[#D1F541] hover:border-[#D1F541]/30 transition-colors"
                         >
-                          <Terminal size={12} /> Logs
+                          <Terminal size={12} /> {t('actions.logs')}
                         </button>
                       )}
                       {svc.id !== 'dashboard' && svc.id !== 'scheduler' && (
@@ -175,15 +224,15 @@ export default function Scheduler() {
                           className={`flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg border transition-colors ${
                             svc.running
                               ? 'bg-red-500/10 text-red-400 hover:bg-red-500/20 border-red-500/20'
-                              : 'bg-[#00FFA7]/10 text-[#00FFA7] hover:bg-[#00FFA7]/20 border-[#00FFA7]/20'
+                              : 'bg-[#D1F541]/10 text-[#D1F541] hover:bg-[#D1F541]/20 border-[#D1F541]/20'
                           } ${actionLoading === svc.id ? 'opacity-50' : ''}`}
                         >
                           {actionLoading === svc.id ? (
                             <RefreshCw size={12} className="animate-spin" />
                           ) : svc.running ? (
-                            <><Square size={12} /> Stop</>
+                            <><Square size={12} /> {t('actions.stop')}</>
                           ) : (
-                            <><Play size={12} /> Start</>
+                            <><Play size={12} /> {t('actions.start')}</>
                           )}
                         </button>
                       )}
@@ -199,27 +248,27 @@ export default function Scheduler() {
       {/* Terminal Viewer */}
       {terminalService && (
         <div className="mb-10">
-          <div className="bg-[#0d1117] border border-[#21262d] rounded-xl overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-3 bg-black/30 border-b border-[#21262d]">
+          <div className="bg-[#111111] border border-[#2a2a2a] rounded-xl overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-3 bg-black/30 border-b border-[#2a2a2a]">
               <div className="flex items-center gap-2">
-                <Terminal size={14} className="text-[#00FFA7]" />
-                <span className="text-sm font-medium text-[#e6edf3]">
-                  {services.find(s => s.id === terminalService)?.name || terminalService} — Logs
+                <Terminal size={14} className="text-[#D1F541]" />
+                <span className="text-sm font-medium text-[#D0D0D0]">
+                  {(() => { const s = services.find(s => s.id === terminalService); return s ? tServiceName(s) : terminalService })()} — {t('terminal.logsTitle')}
                 </span>
-                {terminalLoading && <RefreshCw size={12} className="text-[#667085] animate-spin" />}
+                {terminalLoading && <RefreshCw size={12} className="text-[#888888] animate-spin" />}
               </div>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => fetchLogs(terminalService)}
-                  className="p-1.5 rounded-lg hover:bg-white/5 text-[#667085] hover:text-[#e6edf3] transition-colors"
-                  title="Refresh"
+                  className="p-1.5 rounded-lg hover:bg-white/5 text-[#888888] hover:text-[#D0D0D0] transition-colors"
+                  title={t('header.refresh')}
                 >
                   <RefreshCw size={14} />
                 </button>
                 <button
                   onClick={closeTerminal}
-                  className="p-1.5 rounded-lg hover:bg-white/5 text-[#667085] hover:text-red-400 transition-colors"
-                  title="Close"
+                  className="p-1.5 rounded-lg hover:bg-white/5 text-[#888888] hover:text-red-400 transition-colors"
+                  title={t('actions.close')}
                 >
                   <X size={14} />
                 </button>
@@ -227,7 +276,7 @@ export default function Scheduler() {
             </div>
             <div
               ref={terminalRef}
-              className="p-4 font-mono text-xs leading-5 text-[#e6edf3] overflow-y-auto"
+              className="p-4 font-mono text-xs leading-5 text-[#D0D0D0] overflow-y-auto"
               style={{ maxHeight: '400px', minHeight: '200px' }}
             >
               {terminalLines.length > 0 ? (
@@ -237,11 +286,11 @@ export default function Scheduler() {
                   </div>
                 ))
               ) : (
-                <div className="text-[#667085] italic">No output yet. Waiting for logs...</div>
+                <div className="text-[#888888] italic">{t('terminal.noOutput')}</div>
               )}
             </div>
-            <div className="px-4 py-2 bg-black/20 border-t border-[#21262d] text-[10px] text-[#667085]">
-              Auto-refresh every 3s — Showing last 100 lines
+            <div className="px-4 py-2 bg-black/20 border-t border-[#2a2a2a] text-[10px] text-[#888888]">
+              {t('terminal.autoRefresh')}
             </div>
           </div>
         </div>
@@ -249,49 +298,49 @@ export default function Scheduler() {
 
       {/* Scheduled Tasks */}
       <div className="flex items-center gap-3 mb-3">
-        <h2 className="text-base font-semibold text-[#e6edf3]">Scheduled Routines</h2>
-        <span className="text-[11px] font-medium text-[#667085] bg-[#21262d] px-2 py-0.5 rounded-full">{tasks.length}</span>
+        <h2 className="text-base font-semibold text-[#D0D0D0]">{t('sections.scheduledRoutines')}</h2>
+        <span className="text-[11px] font-medium text-[#888888] bg-[#2a2a2a] px-2 py-0.5 rounded-full">{tasks.length}</span>
       </div>
-      <div className="bg-[#161b22] border border-[#21262d] rounded-xl overflow-hidden">
+      <div className="bg-[#1A1A1A] border border-[#2a2a2a] rounded-xl overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-[#667085] text-xs uppercase tracking-wider bg-[#0d1117]/50 border-b border-[#21262d]">
-              <th className="text-left p-4 font-medium">Task</th>
-              <th className="text-left p-4 font-medium">Schedule</th>
-              <th className="text-left p-4 font-medium">Agent</th>
-              <th className="text-left p-4 font-medium">Script</th>
+            <tr className="text-[#888888] text-xs uppercase tracking-wider bg-[#111111]/50 border-b border-[#2a2a2a]">
+              <th className="text-left p-4 font-medium">{t('columns.task')}</th>
+              <th className="text-left p-4 font-medium">{t('columns.schedule')}</th>
+              <th className="text-left p-4 font-medium">{t('columns.agent')}</th>
+              <th className="text-left p-4 font-medium">{t('columns.script')}</th>
             </tr>
           </thead>
           <tbody>
             {tasks.map((task, i) => (
-              <tr key={i} className="border-t border-[#21262d]/50 hover:bg-white/[0.02] transition-colors">
-                <td className="p-4 text-[#e6edf3] font-medium">
+              <tr key={i} className="border-t border-[#2a2a2a]/50 hover:bg-white/[0.02] transition-colors">
+                <td className="p-4 text-[#D0D0D0] font-medium">
                   <div className="flex items-center gap-2">
-                    {task.name}
+                    {tRoutineName(task)}
                     {task.custom ? (
-                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-full border bg-[#21262d]/60 border-[#21262d] text-[#667085]">custom</span>
+                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-full border bg-[#2a2a2a]/60 border-[#2a2a2a] text-[#888888]">{t('badges.custom')}</span>
                     ) : (
-                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-full border bg-[#00FFA7]/8 border-[#00FFA7]/20 text-[#00FFA7]">core</span>
+                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-full border bg-[#D1F541]/8 border-[#D1F541]/20 text-[#D1F541]">{t('badges.core')}</span>
                     )}
                   </div>
                 </td>
                 <td className="p-4">
-                  <code className="text-[11px] bg-[#0d1117] border border-[#21262d] px-2 py-1 rounded text-[#e6edf3] font-mono">{task.schedule}</code>
+                  <code className="text-[11px] bg-[#111111] border border-[#2a2a2a] px-2 py-1 rounded text-[#D0D0D0] font-mono">{tSchedule(task.schedule)}</code>
                 </td>
                 <td className="p-4">
                   {task.agent === 'system' ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#8b949e]/10 border border-[#8b949e]/20 text-[#8b949e]">
-                      systematic
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#888888]/10 border border-[#888888]/20 text-[#888888]">
+                      {t('badges.systematic')}
                     </span>
                   ) : task.agent ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#00FFA7]/8 border border-[#00FFA7]/20 text-[#00FFA7]">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#D1F541]/8 border border-[#D1F541]/20 text-[#D1F541]">
                       @{task.agent}
                     </span>
                   ) : (
-                    <span className="text-[#667085]">--</span>
+                    <span className="text-[#888888]">--</span>
                   )}
                 </td>
-                <td className="p-4 text-[#667085] text-xs font-mono">{task.script}</td>
+                <td className="p-4 text-[#888888] text-xs font-mono">{task.script}</td>
               </tr>
             ))}
           </tbody>

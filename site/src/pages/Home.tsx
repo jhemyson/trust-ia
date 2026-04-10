@@ -79,7 +79,7 @@ export default function Home() {
         <div className="absolute top-0 inset-x-0 h-[500px] bg-gradient-to-b from-primary/10 to-transparent opacity-30 blur-3xl"></div>
         <div className="absolute top-1/4 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
         <div className="absolute top-2/4 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/10 to-transparent"></div>
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#34405422_1px,transparent_1px),linear-gradient(to_bottom,#34405422_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#2a2a2a22_1px,transparent_1px),linear-gradient(to_bottom,#2a2a2a22_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
       </div>
 
       {/* Lightbox Modal */}
@@ -129,7 +129,7 @@ export default function Home() {
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium" data-testid="link-github">GitHub</a>
             <a href={DOCS_URL} className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium" data-testid="link-docs">Docs</a>
             <Button
-              className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold shadow-[0_0_15px_rgba(0,255,167,0.3)]"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold shadow-[0_0_15px_rgba(209, 245, 65,0.3)]"
               onClick={() => scrollTo("quickstart")}
               data-testid="button-get-started-nav"
             >
@@ -199,7 +199,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
               <Button
                 size="lg"
-                className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-lg px-8 h-14 shadow-[0_0_20px_rgba(0,255,167,0.4)]"
+                className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-lg px-8 h-14 shadow-[0_0_20px_rgba(209, 245, 65,0.4)]"
                 onClick={() => scrollTo("quickstart")}
                 data-testid="button-get-started-hero"
               >
@@ -227,7 +227,7 @@ export default function Home() {
                 <div className="text-emerald-400 mt-2">&#10003; Claude Code CLI detected</div>
                 <div className="text-emerald-400">&#10003; Dependencies installed</div>
                 <div className="text-emerald-400">&#10003; Dashboard built</div>
-                <div className="text-blue-400 mt-2 font-bold">&#8594; Open http://localhost:8080</div>
+                <div className="text-[#3498DB] mt-2 font-bold">&#8594; Open http://localhost:8080</div>
                 <div className="w-2 h-4 bg-primary animate-pulse mt-2"></div>
               </div>
             </div>
@@ -251,7 +251,7 @@ export default function Home() {
               ].map((item, i) => (
                 <div
                   key={i}
-                  className="group relative rounded-xl border border-border bg-card overflow-hidden shadow-lg transition-all hover:border-primary/50 hover:shadow-[0_0_30px_rgba(0,255,167,0.1)] cursor-pointer"
+                  className="group relative rounded-xl border border-border bg-card overflow-hidden shadow-lg transition-all hover:border-primary/50 hover:shadow-[0_0_30px_rgba(209, 245, 65,0.1)] cursor-pointer"
                   onClick={() => setLightboxImg(item.img)}
                   data-testid={`screenshot-${i}`}
                 >
@@ -319,7 +319,7 @@ export default function Home() {
                 { icon: Shield, title: "Full Control", desc: "No vendor lock-in, no API intermediaries. Claude Code CLI runs locally on your machine. Your data never leaves your infrastructure." },
               ].map((item, i) => (
                 <div key={i} className="group relative p-6 rounded-xl border border-border bg-card/50 hover:bg-card hover:border-primary/30 transition-all">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center mb-4 group-hover:shadow-[0_0_15px_rgba(0,255,167,0.2)] transition-shadow">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center mb-4 group-hover:shadow-[0_0_15px_rgba(209, 245, 65,0.2)] transition-shadow">
                     <item.icon className="w-6 h-6 text-primary" />
                   </div>
                   <h3 className="text-lg font-bold mb-2">{item.title}</h3>
@@ -346,7 +346,7 @@ export default function Home() {
                 { step: 3, title: "Use Your Agents", code: "Say 'good morning'", desc: "Your AI team takes over your routines" },
               ].map((item, i) => (
                 <div key={i} className="flex-1 flex flex-col items-center text-center relative z-10">
-                  <div className="w-24 h-24 rounded-full bg-card border-2 border-primary/50 flex items-center justify-center text-3xl font-bold text-primary mb-6 shadow-[0_0_20px_rgba(0,255,167,0.2)]">
+                  <div className="w-24 h-24 rounded-full bg-card border-2 border-primary/50 flex items-center justify-center text-3xl font-bold text-primary mb-6 shadow-[0_0_20px_rgba(209, 245, 65,0.2)]">
                     {item.step}
                   </div>
                   <h3 className="text-xl font-bold mb-2">{item.title}</h3>
@@ -373,8 +373,8 @@ export default function Home() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
                 { name: "Clawdia", cmd: "/clawdia", role: "Ops", desc: "agenda, emails, tasks", color: "text-emerald-400" },
-                { name: "Flux", cmd: "/flux", role: "Finance", desc: "Stripe, ERP, cash flow", color: "text-blue-400" },
-                { name: "Atlas", cmd: "/atlas", role: "Projects", desc: "GitHub, Linear, sprints", color: "text-purple-400" },
+                { name: "Flux", cmd: "/flux", role: "Finance", desc: "Stripe, ERP, cash flow", color: "text-[#3498DB]" },
+                { name: "Atlas", cmd: "/atlas", role: "Projects", desc: "GitHub, Linear, sprints", color: "text-[#D1F541]" },
                 { name: "Pulse", cmd: "/pulse", role: "Community", desc: "Discord, WhatsApp", color: "text-pink-400" },
                 { name: "Pixel", cmd: "/pixel", role: "Social", desc: "content, analytics", color: "text-orange-400" },
                 { name: "Sage", cmd: "/sage", role: "Strategy", desc: "OKRs, roadmap", color: "text-cyan-400" },
@@ -414,7 +414,7 @@ export default function Home() {
               <SiGithub className="w-8 h-8 hover:text-white transition-colors" />
               <SiLinear className="w-8 h-8 hover:text-purple-500 transition-colors" />
               <SiDiscord className="w-8 h-8 hover:text-indigo-400 transition-colors" />
-              <SiTelegram className="w-8 h-8 hover:text-blue-400 transition-colors" />
+              <SiTelegram className="w-8 h-8 hover:text-[#3498DB] transition-colors" />
               <SiStripe className="w-8 h-8 hover:text-indigo-500 transition-colors" />
               <SiTodoist className="w-8 h-8 hover:text-red-500 transition-colors" />
               <SiYoutube className="w-8 h-8 hover:text-red-600 transition-colors" />
@@ -422,7 +422,7 @@ export default function Home() {
               <SiFathom className="w-8 h-8 hover:text-blue-600 transition-colors" />
               <SiCanva className="w-8 h-8 hover:text-blue-500 transition-colors" />
               <SiNotion className="w-8 h-8 hover:text-white transition-colors" />
-              <SiObsidian className="w-8 h-8 hover:text-purple-400 transition-colors" />
+              <SiObsidian className="w-8 h-8 hover:text-[#D1F541] transition-colors" />
               <MessageSquare className="w-8 h-8 hover:text-emerald-400 transition-colors" title="Evolution API" />
               <GitBranch className="w-8 h-8 hover:text-emerald-400 transition-colors" title="Evolution Go" />
               <Database className="w-8 h-8 hover:text-emerald-400 transition-colors" title="Evo CRM" />
@@ -476,13 +476,13 @@ export default function Home() {
                 </Button>
               </div>
               <div className="p-6 md:p-8 font-mono text-base md:text-lg leading-loose">
-                <div className="flex gap-3"><span className="text-primary select-none">$</span> <span className="text-gray-300"><span className="text-blue-400">npx</span> @evoapi/open-claude</span></div>
+                <div className="flex gap-3"><span className="text-primary select-none">$</span> <span className="text-gray-300"><span className="text-[#3498DB]">npx</span> @evoapi/open-claude</span></div>
                 <div className="mt-4 text-muted-foreground text-sm"># Or manually: git clone + make setup + make dashboard-app</div>
               </div>
             </div>
 
             <div className="text-center mt-8">
-              <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-lg px-10 h-14 shadow-[0_0_20px_rgba(0,255,167,0.4)]" data-testid="button-get-started-bottom" asChild>
+              <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-lg px-10 h-14 shadow-[0_0_20px_rgba(209, 245, 65,0.4)]" data-testid="button-get-started-bottom" asChild>
                 <a href={GITHUB_URL} target="_blank" rel="noreferrer">
                   Get Started Now
                 </a>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import {
   Folder, FileText, FileCode, FileJson, Table, ScrollText, ImageIcon,
   File, FileCog, Search, ChevronRight, ArrowLeft, FolderOpen,
@@ -47,17 +48,8 @@ function formatSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
-function relativeTime(ts: number): string {
-  const now = Date.now() / 1000
-  const diff = now - ts
-  if (diff < 60) return 'just now'
-  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`
-  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`
-  if (diff < 604800) return `${Math.floor(diff / 86400)}d ago`
-  return new Date(ts * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-}
-
 export default function Reports() {
+  const { t } = useTranslation('reports')
   const { '*': routePath } = useParams()
   const navigate = useNavigate()
   const [tree, setTree] = useState<TreeResponse | null>(null)
@@ -68,6 +60,16 @@ export default function Reports() {
 
   // Determine if we're viewing a file or browsing a directory
   const currentPath = routePath || ''
+
+  function relativeTime(ts: number): string {
+    const now = Date.now() / 1000
+    const diff = now - ts
+    if (diff < 60) return t('time.justNow')
+    if (diff < 3600) return t('time.minutesAgo', { count: Math.floor(diff / 60) })
+    if (diff < 86400) return t('time.hoursAgo', { count: Math.floor(diff / 3600) })
+    if (diff < 604800) return t('time.daysAgo', { count: Math.floor(diff / 86400) })
+    return new Date(ts * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  }
 
   useEffect(() => {
     // Reset view state when path changes
@@ -92,7 +94,7 @@ export default function Reports() {
             setLoading(false)
           })
           .catch(() => {
-            setTree({ items: [], breadcrumbs: [{ name: 'workspace', path: '' }], current_path: '' })
+            setTree({ items: [], breadcrumbs: [{ name: t('breadcrumb.workspace'), path: '' }], current_path: '' })
             setLoading(false)
           })
       })
@@ -117,13 +119,13 @@ export default function Reports() {
     return (
       <div className="max-w-[1400px] mx-auto">
         <div className="mb-6">
-          <button onClick={handleBack} className="text-[#00FFA7] text-sm hover:underline mb-4 inline-flex items-center gap-1">
-            <ArrowLeft size={14} /> Back
+          <button onClick={handleBack} className="text-[#D1F541] text-sm hover:underline mb-4 inline-flex items-center gap-1">
+            <ArrowLeft size={14} /> {t('viewer.back')}
           </button>
-          <h1 className="text-2xl font-bold text-[#e6edf3] tracking-tight">{viewItem.name}</h1>
-          <p className="text-[#667085] text-sm mt-1 font-mono">{currentPath}</p>
+          <h1 className="text-2xl font-bold text-[#D0D0D0] tracking-tight">{viewItem.name}</h1>
+          <p className="text-[#888888] text-sm mt-1 font-mono">{currentPath}</p>
         </div>
-        <div className="bg-[#161b22] border border-[#21262d] rounded-2xl overflow-hidden">
+        <div className="bg-[#1A1A1A] border border-[#2a2a2a] rounded-2xl overflow-hidden">
           {isHtml ? (
             <iframe
               srcDoc={viewContent}
@@ -134,11 +136,11 @@ export default function Reports() {
           ) : isMd ? (
             <div className="p-6"><Markdown>{viewContent}</Markdown></div>
           ) : isJson ? (
-            <pre className="p-6 text-sm font-mono text-[#e6edf3] overflow-x-auto whitespace-pre-wrap">
+            <pre className="p-6 text-sm font-mono text-[#D0D0D0] overflow-x-auto whitespace-pre-wrap">
               {(() => { try { return JSON.stringify(JSON.parse(viewContent), null, 2) } catch { return viewContent } })()}
             </pre>
           ) : (
-            <pre className="p-6 text-sm font-mono text-[#8b949e] overflow-x-auto whitespace-pre-wrap">{viewContent}</pre>
+            <pre className="p-6 text-sm font-mono text-[#888888] overflow-x-auto whitespace-pre-wrap">{viewContent}</pre>
           )}
         </div>
       </div>
@@ -147,7 +149,7 @@ export default function Reports() {
 
   // Directory browser
   const items = tree?.items || []
-  const breadcrumbs = tree?.breadcrumbs || [{ name: 'workspace', path: '' }]
+  const breadcrumbs = tree?.breadcrumbs || [{ name: t('breadcrumb.workspace'), path: '' }]
 
   const filtered = search
     ? items.filter((item) => item.name.toLowerCase().includes(search.toLowerCase()))
@@ -160,21 +162,21 @@ export default function Reports() {
     <div className="max-w-[1400px] mx-auto">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-[#e6edf3] tracking-tight">Workspace</h1>
-        <p className="text-[#667085] text-sm mt-1">Browse your workspace files and reports</p>
+        <h1 className="text-2xl font-bold text-[#D0D0D0] tracking-tight">{t('header.title')}</h1>
+        <p className="text-[#888888] text-sm mt-1">{t('header.subtitle')}</p>
       </div>
 
       {/* Breadcrumbs */}
       <div className="flex items-center gap-1 mb-4 text-sm flex-wrap">
         {breadcrumbs.map((bc, i) => (
           <span key={bc.path} className="flex items-center gap-1">
-            {i > 0 && <ChevronRight size={14} className="text-[#3F3F46]" />}
+            {i > 0 && <ChevronRight size={14} className="text-[#555555]" />}
             <button
               onClick={() => handleNavigate(bc.path)}
               className={`px-2 py-0.5 rounded transition-colors ${
                 i === breadcrumbs.length - 1
-                  ? 'text-[#e6edf3] font-medium'
-                  : 'text-[#667085] hover:text-[#00FFA7]'
+                  ? 'text-[#D0D0D0] font-medium'
+                  : 'text-[#888888] hover:text-[#D1F541]'
               }`}
             >
               {bc.name}
@@ -185,49 +187,49 @@ export default function Reports() {
 
       {/* Search */}
       <div className="relative mb-6">
-        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#667085]" />
+        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#888888]" />
         <input
           type="text"
-          placeholder="Filter files..."
+          placeholder={t('search.placeholder')}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full max-w-md bg-[#161b22] border border-[#21262d] rounded-xl pl-9 pr-4 py-2.5 text-sm text-[#e6edf3] placeholder-[#667085] focus:outline-none focus:border-[#00FFA7]/50 transition-all"
+          className="w-full max-w-md bg-[#1A1A1A] border border-[#2a2a2a] rounded-xl pl-9 pr-4 py-2.5 text-sm text-[#D0D0D0] placeholder-[#888888] focus:outline-none focus:border-[#D1F541]/50 transition-all"
         />
       </div>
 
       {loading ? (
         <div className="space-y-2">
           {[...Array(8)].map((_, i) => (
-            <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-[#161b22] border border-[#21262d]">
-              <div className="h-8 w-8 rounded-lg bg-[#21262d] animate-pulse" />
-              <div className="h-4 w-48 rounded bg-[#21262d] animate-pulse" />
+            <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-[#1A1A1A] border border-[#2a2a2a]">
+              <div className="h-8 w-8 rounded-lg bg-[#2a2a2a] animate-pulse" />
+              <div className="h-4 w-48 rounded bg-[#2a2a2a] animate-pulse" />
             </div>
           ))}
         </div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-16">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#161b22] border border-[#21262d]">
-            <FolderOpen size={32} className="text-[#3F3F46]" />
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1A1A1A] border border-[#2a2a2a]">
+            <FolderOpen size={32} className="text-[#555555]" />
           </div>
-          <p className="text-[#667085] text-lg">{search ? 'No matches found' : 'Empty directory'}</p>
+          <p className="text-[#888888] text-lg">{search ? t('empty.noMatches') : t('empty.emptyDir')}</p>
         </div>
       ) : (
-        <div className="bg-[#161b22] border border-[#21262d] rounded-2xl overflow-hidden">
+        <div className="bg-[#1A1A1A] border border-[#2a2a2a] rounded-2xl overflow-hidden">
           {/* Directories */}
           {dirs.map((item) => (
             <button
               key={item.path}
               onClick={() => handleNavigate(item.path)}
-              className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-[#1c2128] transition-colors border-b border-[#21262d] last:border-b-0 group"
+              className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-[#1A1A1A] transition-colors border-b border-[#2a2a2a] last:border-b-0 group"
             >
-              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#00FFA7]/8 group-hover:bg-[#00FFA7]/15 transition-colors">
-                <Folder size={16} className="text-[#00FFA7]" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#D1F541]/8 group-hover:bg-[#D1F541]/15 transition-colors">
+                <Folder size={16} className="text-[#D1F541]" />
               </div>
               <div className="flex-1 min-w-0">
-                <span className="text-sm font-medium text-[#e6edf3] group-hover:text-[#00FFA7] transition-colors">{item.name}</span>
+                <span className="text-sm font-medium text-[#D0D0D0] group-hover:text-[#D1F541] transition-colors">{item.name}</span>
               </div>
-              <span className="text-xs text-[#667085]">{item.children_count} items</span>
-              <ChevronRight size={14} className="text-[#3F3F46] group-hover:text-[#667085] transition-colors" />
+              <span className="text-xs text-[#888888]">{t('item.items', { count: item.children_count ?? 0 })}</span>
+              <ChevronRight size={14} className="text-[#555555] group-hover:text-[#888888] transition-colors" />
             </button>
           ))}
 
@@ -239,20 +241,20 @@ export default function Reports() {
                 key={item.path}
                 onClick={() => item.viewable ? handleNavigate(item.path) : null}
                 disabled={!item.viewable}
-                className={`w-full flex items-center gap-3 px-4 py-3 text-left border-b border-[#21262d] last:border-b-0 transition-colors ${
-                  item.viewable ? 'hover:bg-[#1c2128] cursor-pointer group' : 'opacity-50 cursor-default'
+                className={`w-full flex items-center gap-3 px-4 py-3 text-left border-b border-[#2a2a2a] last:border-b-0 transition-colors ${
+                  item.viewable ? 'hover:bg-[#1A1A1A] cursor-pointer group' : 'opacity-50 cursor-default'
                 }`}
               >
-                <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#21262d]">
-                  <IconComp size={16} className="text-[#8b949e]" />
+                <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#2a2a2a]">
+                  <IconComp size={16} className="text-[#888888]" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <span className={`text-sm text-[#e6edf3] ${item.viewable ? 'group-hover:text-[#00FFA7]' : ''} transition-colors truncate block`}>
+                  <span className={`text-sm text-[#D0D0D0] ${item.viewable ? 'group-hover:text-[#D1F541]' : ''} transition-colors truncate block`}>
                     {item.name}
                   </span>
                 </div>
-                <span className="text-xs text-[#667085] hidden sm:block">{item.size ? formatSize(item.size) : ''}</span>
-                <span className="text-xs text-[#667085] hidden md:block w-20 text-right">{item.modified ? relativeTime(item.modified) : ''}</span>
+                <span className="text-xs text-[#888888] hidden sm:block">{item.size ? formatSize(item.size) : ''}</span>
+                <span className="text-xs text-[#888888] hidden md:block w-20 text-right">{item.modified ? relativeTime(item.modified) : ''}</span>
               </button>
             )
           })}

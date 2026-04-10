@@ -1,6 +1,6 @@
 # Initial Setup and Onboarding
 
-The `initial-setup` skill gives you a guided tour of OpenClaude when you first start using it.
+The `initial-setup` skill gives you a guided tour of Dvelo IA when you first start using it.
 
 ## How to Trigger
 

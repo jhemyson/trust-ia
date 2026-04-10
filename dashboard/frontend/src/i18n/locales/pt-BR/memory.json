@@ -1,0 +1,38 @@
+{
+  "header": {
+    "title": "Memória",
+    "subtitle": "Memória persistente do workspace"
+  },
+  "stats": {
+    "totalEntries": "entradas no total",
+    "globalFiles": "arquivos globais",
+    "agentsWithMemory": "agentes com memória"
+  },
+  "sections": {
+    "globalMemory": "Memória Global",
+    "agentMemory": "Memória dos Agentes"
+  },
+  "file": {
+    "files_one": "{{count}} arquivo",
+    "files_other": "{{count}} arquivos"
+  },
+  "loading": {
+    "files": "Carregando arquivos..."
+  },
+  "content": {
+    "loading": "Carregando...",
+    "failedToLoad": "Falha ao carregar"
+  },
+  "agentLabels": {
+    "projects": "Projetos",
+    "operations": "Operações",
+    "finance": "Finanças",
+    "personal": "Pessoal",
+    "courses": "Cursos",
+    "sales": "Vendas",
+    "socialMedia": "Redes Sociais",
+    "community": "Comunidade",
+    "strategy": "Estratégia",
+    "agent": "Agente"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "header": {
+    "backLink": "Voltar para agentes"
+  },
+  "notFound": {
+    "message": "Agente não encontrado",
+    "backLink": "Voltar para agentes"
+  },
+  "memory": {
+    "heading": "Memórias",
+    "loading": "Carregando...",
+    "loadFailed": "Falha ao carregar"
+  }
+}

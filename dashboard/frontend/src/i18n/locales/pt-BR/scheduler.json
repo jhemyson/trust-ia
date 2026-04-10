@@ -1,0 +1,83 @@
+{
+  "header": {
+    "title": "Serviços & Agendador",
+    "subtitle": "Serviços em segundo plano e rotinas agendadas",
+    "refresh": "Atualizar"
+  },
+  "sections": {
+    "backgroundServices": "Serviços em Segundo Plano",
+    "channels": "Canais",
+    "scheduledRoutines": "Rotinas Agendadas"
+  },
+  "status": {
+    "running": "Ativo",
+    "stopped": "Parado"
+  },
+  "actions": {
+    "logs": "Logs",
+    "stop": "Parar",
+    "start": "Iniciar",
+    "close": "Fechar"
+  },
+  "terminal": {
+    "logsTitle": "Logs",
+    "noOutput": "Sem saída ainda. Aguardando logs...",
+    "autoRefresh": "Atualização automática a cada 3s — Exibindo últimas 100 linhas",
+    "failedToFetch": "Falha ao buscar logs"
+  },
+  "columns": {
+    "task": "Tarefa",
+    "schedule": "Agendamento",
+    "agent": "Agente",
+    "script": "Script"
+  },
+  "badges": {
+    "custom": "personalizado",
+    "core": "núcleo",
+    "systematic": "sistemático"
+  },
+  "services": {
+    "scheduler": {
+      "name": "Agendador",
+      "description": "Rotinas automatizadas (diárias, semanais, mensais) — executa junto com o dashboard"
+    },
+    "telegram": {
+      "name": "Bot do Telegram",
+      "description": "Canal do Telegram — recebe e responde mensagens via Claude"
+    },
+    "discord-channel": {
+      "name": "Canal do Discord",
+      "description": "Canal do Discord — ponte de chat bidirecional com o Claude Code"
+    },
+    "imessage": {
+      "name": "Canal do iMessage",
+      "description": "Canal do iMessage — converse com o Claude pelo Mensagens (macOS)"
+    },
+    "dashboard": {
+      "name": "Dashboard",
+      "description": "Este dashboard (React + Flask)"
+    }
+  },
+  "routines": {
+    "good_morning": "Bom Dia",
+    "end_of_day": "Fim do Dia",
+    "memory_sync": "Sincronização de Memória",
+    "memory_lint": "Revisão de Memória",
+    "weekly_review": "Revisão Semanal"
+  },
+  "schedule": {
+    "daily": "diariamente",
+    "everyMin": "a cada {{n}} min",
+    "everyHour": "a cada {{n}} h",
+    "at": "às",
+    "days": {
+      "monday": "Segunda",
+      "tuesday": "Terça",
+      "wednesday": "Quarta",
+      "thursday": "Quinta",
+      "friday": "Sexta",
+      "saturday": "Sábado",
+      "sunday": "Domingo"
+    }
+  }
+}

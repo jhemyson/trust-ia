@@ -1,0 +1,30 @@
+{
+  "header": {
+    "subtitle": "Sign in to your dashboard"
+  },
+  "fields": {
+    "username": {
+      "label": "Username",
+      "placeholder": "Username"
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Password"
+    }
+  },
+  "actions": {
+    "signIn": "Sign In",
+    "signingIn": "Signing in..."
+  },
+  "errors": {
+    "required": "Username and password are required",
+    "loginFailed": "Login failed"
+  },
+  "hints": {
+    "by": "by",
+    "credits_org": "Dvelo"
+  },
+  "brand": {
+    "name": "Dvelo"
+  }
+}

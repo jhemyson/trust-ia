@@ -1,0 +1,64 @@
+{
+  "sidebar": {
+    "groups": {
+      "main": "Main",
+      "operations": "Operations",
+      "data": "Data",
+      "system": "System",
+      "admin": "Admin"
+    },
+    "items": {
+      "overview": "Overview",
+      "chat": "Chat",
+      "agents": "Agents",
+      "skills": "Skills",
+      "routines": "Routines",
+      "tasks": "Tasks",
+      "templates": "Templates",
+      "workspace": "Workspace",
+      "memory": "Memory",
+      "knowledge": "Knowledge",
+      "files": "Files",
+      "costs": "Costs",
+      "systems": "Systems",
+      "integrations": "Integrations",
+      "services": "Services",
+      "config": "Config",
+      "users": "Users",
+      "roles": "Roles",
+      "auditLog": "Audit Log",
+      "docs": "Docs"
+    },
+    "roles": {
+      "admin": "admin",
+      "operator": "operator",
+      "viewer": "viewer"
+    },
+    "logout": "Logout",
+    "updateAvailable": "Update available: v{{version}}",
+    "languageSwitcher": "Language",
+    "languages": {
+      "en": "EN",
+      "pt-BR": "PT"
+    },
+    "credits": {
+      "by": "by",
+      "org": "Dvelo"
+    }
+  },
+  "topbar": {
+    "searchPlaceholder": "Search...",
+    "notifications": "Notifications",
+    "help": "Help",
+    "active": "active",
+    "empty": "No notifications right now",
+    "viewAll": "View all",
+    "status": {
+      "pending": "pending",
+      "running": "running",
+      "failed": "failed",
+      "completed": "completed",
+      "cancelled": "cancelled"
+    }
+  }
+}

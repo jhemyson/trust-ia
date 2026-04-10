@@ -1,0 +1,49 @@
+{
+  "header": {
+    "title": "Dvelo",
+    "step1_subtitle": "Configure seu workspace",
+    "step2_subtitle": "Crie sua conta de administrador"
+  },
+  "steps": {
+    "loading": "Carregando..."
+  },
+  "fields": {
+    "owner_name_label": "Seu Nome *",
+    "owner_name_placeholder": "João Silva",
+    "company_label": "Empresa",
+    "company_placeholder": "Acme Ltda",
+    "timezone_label": "Fuso Horário",
+    "timezone_placeholder": "America/Sao_Paulo",
+    "language_label": "Idioma",
+    "language_en": "English",
+    "language_pt_br": "Português (BR)",
+    "language_es": "Español",
+    "username_label": "Usuário *",
+    "username_placeholder": "admin",
+    "email_label": "E-mail",
+    "email_placeholder": "admin@exemplo.com",
+    "display_name_label": "Nome de Exibição",
+    "display_name_placeholder": "Admin",
+    "password_label": "Senha *",
+    "password_placeholder": "Mínimo 6 caracteres",
+    "confirm_password_label": "Confirmar Senha *",
+    "confirm_password_placeholder": "Repita a senha"
+  },
+  "actions": {
+    "next": "Próximo",
+    "back": "Voltar",
+    "submit": "Criar Admin e Iniciar",
+    "submitting": "Configurando..."
+  },
+  "errors": {
+    "owner_name_required": "Seu nome é obrigatório",
+    "username_required": "O usuário é obrigatório",
+    "password_min_length": "A senha deve ter pelo menos 6 caracteres",
+    "passwords_no_match": "As senhas não coincidem",
+    "setup_failed": "Falha na configuração"
+  },
+  "hints": {
+    "credits": "por",
+    "credits_org": "Dvelo"
+  }
+}

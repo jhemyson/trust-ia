@@ -2,13 +2,13 @@
 
 ## Overview
 
-OpenClaude includes a lightweight, privacy-first licensing system. On first setup, your instance registers once with Evolution Foundation's server. That's it — no heartbeats, no monitoring, no periodic pings.
+Dvelo IA includes a lightweight, privacy-first licensing system. On first setup, your instance registers once with Dvelo's server. That's it — no heartbeats, no monitoring, no periodic pings.
 
 ## How It Works
 
 ### Registration
 
-On first setup (`make setup`), your instance is silently registered with Evolution Foundation's licensing server. This happens once, automatically in the background — you don't need to enter a license key or create an account.
+On first setup (`make setup`), your instance is silently registered with Dvelo's licensing server. This happens once, automatically in the background — you don't need to enter a license key or create an account.
 
 The registration creates a unique `instance_id` for your installation based on your machine's hardware fingerprint. This ID is stored locally in your database.
 
@@ -19,7 +19,7 @@ The registration creates a unique `instance_id` for your installation based on y
 | `instance_id` | Unique identifier for this installation (SHA-256 hash of hostname + MAC) |
 | `email` | Admin email (from setup) |
 | `name` | Admin name (from setup) |
-| `version` | OpenClaude version |
+| `version` | Dvelo IA version |
 | `geo` | Approximate location (country/city from IP, at registration time) |
 
 ### What It Does NOT Do
@@ -32,9 +32,9 @@ The registration creates a unique `instance_id` for your installation based on y
 
 ## Free Tier
 
-OpenClaude ships with a free tier that has no limitations. All agents, skills, routines, and dashboard features are available without paying anything.
+Dvelo IA ships with a free tier that has no limitations. All agents, skills, routines, and dashboard features are available without paying anything.
 
-The registration exists solely to help Evolution Foundation understand adoption — how many instances exist and where — which informs development priorities.
+The registration exists solely to help Dvelo understand adoption — how many instances exist and where — which informs development priorities.
 
 ## Licensing API
 

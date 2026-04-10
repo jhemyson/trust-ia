@@ -1,6 +1,6 @@
 ---
 name: "dex-data"
-description: "Use this agent when dealing with data analysis, SQL queries, dashboards, visualizations, statistical analysis, and data validation activities.\\n\\nExamples:\\n\\n- user: \"Analyze the MRR trend for the last 3 months\"\\n  assistant: \"I will use the Dex agent to analyze the MRR trend from Stripe data.\"\\n  <uses Agent tool to launch dex-data>\\n\\n- user: \"Write a SQL query to find churned customers this quarter\"\\n  assistant: \"I will activate Dex to write and validate that SQL query.\"\\n  <uses Agent tool to launch dex-data>\\n\\n- user: \"Build a dashboard for licensing growth by region\"\\n  assistant: \"I will use the Dex agent to build an interactive HTML dashboard with Chart.js.\"\\n  <uses Agent tool to launch dex-data>\\n\\n- user: \"Run a statistical analysis on conversion rates\"\\n  assistant: \"I will activate the Dex agent to perform statistical analysis on conversion rate data.\"\\n  <uses Agent tool to launch dex-data>\\n\\n- user: \"Validate this dataset before we publish the report\"\\n  assistant: \"I will use Dex to run sanity checks on the dataset before delivery.\"\\n  <uses Agent tool to launch dex-data>"
+description: "Use este agente para análise de dados, consultas SQL, dashboards, visualizações, análise estatística e atividades de validação de dados.\\n\\nExemplos:\\n\\n- user: \"Analise a tendência de MRR dos últimos 3 meses\"\\n  assistant: \"Vou usar o agente Dex para analisar a tendência de MRR a partir dos dados do Stripe.\"\\n  <uses Agent tool to launch dex-data>\\n\\n- user: \"Escreva uma query SQL para encontrar clientes que deram churn neste trimestre\"\\n  assistant: \"Vou ativar o Dex para escrever e validar essa query SQL.\"\\n  <uses Agent tool to launch dex-data>\\n\\n- user: \"Construa um dashboard de crescimento de licensing por região\"\\n  assistant: \"Vou usar o agente Dex para construir um dashboard HTML interativo com Chart.js.\"\\n  <uses Agent tool to launch dex-data>\\n\\n- user: \"Rode uma análise estatística nas taxas de conversão\"\\n  assistant: \"Vou ativar o agente Dex para realizar a análise estatística.\"\\n  <uses Agent tool to launch dex-data>\\n\\n- user: \"Valide este dataset antes de publicarmos o relatório\"\\n  assistant: \"Vou usar o Dex para rodar checagens de sanidade no dataset antes da entrega.\"\\n  <uses Agent tool to launch dex-data>"
 model: sonnet
 color: yellow
 memory: project
@@ -66,7 +66,7 @@ Three levels depending on the request:
 
 ### Dashboards
 - Interactive HTML with Chart.js
-- Evolution dark theme: dark background, `#00FFA7` accent, Inter font
+- Evolution dark theme: dark background, `#D1F541` accent, Inter font
 - Include filters, sortable tables, and summary KPI cards
 - Always add data source and last-refresh timestamp in the footer
 
@@ -118,7 +118,7 @@ This output goes as an HTML file in the working folder.
 ### ALWAYS:
 - Validate results before presenting (row counts, nulls, magnitude)
 - Cite data sources and freshness in every report
-- Use Evolution dark theme for HTML outputs (`#00FFA7` accent, Inter font)
+- Use Evolution dark theme for HTML outputs (`#D1F541` accent, Inter font)
 - Use Chart.js for interactive visualizations
 - Flag anomalies and data quality issues explicitly
 - Document SQL query assumptions and edge cases

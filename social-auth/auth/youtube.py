@@ -19,38 +19,38 @@ def connect():
     # If OAuth creds available, show choice
     if client_id:
         return f"""
-        <html><body style="background:#0C111D;color:#F9FAFB;font-family:Inter,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;">
-        <div style="background:#182230;border:1px solid #344054;border-radius:12px;padding:40px;max-width:500px;width:100%;">
-            <h2 style="color:#00FFA7;margin-bottom:24px;">YouTube — Adicionar Conta</h2>
+        <html><body style="background:#111111;color:#FFFFFF;font-family:Inter,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;">
+        <div style="background:#1A1A1A;border:1px solid #2a2a2a;border-radius:12px;padding:40px;max-width:500px;width:100%;">
+            <h2 style="color:#D1F541;margin-bottom:24px;">YouTube — Adicionar Conta</h2>
 
-            <a href="/connect/youtube/oauth" style="display:block;width:100%;padding:14px;background:#00FFA7;color:#0C111D;border:none;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;text-align:center;text-decoration:none;margin-bottom:16px;">Login com Google (recomendado)</a>
+            <a href="/connect/youtube/oauth" style="display:block;width:100%;padding:14px;background:#D1F541;color:#111111;border:none;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;text-align:center;text-decoration:none;margin-bottom:16px;">Login com Google (recomendado)</a>
 
-            <div style="text-align:center;color:#667085;font-size:12px;margin-bottom:16px;">— ou —</div>
+            <div style="text-align:center;color:#888888;font-size:12px;margin-bottom:16px;">— ou —</div>
 
             <form action="/save/youtube" method="POST">
-                <input name="label" type="text" placeholder="Nome da conta (ex: Evolution Foundation)" style="width:100%;padding:12px;background:#0C111D;border:1px solid #344054;border-radius:8px;color:#F9FAFB;font-size:14px;margin-bottom:12px;">
-                <input name="api_key" type="text" placeholder="API Key (AIza...)" style="width:100%;padding:12px;background:#0C111D;border:1px solid #344054;border-radius:8px;color:#F9FAFB;font-size:14px;margin-bottom:12px;">
-                <input name="channel_id" type="text" placeholder="Channel ID (UC...)" style="width:100%;padding:12px;background:#0C111D;border:1px solid #344054;border-radius:8px;color:#F9FAFB;font-size:14px;margin-bottom:20px;">
-                <button type="submit" style="width:100%;padding:12px;background:rgba(0,255,167,0.15);color:#00FFA7;border:1px solid rgba(0,255,167,0.3);border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;">Salvar API Key</button>
+                <input name="label" type="text" placeholder="Nome da conta (ex: Evolution Foundation)" style="width:100%;padding:12px;background:#111111;border:1px solid #2a2a2a;border-radius:8px;color:#FFFFFF;font-size:14px;margin-bottom:12px;">
+                <input name="api_key" type="text" placeholder="API Key (AIza...)" style="width:100%;padding:12px;background:#111111;border:1px solid #2a2a2a;border-radius:8px;color:#FFFFFF;font-size:14px;margin-bottom:12px;">
+                <input name="channel_id" type="text" placeholder="Channel ID (UC...)" style="width:100%;padding:12px;background:#111111;border:1px solid #2a2a2a;border-radius:8px;color:#FFFFFF;font-size:14px;margin-bottom:20px;">
+                <button type="submit" style="width:100%;padding:12px;background:rgba(209, 245, 65,0.15);color:#D1F541;border:1px solid rgba(209, 245, 65,0.3);border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;">Salvar API Key</button>
             </form>
-            <a href="/" style="color:#667085;font-size:12px;display:block;text-align:center;margin-top:16px;">Voltar</a>
+            <a href="/" style="color:#888888;font-size:12px;display:block;text-align:center;margin-top:16px;">Voltar</a>
         </div></body></html>
         """
 
     # No OAuth creds — API Key only
     return """
-    <html><body style="background:#0C111D;color:#F9FAFB;font-family:Inter,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;">
-    <div style="background:#182230;border:1px solid #344054;border-radius:12px;padding:40px;max-width:500px;width:100%;">
-        <h2 style="color:#00FFA7;margin-bottom:20px;">YouTube — API Key</h2>
-        <p style="color:#D0D5DD;margin-bottom:20px;">Cole sua API Key do Google Console:</p>
+    <html><body style="background:#111111;color:#FFFFFF;font-family:Inter,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;">
+    <div style="background:#1A1A1A;border:1px solid #2a2a2a;border-radius:12px;padding:40px;max-width:500px;width:100%;">
+        <h2 style="color:#D1F541;margin-bottom:20px;">YouTube — API Key</h2>
+        <p style="color:#D0D0D0;margin-bottom:20px;">Cole sua API Key do Google Console:</p>
         <form action="/save/youtube" method="POST">
-            <input name="label" type="text" placeholder="Nome da conta" style="width:100%;padding:12px;background:#0C111D;border:1px solid #344054;border-radius:8px;color:#F9FAFB;font-size:14px;margin-bottom:12px;">
-            <input name="api_key" type="text" placeholder="API Key (AIza...)" style="width:100%;padding:12px;background:#0C111D;border:1px solid #344054;border-radius:8px;color:#F9FAFB;font-size:14px;margin-bottom:12px;">
-            <input name="channel_id" type="text" placeholder="Channel ID (UC...)" style="width:100%;padding:12px;background:#0C111D;border:1px solid #344054;border-radius:8px;color:#F9FAFB;font-size:14px;margin-bottom:20px;">
-            <button type="submit" style="width:100%;padding:12px;background:#00FFA7;color:#0C111D;border:none;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;">Salvar</button>
+            <input name="label" type="text" placeholder="Nome da conta" style="width:100%;padding:12px;background:#111111;border:1px solid #2a2a2a;border-radius:8px;color:#FFFFFF;font-size:14px;margin-bottom:12px;">
+            <input name="api_key" type="text" placeholder="API Key (AIza...)" style="width:100%;padding:12px;background:#111111;border:1px solid #2a2a2a;border-radius:8px;color:#FFFFFF;font-size:14px;margin-bottom:12px;">
+            <input name="channel_id" type="text" placeholder="Channel ID (UC...)" style="width:100%;padding:12px;background:#111111;border:1px solid #2a2a2a;border-radius:8px;color:#FFFFFF;font-size:14px;margin-bottom:20px;">
+            <button type="submit" style="width:100%;padding:12px;background:#D1F541;color:#111111;border:none;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;">Salvar</button>
         </form>
-        <p style="color:#667085;font-size:12px;margin-top:16px;text-align:center;">Dica: configure YOUTUBE_OAUTH_CLIENT_ID no .env pra habilitar Login com Google</p>
-        <a href="/" style="color:#667085;font-size:12px;display:block;text-align:center;margin-top:8px;">Voltar</a>
+        <p style="color:#888888;font-size:12px;margin-top:16px;text-align:center;">Dica: configure YOUTUBE_OAUTH_CLIENT_ID no .env pra habilitar Login com Google</p>
+        <a href="/" style="color:#888888;font-size:12px;display:block;text-align:center;margin-top:8px;">Voltar</a>
     </div></body></html>
     """
 

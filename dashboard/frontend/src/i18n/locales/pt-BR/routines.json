@@ -1,0 +1,54 @@
+{
+  "header": {
+    "title": "Rotinas",
+    "subtitle": "Desempenho das rotinas automatizadas"
+  },
+  "stats": {
+    "totalRoutines": "Total de Rotinas",
+    "totalRuns": "Total de Execuções",
+    "avgSuccessRate": "Taxa Média de Sucesso",
+    "totalCost": "Custo Total"
+  },
+  "empty": {
+    "noData": "Nenhum dado de rotinas",
+    "hint": "Execute algumas rotinas para ver as métricas aqui"
+  },
+  "chart": {
+    "title": "Custo por Rotina",
+    "costLabel": "Custo"
+  },
+  "columns": {
+    "status": "Status",
+    "name": "Nome",
+    "agent": "Agente",
+    "runs": "Execuções",
+    "successPct": "Sucesso %",
+    "avgTime": "Tempo Médio",
+    "totalTokens": "Total de Tokens",
+    "totalCost": "Custo Total",
+    "avgCost": "Custo Médio",
+    "lastRun": "Última Execução",
+    "actions": "Ações"
+  },
+  "status": {
+    "healthy": "saudável",
+    "warning": "atenção",
+    "critical": "crítico"
+  },
+  "actions": {
+    "run": "Executar",
+    "runTitle": "Executar {{name}}",
+    "running": "Executando",
+    "started": "Iniciado",
+    "failed": "Falhou"
+  },
+  "totalsRow": {
+    "label": "TOTAL"
+  },
+  "time": {
+    "justNow": "agora mesmo",
+    "minutesAgo": "{{count}}min atrás",
+    "hoursAgo": "{{count}}h atrás",
+    "daysAgo": "{{count}}d atrás"
+  }
+}

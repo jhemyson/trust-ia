@@ -1,0 +1,64 @@
+{
+  "sidebar": {
+    "groups": {
+      "main": "Principal",
+      "operations": "Operações",
+      "data": "Dados",
+      "system": "Sistema",
+      "admin": "Administração"
+    },
+    "items": {
+      "overview": "Visão geral",
+      "chat": "Chat",
+      "agents": "Agentes",
+      "skills": "Habilidades",
+      "routines": "Rotinas",
+      "tasks": "Tarefas",
+      "templates": "Modelos",
+      "workspace": "Área de trabalho",
+      "memory": "Memória",
+      "knowledge": "Conhecimento",
+      "files": "Arquivos",
+      "costs": "Custos",
+      "systems": "Sistemas",
+      "integrations": "Integrações",
+      "services": "Serviços",
+      "config": "Configurações",
+      "users": "Usuários",
+      "roles": "Perfis",
+      "auditLog": "Log de auditoria",
+      "docs": "Documentação"
+    },
+    "roles": {
+      "admin": "administrador",
+      "operator": "operador",
+      "viewer": "visualizador"
+    },
+    "logout": "Sair",
+    "updateAvailable": "Atualização disponível: v{{version}}",
+    "languageSwitcher": "Idioma",
+    "languages": {
+      "en": "EN",
+      "pt-BR": "PT"
+    },
+    "credits": {
+      "by": "por",
+      "org": "Dvelo"
+    }
+  },
+  "topbar": {
+    "searchPlaceholder": "Buscar...",
+    "notifications": "Notificações",
+    "help": "Ajuda",
+    "active": "ativas",
+    "empty": "Nenhuma notificação no momento",
+    "viewAll": "Ver todas",
+    "status": {
+      "pending": "pendente",
+      "running": "em execução",
+      "failed": "falhou",
+      "completed": "concluído",
+      "cancelled": "cancelado"
+    }
+  }
+}
